@@ -828,3 +828,12 @@
   60% { transform: rotate(8deg); }
   85% { transform: rotate(-3deg); }
 }
+
+/* Side-project entries carry a small motif tile on the right; on a phone
+   it drops under the text at a readable size. */
+.timeline-row__motif { flex: 0 0 240px; align-self: center; }
+.work-item__media .motif + .metrics { margin-top: 20px; }
+
+@media (max-width: 640px) {
+  .timeline-row__motif { flex: 1 1 100%; max-width: 360px; }
+}
