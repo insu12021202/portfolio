@@ -20,11 +20,13 @@ python devserver.py
 
 | 경로 | 설명 |
 | --- | --- |
-| `index.html` | 홈 — Hero / Selected Work / Experience / Capabilities / Contact |
-| `work-01-inova.html` | 01 i-Nova — 전사 사내 LLM 챗봇 |
-| `work-02-ai-workflow.html` | 02 팀 AI 개발 워크플로 표준화 |
-| `work-03-ux-ai-hub.html` | 03 UX AI Hub — AI 활용 측정 플랫폼 |
-| `work-04-campaign-report.html` | 04 광고 캠페인 리포트 자동화 |
+| `index.html` | 홈 — Hero / Selected Work / Experience / Side Projects / Capabilities / Contact |
+| `work-01-inova.html` | Selected Work 05 · i-Nova — 전사 사내 LLM 챗봇 |
+| `work-02-ai-workflow.html` | Selected Work 01 · 팀·개발조직 AI 개발 워크플로 표준화 |
+| `work-03-ux-ai-hub.html` | Selected Work 04 · UX AI Hub — AI 활용 측정 플랫폼 |
+| `work-04-campaign-report.html` | More Work · 광고 캠페인 리포트 자동화 |
+| `work-05-keyword-saas.html` | 키워드 트렌드 분석 SaaS — 사용자·관리자 서비스 |
+| `work-06-team-llm-wiki.html` | 팀 LLM Wiki — 지식 수집·검토·검색 |
 | `ds/styles.css` | Modernist 디자인 시스템 — 토큰(색·타이포·간격·엘리베이션)과 공통 컴포넌트 클래스 |
 | `page.css` | 전 페이지 공통 골격 — `.shell`, 스티키 헤더, 스크린샷, 라이트박스 |
 | `styles.css` | 홈 전용 레이아웃 |
@@ -40,12 +42,12 @@ python devserver.py
 ds/styles.css   토큰과 컴포넌트 (디자인 시스템 정본 — 색·타이포는 여기서 수정)
    └ page.css   전 페이지 공통 골격
         ├ styles.css   홈
-        └ work.css     상세 4종
+        └ work.css     상세 6종
 ```
 
 상세 페이지는 `work.css`에서 `--shell: 1100px` 로 본문 폭을 좁힙니다. 홈은 기본값 1200px입니다.
 
-`main.js` 는 5개 페이지가 함께 씁니다. 상세 페이지에는 내비게이션 링크와 모바일 메뉴가 없지만, 해당 엘리먼트가 없으면 그 기능은 그냥 동작하지 않도록 되어 있어 별도 분기가 필요 없습니다.
+`main.js` 는 7개 페이지가 함께 씁니다. 상세 페이지에는 내비게이션 링크와 모바일 메뉴가 없지만, 해당 엘리먼트가 없으면 그 기능은 그냥 동작하지 않도록 되어 있어 별도 분기가 필요 없습니다.
 
 ## 출처
 
@@ -64,7 +66,7 @@ Claude Design 프로젝트의 `Portfolio.dc.html` 와 `Work 01~04` 4종을 구�
 
 ## 문구 작성 규칙
 
-경력 사실과 수치의 정본은 이 저장소가 아니라 `C:\Users\admin\Desktop\career-portfolio` 입니다. 문구를 고칠 때는 그 폴더의 `CLAUDE.md` §3 고정 수치표와 `03-프로젝트-카드/` 를 먼저 확인하세요. **원본 폴더는 읽기 전용으로 다룹니다.**
+2026-12-15 이직용 갱신 문구는 owner가 제공한 팩트 시트를 기준으로 작성했습니다. 이후 수치 확인에 참고할 기존 자료는 `C:\Users\admin\Desktop\career-portfolio` 입니다. 문구를 고칠 때는 그 폴더의 `CLAUDE.md` §3 고정 수치표와 `03-프로젝트-카드/` 를 먼저 확인하세요. **원본 폴더는 읽기 전용으로 다룹니다.**
 
 지켜야 할 것:
 
@@ -73,7 +75,7 @@ Claude Design 프로젝트의 `Portfolio.dc.html` 와 `Work 01~04` 4종을 구�
 - **캠페인 리포트 수치는 곱하지 않습니다.** "마케터 1인당 4시간"과 "사내 마케터 약 150명"은 근거 문서에 있지만 둘의 곱은 없습니다. 총 절감 시간 환산치를 만들지 않습니다.
 - **팀의 Claude Code 도입 효과와 팀 표준 플러그인 효과를 합치지 않습니다.** 주간 머지 MR 추이는 두 구간으로 나눠 서술하고, 상관 관계까지만 말합니다.
 - **PoC 화면과 후속 i-flow 화면을 구분합니다.** `work-04` 의 스크린샷은 2026년 i-flow 화면이며, 해당 섹션 상단의 `.provenance` 안내가 이를 밝힙니다.
-- **미래 계획을 완료된 성과로 쓰지 않습니다.** LLM wiki·RAG 팀 위키는 설계 중인 후속 과제입니다.
+- **미래 계획을 완료된 성과로 쓰지 않습니다.** 팀 LLM Wiki는 2주 시범 운영 후 적용을 확대했습니다. 개발조직 워크플로의 시범 적용 결과와 확인되지 않은 정량 성과는 제시하지 않습니다.
 
 용어 통일: 프론트엔드 / 백엔드 (FE·BE 약어를 쓰지 않음) · 베타 · 설정 · 앱 푸시 · 통합·확장(리메이크 대신).
 
@@ -85,3 +87,7 @@ Claude Design 프로젝트의 `Portfolio.dc.html` 와 `Work 01~04` 4종을 구�
 - 640px 이하에서 상단 내비게이션은 `← 전체 프로젝트` 와 현재 위치(`04 / 04`)만 남기고, 다음 프로젝트 링크는 페이지 하단 페이저에만 둡니다.
 - 640px 이하에서 2열 표는 각 행이 세로 카드로 바뀝니다. 표의 `<td>` 에 붙인 `data-label` 이 모바일에서 항목명으로 표시되므로, 행을 추가할 때 `data-label` 을 빠뜨리지 마세요.
 - 한국어가 어절 중간에서 끊기지 않도록 `page.css` 의 `body` 에 `word-break: keep-all` 을 두고 있습니다.
+
+## 2026-12-15 구성 갱신
+
+Selected Work는 워크플로 표준화 → 키워드 트렌드 분석 SaaS → 팀 LLM Wiki → UX AI Hub → i-Nova 순서입니다. 기존 상세 URL은 유지하고 화면의 번호와 이전·다음 링크만 바꿨습니다. 캠페인 리포트는 More Work에서 연결합니다. 스타일 파일과 robots.txt는 유지합니다.

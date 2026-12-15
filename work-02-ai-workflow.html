@@ -7,8 +7,8 @@
   <script>(function () { var t = null; try { t = localStorage.getItem("theme"); } catch (e) {}
     if (t !== "dark" && t !== "light") { t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; }
     document.documentElement.setAttribute("data-theme", t); })();</script>
-  <title>팀 AI 개발 워크플로 표준화 | 여인수</title>
-  <meta name="description" content="팀원마다 달랐던 AI 활용 방식과 개발 절차를 공통 워크플로로 정리하고 Claude Code 플러그인으로 배포했습니다. 개발자 8명 가운데 6명이 실사용하며, 활성 프로젝트는 11개입니다.">
+  <title>AI 개발 워크플로 표준화 · 팀에서 개발조직으로 | 여인수</title>
+  <meta name="description" content="팀 프론트엔드 전원에게 AI 개발 플러그인을 도입하고, 저장소 20개·MR 601건 분석을 바탕으로 개발조직 공통 규칙을 설계하고 있습니다. 2026-12-15 개인 평가표 기준.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4f2ea'/%3E%3Cg fill='%230d6b45'%3E%3Cpath d='M16 1.5 C14 4.5 13.6 8 16 11.5 C18.4 8 18 4.5 16 1.5 Z'/%3E%3Cpath d='M9 4 C9.5 7.5 11.5 10 15 11.8 C14.6 8 12.6 5.2 9 4 Z'/%3E%3Cpath d='M23 4 C22.5 7.5 20.5 10 17 11.8 C17.4 8 19.4 5.2 23 4 Z'/%3E%3C/g%3E%3Cellipse cx='16' cy='20.8' rx='8.2' ry='9' fill='%23e8b64a'/%3E%3C/svg%3E">
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -21,8 +21,8 @@
 <header class="site-header">
   <nav class="work-nav shell" aria-label="프로젝트 이동">
     <a class="work-nav__link" href="index.html#work">← 전체 프로젝트</a>
-    <span class="work-nav__counter"><span class="work-nav__counter-label">SELECTED WORK </span>02 / 04</span>
-    <a class="work-nav__link work-nav__next" href="work-03-ux-ai-hub.html">다음: UX AI Hub →</a>
+    <span class="work-nav__counter"><span class="work-nav__counter-label">SELECTED WORK </span>01 / 05</span>
+    <a class="work-nav__link work-nav__next" href="work-05-keyword-saas.html">다음: 키워드 트렌드 분석 SaaS →</a>
     <button class="theme-toggle" id="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="다크 테마">
       <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
         <path d="M10 2a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 10 2ZM10 15a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 10 15ZM10 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM15.657 5.404a.75.75 0 1 0-1.06-1.06l-1.061 1.06a.75.75 0 0 0 1.06 1.06l1.06-1.06ZM6.464 14.596a.75.75 0 1 0-1.06-1.06l-1.06 1.06a.75.75 0 0 0 1.06 1.06l1.06-1.06ZM18 10a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 18 10ZM5 10a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 5 10ZM14.596 15.657a.75.75 0 0 0 1.06-1.06l-1.06-1.061a.75.75 0 1 0-1.06 1.06l1.06 1.06ZM5.404 6.464a.75.75 0 0 0 1.06-1.06l-1.06-1.06a.75.75 0 1 0-1.061 1.06l1.06 1.06Z"/>
@@ -36,8 +36,8 @@
 </header>
 
 <main class="work-page shell">
-  <p class="work-page__kicker">02 · AI 기반 개발 워크플로 표준화</p>
-  <h1 class="work-page__title">팀 AI 개발 워크플로<br>표준화</h1>
+  <p class="work-page__kicker">01 · AI 기반 개발 워크플로 표준화</p>
+  <h1 class="work-page__title">AI 개발 워크플로 표준화<br>팀에서 개발조직으로</h1>
   <div class="work-hero">
     <div class="work-hero__text">
       <div class="hero-metrics">
@@ -47,7 +47,7 @@
         </div>
         <div class="hero-metric">
           <div class="hero-metric__value">활성 프로젝트 11개</div>
-          <div class="hero-metric__note">플러그인이 적용된 프로젝트</div>
+          <div class="hero-metric__note">플러그인이 적용된 프로젝트 · 2026년 8월 기존 포트폴리오 기준</div>
         </div>
         <div class="hero-metric">
           <div class="hero-metric__value">작업에 맞춘 리뷰</div>
@@ -67,9 +67,9 @@
   </div>
 
   <div class="factbar">
-    <span><strong>기간</strong> 2026.1Q 운영 시작 → 06 플러그인화 → 현재</span>
-    <span><strong>역할</strong> 워크플로 제안·설계·구현·배포·온보딩</span>
-    <span><strong>TF</strong> 팀 내 AI 활용 TF 리드 (2026.03 – 현재) · 본인 + 프론트엔드 2명</span>
+    <span><strong>기간</strong> 팀 표준화 2025.12 – 2026.09 · 개발조직 확산 2026.09 – 현재</span>
+    <span><strong>역할</strong> PL · 팀 TF 리드 · 워크플로 설계·구현·배포</span>
+    <span><strong>범위</strong> 팀 공통 플러그인 → 개발조직 공통 규칙과 단계별 적용 계획</span>
     <span><strong>릴리스</strong> v1.3.0 정식(2026.08.05) → v1.4.0(08.12)</span>
   </div>
 
@@ -82,7 +82,7 @@
   <section class="wsec">
     <h2 class="wsec__title"><span class="wsec__num">2</span> 맡은 역할</h2>
     <p class="prose">팀 내 AI 활용 TF 리드로서 공통 작업 흐름 정의, 스킬과 훅 구현, 플러그인 배포와 팀 온보딩을 맡았습니다. 기존 업무 흐름과 팀원의 피드백을 확인해 필요한 기능을 구체화하고, 파일럿 적용과 팀 세션을 거쳐 사용 범위를 넓혔습니다.</p>
-    <p class="prose">배포 이후에도 사용 현황과 작업 과정에서 드러나는 요구를 확인하며 워크플로를 개선했습니다.</p>
+    <p class="prose">요구사항 분석·설계·구현·코드 리뷰 단계별 AI 활용 가이드와 공통 개발 규칙을 작성하고, 코드 리뷰 자동화와 ISMS-P 기반 보안 검증 기능을 개발했습니다. 배포 이후에는 사용 데이터와 팀원의 피드백을 반영해 워크플로를 개선했습니다.</p>
   </section>
 
   <section class="wsec">
@@ -123,9 +123,13 @@
     <h2 class="wsec__title wsec__title--grid"><span class="wsec__num">5</span> 적용 결과</h2>
     <div class="result-grid">
       <div class="result"><div class="result__value">6 / 8명 실사용</div><div class="result__note">개발자 기준 · 2026년 8월 확인</div></div>
-      <div class="result"><div class="result__value">활성 프로젝트 11개</div><div class="result__note">플러그인이 적용된 프로젝트</div></div>
+      <div class="result">
+<div class="result__value">활성 프로젝트 11개</div>
+<div class="result__note">플러그인이 적용된 프로젝트 · 2026년 8월 기존 포트폴리오 기준</div></div>
       <div class="result"><div class="result__value result__value--text">3명·3개 프로젝트 파일럿</div><div class="result__note">작은 범위에서 적용과 피드백을 확인한 뒤 팀 배포</div></div>
     </div>
+    <p class="prose">팀 프론트엔드 개발자 전원에게 표준 플러그인 도입을 완료했습니다. 실사용 수치는 도입 완료와 구분해 2026년 8월 당시 기록으로 제시합니다.</p>
+<p class="result-footnote">도입 완료: 2026-12-15 기준 · 2026 개인 평가표(본인 작성)</p>
     <p class="result-footnote">구현 범위: 스킬 12종 · 가드레일 훅 8종 · 플러그인 검증 테스트 301건</p>
   </section>
 
@@ -172,16 +176,26 @@
     </figure>
   </section>
 
-  <section class="wsec wsec--end">
-    <h2 class="wsec__title"><span class="wsec__num">7</span> 배운 점</h2>
+  <section class="wsec">
+    <h2 class="wsec__title"><span class="wsec__num">7</span> 팀 적용에서 배운 점</h2>
     <p class="prose">공통 워크플로의 기준은 개인의 사용 경험만으로 정하기보다 팀의 실제 업무 흐름과 상황을 확인하며 세워야 한다는 점을 배웠습니다. 같은 리뷰 방식도 작업 범위와 일정에 따라 부담이 달라질 수 있었습니다. 배포 이후에도 사용 데이터와 피드백을 확인하고, 공통 절차를 실제 업무에 맞게 조정하는 과정이 필요했습니다.</p>
     <p class="prose">이를 지속적으로 확인하기 위해 구축한 측정 플랫폼이 <a href="work-03-ux-ai-hub.html">UX AI Hub</a>입니다.</p>
   </section>
 
-  <div class="work-pager">
-    <a class="btn btn-ghost" href="work-01-inova.html">← 이전: i-Nova</a>
-    <a class="btn btn-secondary" href="work-03-ux-ai-hub.html">다음: UX AI Hub →</a>
-  </div>
+<section class="wsec">
+<h2 class="wsec__title"><span class="wsec__num">8</span> 개발조직 확산 · 2026년 9월부터</h2>
+<p class="prose">팀 프론트엔드 개발자 전원에게 표준 플러그인 도입을 완료한 뒤, 개발조직으로 적용 범위를 넓히는 계획을 세웠습니다. 프론트엔드 저장소 20개와 MR 601건을 분석해 개발 업무 유형을 파악하고, 프론트엔드·백엔드의 개발 환경과 업무 방식을 비교했습니다.</p>
+<table class="table wtable wtable--wrap wtable--loose">
+<thead>
+<tr><th>범위</th><th>담당한 일</th></tr></thead>
+<tbody>
+<tr><td data-label="범위">의견 수렴과 합의</td><td data-label="담당한 일">프론트엔드·백엔드 실무자 정기 회의에서 공통 규칙을 논의하고 양 팀 팀장에게 보고했습니다.</td></tr>
+<tr><td data-label="범위">공통 규칙 설계</td><td data-label="담당한 일">업무 기록·코드 리뷰·품질 검증·정보 보호 기준과 Jira·GitLab·CI/CD 기반 표준 준수 체계를 설계했습니다.</td></tr>
+<tr><td data-label="범위">단계별 적용 준비</td><td data-label="담당한 일">시범 적용 프로젝트를 선정하고 적용 계획을 수립했습니다. 조직 보안 정책 변화에 맞춰 방향과 우선순위를 조정하고 있습니다.</td></tr></tbody></table>
+<p class="prose">개발조직 확산은 현재 공통 규칙 설계와 단계별 적용 준비를 진행하고 있습니다.</p>
+<p class="result-footnote">2026-12-15 기준 · 2026 개인 평가표(본인 작성) · 저장소·MR 분석 범위: 프론트엔드 개발 업무</p>
+</section>
+  <div class="work-pager"><a class="btn btn-ghost" href="index.html#work">← 전체 프로젝트</a><a class="btn btn-secondary" href="work-05-keyword-saas.html">다음: 키워드 트렌드 분석 SaaS →</a></div>
 </main>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기" hidden>
