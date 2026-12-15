@@ -234,3 +234,44 @@ body.is-locked { overflow: hidden; }
   }
   html { scroll-behavior: auto; }
 }
+
+/* ── Motifs ────────────────────────────────────────────────────────────
+   Canvas illustrations (motif.js) for places without a screenshot. The box
+   is sized here, before any script runs, so the page never shifts when the
+   canvas paints. A faint dot grid reads as the paper ground; the drawing
+   itself takes its colours from the tokens above. */
+
+:root { --motif-gold: #e2a93c; }
+:root[data-theme="dark"] { --motif-gold: #edc158; }
+
+.motif {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-neutral-300);
+  background-color: var(--color-neutral-100);
+  background-image: radial-gradient(color-mix(in srgb, var(--color-neutral-400) 55%, transparent) 1px, transparent 1.3px);
+  background-size: 18px 18px;
+  background-position: 9px 9px;
+}
+
+.motif canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* A wide band inside a detail-page section. */
+.motif--band { aspect-ratio: 21 / 8; margin: 8px 0 24px; }
+
+/* The small square-ish tile beside a side-project entry. */
+.motif--tile { aspect-ratio: 4 / 3; }
+
+@media (max-width: 640px) {
+  .motif--band,
+  .motif[data-motif="wiki"] { aspect-ratio: 4 / 3; }
+}

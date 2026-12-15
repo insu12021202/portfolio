@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <script>(function () { var t = null; try { t = localStorage.getItem("theme"); } catch (e) {}
+    if (t !== "dark" && t !== "light") { t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; }
+    document.documentElement.setAttribute("data-theme", t); })();</script>
+  <title>팀 LLM Wiki | 여인수</title>
+  <meta name="description" content="협업 도구에 흩어진 개발 지식을 모아, 검토한 문서와 출처를 확인하며 검색할 수 있는 서비스를 기획·개발했습니다.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4f2ea'/%3E%3Cg fill='%230d6b45'%3E%3Cpath d='M16 1.5 C14 4.5 13.6 8 16 11.5 C18.4 8 18 4.5 16 1.5 Z'/%3E%3Cpath d='M9 4 C9.5 7.5 11.5 10 15 11.8 C14.6 8 12.6 5.2 9 4 Z'/%3E%3Cpath d='M23 4 C22.5 7.5 20.5 10 17 11.8 C17.4 8 19.4 5.2 23 4 Z'/%3E%3C/g%3E%3Cellipse cx='16' cy='20.8' rx='8.2' ry='9' fill='%23e8b64a'/%3E%3C/svg%3E">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="ds/styles.css">
+  <link rel="stylesheet" href="page.css">
+  <link rel="stylesheet" href="work.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="work-nav shell" aria-label="프로젝트 이동">
+    <a class="work-nav__link" href="index.html#work">← 전체 프로젝트</a>
+    <span class="work-nav__counter"><span class="work-nav__counter-label">SELECTED WORK </span>03 / 05</span>
+    <a class="work-nav__link work-nav__next" href="work-03-ux-ai-hub.html">다음: UX AI Hub →</a>
+    <button class="theme-toggle" id="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="다크 테마">
+      <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <path d="M10 2a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 10 2ZM10 15a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 10 15ZM10 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM15.657 5.404a.75.75 0 1 0-1.06-1.06l-1.061 1.06a.75.75 0 0 0 1.06 1.06l1.06-1.06ZM6.464 14.596a.75.75 0 1 0-1.06-1.06l-1.06 1.06a.75.75 0 0 0 1.06 1.06l1.06-1.06ZM18 10a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 18 10ZM5 10a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 5 10ZM14.596 15.657a.75.75 0 0 0 1.06-1.06l-1.06-1.061a.75.75 0 1 0-1.06 1.06l1.06 1.06ZM5.404 6.464a.75.75 0 0 0 1.06-1.06l-1.06-1.06a.75.75 0 1 0-1.061 1.06l1.06 1.06Z"/>
+      </svg>
+      <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <path fill-rule="evenodd" d="M7.455 2.004a.75.75 0 0 1 .26.77 7 7 0 0 0 9.958 7.967.75.75 0 0 1 1.067.853A8.5 8.5 0 1 1 6.647 1.921a.75.75 0 0 1 .808.083Z" clip-rule="evenodd"/>
+      </svg>
+      <span class="theme-toggle__thumb"></span>
+    </button>
+  </nav>
+</header>
+
+<main class="work-page shell">
+<p class="work-page__kicker">03 · 개발 지식 통합과 검색</p>
+<h1 class="work-page__title">팀 LLM Wiki</h1>
+<div class="work-hero">
+<div class="work-hero__text">
+<p class="work-page__lead">협업 도구에 흩어진 개발 지식을 모아, 검토한 문서와 출처를 확인하며 검색할 수 있는 서비스를 기획·개발했습니다.</p>
+</div>
+<div class="work-hero__media"><div class="motif" data-motif="wiki" aria-hidden="true"><canvas></canvas></div></div>
+</div>
+<div class="factbar"><span><strong>기간</strong> 2026.07 – 현재</span><span><strong>역할</strong> PL · 서비스 기획·아키텍처 비교 검증·개발</span><span><strong>적용</strong> 키워드 트렌드 분석 SaaS 시범 운영 → 아이리플랫 확대</span></div>
+<section class="wsec">
+<h2 class="wsec__title"><span class="wsec__num">1</span> 문제 정의와 아키텍처 검증</h2>
+<p class="prose">Confluence·Jira·GitLab에 나뉜 개발 지식을 통합하는 서비스를 기획했습니다. PoC 로드맵을 세우고 팀원별 업무를 나눈 뒤, RAG·Wiki·혼합 방식을 비교 검증해 아키텍처를 선정했습니다.</p>
+</section>
+<section class="wsec">
+<h2 class="wsec__title"><span class="wsec__num">2</span> 수집에서 검색까지 연결</h2>
+<table class="table wtable wtable--wrap wtable--loose">
+<thead>
+<tr><th>범위</th><th>담당한 일</th></tr></thead>
+<tbody>
+<tr><td data-label="범위">지식 수집</td><td data-label="담당한 일">Confluence·Jira·GitLab 수집 파이프라인을 구성했습니다.</td></tr>
+<tr><td data-label="범위">문서 검토</td><td data-label="담당한 일">AI가 지식 문서를 생성한 뒤 사람이 검토·승인하는 체계를 마련했습니다.</td></tr>
+<tr><td data-label="범위">검색 화면</td><td data-label="담당한 일">답변의 출처를 확인할 수 있는 대화형 검색 화면을 구현했습니다.</td></tr></tbody></table>
+</section>
+<section class="wsec">
+<h2 class="wsec__title"><span class="wsec__num">3</span> 품질·정보 보호·비용 검증</h2>
+<p class="prose">민감정보 마스킹을 적용하고, Golden Questions를 기준으로 답변 품질을 평가하는 체계를 만들었습니다. 모델별 성능을 비교하고 프롬프트 캐싱을 적용해 비용 최적화를 진행했습니다.</p>
+</section>
+<section class="wsec">
+<h2 class="wsec__title"><span class="wsec__num">4</span> 시범 운영과 적용 확대</h2>
+<p class="prose">키워드 트렌드 분석 SaaS 프로젝트를 대상으로 2주간 시범 운영하고 결과를 보고했습니다. 이후 아이리플랫 프로젝트로 적용 범위를 확대했습니다.</p>
+<p class="result-footnote">시범 운영 기간·적용 범위: 2026-12-15 기준 · 본인 업무 기록 기준</p>
+</section>
+<p class="result-footnote">출처: 2026-12-15 기준 · 본인 업무 기록 기준</p>
+<div class="work-pager"><a class="btn btn-ghost" href="work-05-keyword-saas.html">← 키워드 트렌드 분석 SaaS</a><a class="btn btn-secondary" href="work-03-ux-ai-hub.html">다음: UX AI Hub →</a></div>
+</main>
+
+
+
+<script src="main.js"></script>
+<script src="motif.js" defer></script>
+</body>
+</html>
