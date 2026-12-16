@@ -98,6 +98,21 @@
 
 .wsec__num { color: var(--color-accent); }
 
+/* A section whose paragraph has a motif beside it (motif.js). The heading
+   and paragraph take the left column, the motif the right; anything after
+   them (a table) spans both. Below 900px the motif drops under the text. */
+.wsec--split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+  column-gap: 48px;
+  align-items: start;
+}
+
+.wsec--split > * { grid-column: 1 / -1; }
+.wsec--split > .wsec__body { grid-column: 1; grid-row: 1; min-width: 0; }
+.wsec--split > .wsec__media { grid-column: 2; grid-row: 1; align-self: center; min-width: 0; }
+.wsec--split > .table { margin-top: 24px; }
+
 /* The "(2026.08.26 대시보드 기준)" qualifier riding along with a heading. */
 .wsec__qualifier {
   font-size: 13px;
@@ -481,6 +496,9 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 28px;
   }
+
+  .wsec--split { grid-template-columns: minmax(0, 1fr); }
+  .wsec--split > .wsec__media { grid-column: 1; grid-row: auto; max-width: 560px; margin-top: 18px; }
 }
 
 @media (max-width: 640px) {

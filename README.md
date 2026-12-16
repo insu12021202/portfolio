@@ -32,6 +32,7 @@ python devserver.py
 | `styles.css` | 홈 전용 레이아웃 |
 | `work.css` | 상세 페이지 전용 레이아웃 |
 | `main.js` | 스크롤 스파이, 모바일 메뉴, 라이트박스 (전 페이지 공용) |
+| `motif.js` | 스크린샷이 없는 자리의 캔버스 그림(`data-motif`). 화면에 보일 때만 움직이고, 한 번에 하나만 움직이며, 움직임 줄이기 설정에서는 정지 화면 |
 | `assets/` | 프로젝트 스크린샷 |
 | `devserver.py` | 로컬 미리보기용 정적 서버 (캐시 방지) |
 | `.claude/launch.json` | 미리보기 서버 실행 설정 |

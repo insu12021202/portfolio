@@ -271,7 +271,11 @@ body.is-locked { overflow: hidden; }
 /* The small square-ish tile beside a side-project entry. */
 .motif--tile { aspect-ratio: 4 / 3; }
 
+/* Beside a detail-page section's paragraph (.wsec--split). */
+.motif--side { aspect-ratio: 16 / 10; }
+
 @media (max-width: 640px) {
   .motif--band,
-  .motif[data-motif="wiki"] { aspect-ratio: 4 / 3; }
+  .motif[data-motif="wiki"],
+  .motif--side { aspect-ratio: 4 / 3; }
 }
