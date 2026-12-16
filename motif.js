@@ -1307,11 +1307,11 @@
   }
 
   /* D. Architecture comparison: development knowledge goes down three
-     branches (RAG, Wiki, 혼합), each is checked in turn, and the branches
-     close into a single selected architecture. The page does not say which
-     approach won, so the scene does not name one. */
+     branches (RAG, Wiki, 혼합), each is checked in turn; RAG and Wiki then
+     fade back and only 혼합 carries on into the selected architecture. */
 
   var ARCH = ['RAG', 'Wiki', '혼합'];
+  var ARCH_PICK = 2;
 
   function sceneArch(c, w, h, t, p) {
     var s = Math.min(w, h);
@@ -1353,8 +1353,13 @@
 
     var merge = prog(lt, 6.6, 1.2);
     var sel = prog(lt, 7.8, 0.4);
+    var drop = easeOut(prog(lt, 6.3, 0.6));
 
     cys.forEach(function (cy, i) {
+      var picked = i === ARCH_PICK;
+      // Candidates that were compared but not chosen fade back.
+      var dim = picked ? 1 : 1 - 0.6 * drop;
+      c.globalAlpha = A * dim;
       // Branch out.
       c.strokeStyle = p.n300;
       c.lineWidth = 1.5;
@@ -1367,11 +1372,18 @@
         c.fillStyle = p.accent2;
         c.fillRect(q[0] - 3, q[1] - 3, 6, 6);
       }
-      // Branch in to the selection, drawn as the comparison closes.
-      c.strokeStyle = merge > 0 ? rgba(p.accent, 0.35 + 0.65 * merge) : p.n300;
+      // Branch in to the selection: only the chosen one lights up.
+      if (picked) {
+        c.strokeStyle = merge > 0 ? rgba(p.accent, 0.35 + 0.65 * merge) : p.n300;
+        c.lineWidth = merge > 0 ? 2.2 : 1.5;
+      } else {
+        c.save(); c.setLineDash([2, 4]);
+        c.strokeStyle = p.n300;
+      }
       branch(cy, ey, cx + cw / 2, ex - node - 4);
       c.stroke();
-      if (merge > 0 && merge < 1) {
+      if (!picked) c.restore();
+      if (picked && merge > 0 && merge < 1) {
         var q2 = bez(cy, ey, cx + cw / 2, ex - node - 4, easeInOut(merge));
         c.fillStyle = p.accent;
         c.fillRect(q2[0] - 3, q2[1] - 3, 6, 6);
@@ -1382,10 +1394,11 @@
       var scanStart = 3.2 + i * 1.05;
       var scan = prog(lt, scanStart, 1.0);
       var inScan = lt >= scanStart && lt < scanStart + 1.0;
-      c.fillStyle = arrive > 0 ? p.bg : p.n100;
+      var chosen = picked ? sel : 0;
+      c.fillStyle = chosen > 0 ? p.a100 : arrive > 0 ? p.bg : p.n100;
       c.fillRect(cx - cw / 2, cy - ch / 2, cw, ch);
-      c.strokeStyle = inScan ? p.accent : scan >= 1 ? p.n700 : p.n500;
-      c.lineWidth = inScan ? 2 : 1.3;
+      c.strokeStyle = inScan || chosen > 0 ? p.accent : scan >= 1 ? p.n700 : p.n500;
+      c.lineWidth = inScan || chosen > 0 ? 2 : 1.3;
       c.strokeRect(cx - cw / 2 + 0.65, cy - ch / 2 + 0.65, cw - 1.3, ch - 1.3);
       if (inScan) {
         c.fillStyle = rgba(p.accent, 0.1);
@@ -1402,11 +1415,12 @@
         if (rk > 0) {
           c.strokeStyle = p.accent;
           c.lineWidth = 1.4;
-          c.globalAlpha = A * rk;
+          c.globalAlpha = A * dim * rk;
           check(c, rx - 2, ry, clamp(ch * 0.2, 5, 9));
-          c.globalAlpha = A;
+          c.globalAlpha = A * dim;
         }
       }
+      c.globalAlpha = A;
     });
 
     // The selected architecture.
