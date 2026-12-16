@@ -11,6 +11,8 @@
  * Rules the engine keeps:
  *   - a motif only animates while it is on screen (IntersectionObserver)
  *     and while the tab is visible; its clock pauses when it leaves
+ *   - only one motif moves at a time: when several are on screen, the one
+ *     showing the most of itself plays and the others hold still
  *   - prefers-reduced-motion draws one representative frame and stops
  *   - colours come from the design-system custom properties and are re-read
  *     when the theme toggles, so light and dark both follow the tokens
@@ -893,12 +895,725 @@
     }
   }
 
+  /* ── Section motifs (detail pages 05 and 06) ────────────────────────────
+     Six smaller scenes that sit beside a section's paragraph. Each plays a
+     short story from its start the first time it becomes the active motif,
+     holds the finished state, then fades and repeats. Every word drawn is
+     one the page already uses. */
+
+  function label(c, str, x, y, px, color, align, base, weight) {
+    font(c, px, weight);
+    c.fillStyle = color;
+    c.textAlign = align || 'left';
+    c.textBaseline = base || 'middle';
+    c.fillText(str, x, y);
+  }
+
+  // Shrink a label until it fits maxW (never below min px).
+  function fitPx(c, str, px, min, maxW, weight) {
+    font(c, px, weight);
+    var tw = c.measureText(str).width;
+    return tw > maxW ? Math.max(min, px * maxW / tw) : px;
+  }
+
+  // Cycle fade: in over the first 0.5 s, out over the last `out` seconds.
+  function cycleAlpha(lt, cycle, out) {
+    return Math.min(1, lt / 0.5) * (1 - prog(lt, cycle - out, out));
+  }
+
+  // Positive: green circle with a plus. Negative: ink square with a minus.
+  // Shape carries the meaning as well as colour.
+  function sentMark(c, x, y, r, positive, p) {
+    c.lineWidth = Math.max(1.3, r * 0.28);
+    if (positive) {
+      c.fillStyle = p.accent;
+      c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = p.onAccent;
+      c.beginPath();
+      c.moveTo(x - r * 0.5, y); c.lineTo(x + r * 0.5, y);
+      c.moveTo(x, y - r * 0.5); c.lineTo(x, y + r * 0.5);
+      c.stroke();
+    } else {
+      c.fillStyle = p.n800;
+      c.fillRect(x - r * 0.9, y - r * 0.9, r * 1.8, r * 1.8);
+      c.strokeStyle = p.bg;
+      c.beginPath(); c.moveTo(x - r * 0.5, y); c.lineTo(x + r * 0.5, y); c.stroke();
+    }
+  }
+
+  function hashGlyph(c, cx, cy, g, color) {
+    c.strokeStyle = color;
+    c.lineWidth = Math.max(1.2, g * 0.28);
+    c.beginPath();
+    c.moveTo(cx - g * 0.35, cy - g); c.lineTo(cx - g * 0.55, cy + g);
+    c.moveTo(cx + g * 0.55, cy - g); c.lineTo(cx + g * 0.35, cy + g);
+    c.moveTo(cx - g, cy - g * 0.35); c.lineTo(cx + g, cy - g * 0.35);
+    c.moveTo(cx - g, cy + g * 0.35); c.lineTo(cx + g, cy + g * 0.35);
+    c.stroke();
+  }
+
+  /* A. Keyword digest: comments land in a feed on the right; each one
+     lengthens its keyword's bar on the left, positive from the left end
+     (solid, circle mark), negative after it (hatched, square mark). */
+
+  var DIGEST_KW = [0, 1, 2, 0, 2, 1, 1, 0, 2, 2, 1, 0];
+  var DIGEST_POS = [1, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1];
+
+  function sceneDigest(c, w, h, t, p) {
+    var s = Math.min(w, h);
+    var f = clamp(s * 0.045, 10, 12.5);
+    var CYCLE = 13, lt = t % CYCLE;
+    var A = cycleAlpha(lt, CYCLE, 0.9);
+    var SP = 0.8, T0 = 0.6, LAND = 0.35;
+    c.globalAlpha = A;
+
+    // The window: a header strip and a body.
+    var x0 = w * 0.05, y0 = h * 0.08, W = w * 0.9, H = h * 0.84;
+    var th = f * 2.3;
+    c.fillStyle = p.bg;
+    c.fillRect(x0, y0, W, H);
+    c.fillStyle = p.n200;
+    c.fillRect(x0, y0, W, th);
+    c.strokeStyle = p.n400;
+    c.lineWidth = 1;
+    c.strokeRect(x0 + 0.5, y0 + 0.5, W - 1, H - 1);
+    label(c, '키워드 다이제스트', x0 + 10, y0 + th / 2 + 0.5, f, p.n700, 'left', 'middle', 600);
+
+    // Left: three keyword rows.
+    var bodyY = y0 + th, bodyH = H - th;
+    var lx = x0 + 12, lw = W * 0.56 - 12;
+    var rowH = bodyH / 3;
+    var cs = clamp(rowH * 0.42, 14, 24);
+    var bx = lx + cs + 10, bw = lx + lw - bx;
+    var bh = cs * 0.62;
+    var unit = bw / 4.6;
+    var mr = clamp(bh * 0.36, 4, 7);
+
+    var n = Math.floor((lt - T0) / SP) + 1;
+    if (lt < T0) n = 0;
+    n = Math.min(n, DIGEST_KW.length);
+
+    for (var k = 0; k < 3; k++) {
+      var ry = bodyY + rowH * (k + 0.5);
+      var posW = 0, negW = 0, flash = 0;
+      for (var i = 0; i < n; i++) {
+        if (DIGEST_KW[i] !== k) continue;
+        var g = easeOut(prog(lt, T0 + i * SP + LAND, 0.45));
+        if (DIGEST_POS[i]) posW += g * unit; else negW += g * unit;
+        var age = lt - (T0 + i * SP + LAND);
+        if (age > 0 && age < 0.9) flash = Math.max(flash, Math.sin(age / 0.9 * Math.PI));
+      }
+      if (flash > 0) {
+        c.fillStyle = rgba(p.accent, 0.09 * flash * A);
+        c.fillRect(x0 + 1, ry - rowH / 2 + 2, W * 0.56, rowH - 4);
+      }
+      // Keyword chip.
+      c.fillStyle = p.gold;
+      c.fillRect(lx, ry - cs / 2, cs, cs);
+      hashGlyph(c, lx + cs / 2, ry, cs * 0.24, p.bg);
+      // Empty track, then positive and negative segments.
+      c.fillStyle = p.n200;
+      c.fillRect(bx, ry - bh / 2, bw, bh);
+      if (posW > 0) {
+        c.fillStyle = p.accent;
+        c.fillRect(bx, ry - bh / 2, posW, bh);
+      }
+      if (negW > 0) {
+        var nx = bx + posW;
+        c.fillStyle = p.n800;
+        c.fillRect(nx, ry - bh / 2, negW, bh);
+        c.save();
+        c.beginPath(); c.rect(nx, ry - bh / 2, negW, bh); c.clip();
+        c.strokeStyle = p.bg;
+        c.lineWidth = 1.2;
+        c.beginPath();
+        for (var hx = nx - bh; hx < nx + negW + bh; hx += 5) {
+          c.moveTo(hx, ry + bh / 2); c.lineTo(hx + bh, ry - bh / 2);
+        }
+        c.stroke();
+        c.restore();
+      }
+      // End marks, once a segment has something in it.
+      if (posW > mr * 2.4) sentMark(c, bx + mr + 2, ry, mr, true, p);
+      if (negW > mr * 2.4) sentMark(c, bx + posW + negW - mr - 2, ry, mr, false, p);
+    }
+
+    // Right: the comment feed, newest at the bottom.
+    var fx = x0 + W * 0.6, fw = W * 0.4 - 12;
+    var top = bodyY + 8, bottom = y0 + H - 8;
+    c.strokeStyle = p.n300;
+    c.beginPath(); c.moveTo(fx - 8.5, bodyY + 6); c.lineTo(fx - 8.5, y0 + H - 6); c.stroke();
+    c.save();
+    c.beginPath(); c.rect(fx - 4, top, fw + 8, bottom - top); c.clip();
+    var bbh = clamp(h * 0.1, 20, 32), gap = 8;
+    var slide = n ? 1 - easeOut(prog(lt, T0 + (n - 1) * SP, 0.4)) : 0;
+    for (var j = n - 1; j >= 0; j--) {
+      var from = n - 1 - j;
+      var by = bottom - (from + 1) * (bbh + gap) + gap + slide * (bbh + gap);
+      if (by + bbh < top) break;
+      var ia = j === n - 1 ? 1 - slide : 1;
+      c.globalAlpha = A * ia;
+      c.fillStyle = p.n100;
+      c.strokeStyle = p.n400;
+      c.lineWidth = 1;
+      bubble(c, fx, by, fw, bbh - 5, false);
+      c.fill(); c.stroke();
+      var mr2 = clamp(bbh * 0.2, 4, 6.5);
+      sentMark(c, fx + 6 + mr2, by + (bbh - 5) / 2, mr2, !!DIGEST_POS[j], p);
+      c.fillStyle = p.n400;
+      var tx = fx + 12 + mr2 * 2;
+      c.fillRect(tx, by + (bbh - 5) * 0.36, (fx + fw - 8 - tx) * (0.6 + hash(j * 3) * 0.4), 2);
+      c.fillRect(tx, by + (bbh - 5) * 0.62, (fx + fw - 8 - tx) * (0.3 + hash(j * 5) * 0.3), 2);
+    }
+    c.restore();
+    c.globalAlpha = 1;
+  }
+
+  /* B. Design system: scattered, mismatched component tiles move one by
+     one into an even grid in one style; 26 marks fill below as they do. */
+
+  function compTile(c, kind, tw, th, stroke, fill, ink) {
+    c.fillStyle = fill;
+    c.fillRect(-tw / 2, -th / 2, tw, th);
+    c.strokeStyle = stroke;
+    c.lineWidth = 1.3;
+    c.strokeRect(-tw / 2 + 0.65, -th / 2 + 0.65, tw - 1.3, th - 1.3);
+    c.fillStyle = ink;
+    var u = tw / 10;
+    if (kind === 0) { // button
+      c.fillRect(-u * 2.2, -1, u * 4.4, 2);
+    } else if (kind === 1) { // input with caret
+      c.fillRect(-tw / 2 + u * 1.2, -th * 0.22, 1.5, th * 0.44);
+      c.fillRect(-tw / 2 + u * 2, -1, u * 4, 2);
+    } else if (kind === 2) { // card
+      c.fillRect(-tw / 2, -th / 2, tw, th * 0.26);
+      c.fillRect(-u * 3.4, th * 0.02, u * 6.8, 1.6);
+      c.fillRect(-u * 3.4, th * 0.24, u * 4.2, 1.6);
+    } else { // toggle
+      c.fillRect(-u * 3, -th * 0.18, u * 6, th * 0.36);
+      c.fillStyle = fill;
+      c.fillRect(u * 0.4, -th * 0.12, u * 2.2, th * 0.24);
+    }
+  }
+
+  function sceneSystem(c, w, h, t, p) {
+    var s = Math.min(w, h);
+    var f = clamp(s * 0.045, 10, 12.5);
+    var CYCLE = 11.5, lt = t % CYCLE;
+    var A = cycleAlpha(lt, CYCLE, 0.9);
+    var N = 12, COLS = 4, ROWS = 3;
+    c.globalAlpha = A;
+
+    // After: an even grid on the right, titled.
+    var gx0 = w * 0.55, gx1 = w * 0.95, gy0 = h * 0.2, gy1 = h * 0.7;
+    var cell = Math.min((gx1 - gx0) / COLS, (gy1 - gy0) / ROWS);
+    var tw = cell * 0.82, th = tw * 0.62;
+    var gox = gx1 - cell * COLS, goy = gy0 + ((gy1 - gy0) - cell * ROWS) / 2;
+    label(c, '디자인 시스템 2.0', gx1, h * 0.1, fitPx(c, '디자인 시스템 2.0', f, 9, gx1 - gx0, 700), p.n700, 'right', 'middle', 700);
+    c.strokeStyle = p.n300;
+    c.lineWidth = 1;
+    for (var gi = 0; gi < N; gi++) {
+      var ex = gox + (gi % COLS + 0.5) * cell, ey = goy + (Math.floor(gi / COLS) + 0.5) * cell;
+      c.save(); c.setLineDash([2, 3]);
+      c.strokeRect(ex - tw / 2 + 0.5, ey - th / 2 + 0.5, tw - 1, th - 1);
+      c.restore();
+    }
+
+    // The arrow between before and after.
+    var ax = w * 0.49, ay = h * 0.45, as = clamp(s * 0.04, 6, 11);
+    c.strokeStyle = p.n500;
+    c.lineWidth = 1.5;
+    c.beginPath();
+    c.moveTo(ax - as, ay); c.lineTo(ax + as, ay);
+    c.moveTo(ax + as * 0.3, ay - as * 0.65); c.lineTo(ax + as, ay); c.lineTo(ax + as * 0.3, ay + as * 0.65);
+    c.stroke();
+
+    var beforeInk = [p.n500, p.gold, p.accent2, p.n700];
+    // Faint outlines keep the scattered "before" readable after the move.
+    c.save();
+    c.setLineDash([2, 3]);
+    c.strokeStyle = rgba(p.n500, 0.55);
+    c.lineWidth = 1;
+    for (var gh = 0; gh < N; gh++) {
+      var gz = 0.7 + hash(gh * 7 + 4) * 0.55, gth = th * gz * (0.8 + hash(gh * 7 + 6) * 0.5);
+      c.save();
+      c.translate(w * (0.07 + hash(gh * 7 + 1) * 0.3), h * (0.18 + hash(gh * 7 + 2) * 0.56));
+      c.rotate((hash(gh * 7 + 3) - 0.5) * 0.9);
+      c.strokeRect(-tw * gz / 2, -gth / 2, tw * gz, gth);
+      c.restore();
+    }
+    c.restore();
+    for (var i = 0; i < N; i++) {
+      var kind = i % 4;
+      var sx = w * (0.07 + hash(i * 7 + 1) * 0.3), sy = h * (0.18 + hash(i * 7 + 2) * 0.56);
+      var rot = (hash(i * 7 + 3) - 0.5) * 0.9;
+      var sc = 0.7 + hash(i * 7 + 4) * 0.55;
+      var tx = gox + (i % COLS + 0.5) * cell, ty = goy + (Math.floor(i / COLS) + 0.5) * cell;
+      var k = easeInOut(prog(lt, 0.6 + i * 0.42, 0.85));
+      var lift = Math.sin(k * Math.PI) * h * 0.05;
+      c.save();
+      c.translate(lerp(sx, tx, k), lerp(sy, ty, k) - lift);
+      c.rotate(rot * (1 - k));
+      var z = lerp(sc, 1, k);
+      var col = beforeInk[Math.floor(hash(i * 7 + 5) * 4)];
+      if (k < 0.5) compTile(c, kind, tw * z, th * z * (0.8 + hash(i * 7 + 6) * 0.5), col, p.bg, col);
+      else compTile(c, kind, tw, th, p.accent, p.a100, p.accent);
+      c.restore();
+    }
+
+    // 26 improvement marks, two rows of 13, filling as the tiles settle.
+    var dr = clamp(s * 0.013, 2.4, 4);
+    var dgap = (gx1 - gx0) / 13;
+    var dy0 = h * 0.8, dy1 = dy0 + dr * 3.2;
+    for (var d = 0; d < 26; d++) {
+      var dx = gx0 + (d % 13 + 0.5) * dgap, dyy = d < 13 ? dy0 : dy1;
+      var on = prog(lt, 0.8 + d * (5.4 / 26), 0.2);
+      c.fillStyle = on > 0 ? p.accent : p.n300;
+      c.beginPath(); c.arc(dx, dyy, dr * (on > 0 ? 0.8 + 0.2 * on : 0.8), 0, Math.PI * 2); c.fill();
+    }
+    var lk = prog(lt, 6.6, 0.5);
+    if (lk > 0) {
+      c.globalAlpha = A * lk;
+      var lp = fitPx(c, '개선 사항 26건', f * 1.05, 9, gx0 - w * 0.09, 700);
+      label(c, '개선 사항 26건', gx0 - w * 0.04, (dy0 + dy1) / 2, lp, p.n800, 'right', 'middle', 700);
+    }
+    c.globalAlpha = 1;
+  }
+
+  /* C. Launch timeline: the user service lane runs from 2026.03, the
+     admin lane joins at 2026.10 and ends in a gold mark at 2026.12.11;
+     afterwards the user lane keeps a pulse running (운영 중). */
+
+  function sceneLaunch(c, w, h, t, p) {
+    var s = Math.min(w, h);
+    var f = clamp(s * 0.045, 10, 12.5);
+    var CYCLE = 12, lt = t % CYCLE;
+    var A = cycleAlpha(lt, CYCLE, 0.9);
+    c.globalAlpha = A;
+
+    var xa = w * 0.08, xb = w * 0.9;
+    var M0 = 3, M1 = 12.9;
+    var X = function (m) { return lerp(xa, xb, (m - M0) / (M1 - M0)); };
+    var mOct = 10, mOpen = 12 + 10 / 31, mNow = M1;
+    var yU = h * 0.3, yA = h * 0.56, yAx = h * 0.8;
+    var lw = clamp(s * 0.022, 3, 6);
+
+    // Playhead sweeps Mar → end over 6 s.
+    var head = lerp(M0, mNow, easeInOut(prog(lt, 0.4, 6)));
+
+    // Axis and the three dated ticks.
+    c.strokeStyle = p.n400;
+    c.lineWidth = 1;
+    c.beginPath(); c.moveTo(xa, yAx + 0.5); c.lineTo(xb, yAx + 0.5); c.stroke();
+    var ticks = [[M0, '2026.03'], [mOct, '2026.10'], [mOpen, '2026.12.11']];
+    var fd = fitPx(c, '2026.12.11', f * 0.95, 8.5, (X(mOpen) - X(mOct)) * 1.05, 600);
+    ticks.forEach(function (tk, ti) {
+      var x = X(tk[0]);
+      var reached = head >= tk[0] - 0.01;
+      c.strokeStyle = reached ? p.n700 : p.n400;
+      c.beginPath(); c.moveTo(x + 0.5, yAx - 4); c.lineTo(x + 0.5, yAx + 4); c.stroke();
+      var al = ti === 0 ? 'left' : ti === 2 ? 'right' : 'center';
+      if (ti === 2 && x + 30 < w * 0.97) al = 'center';
+      label(c, tk[1], ti === 0 ? x - 2 : x, yAx + 8 + fd * 0.6, fd, reached ? p.n800 : p.n500, al, 'middle', 600);
+    });
+
+    // Faint vertical guides from each date up to the lanes.
+    c.save(); c.setLineDash([2, 4]); c.strokeStyle = rgba(p.n500, 0.5);
+    [mOct, mOpen].forEach(function (m) {
+      if (head < m) return;
+      c.beginPath(); c.moveTo(X(m) + 0.5, yU); c.lineTo(X(m) + 0.5, yAx - 5); c.stroke();
+    });
+    c.restore();
+
+    // Lane labels.
+    var fl = fitPx(c, '관리자 서비스', f, 9, X(mOct) - xa - lw * 1.3 - 10, 700);
+    label(c, '사용자 서비스', xa, yU - lw - f * 0.9, fl, p.n800, 'left', 'middle', 700);
+    if (head >= mOct) {
+      c.globalAlpha = A * prog(lt, 0.4 + 6 * 0.62, 0.5);
+      label(c, '관리자 서비스', X(mOct) - lw * 1.3 - 8, yA, fl, p.n800, 'right', 'middle', 700);
+      c.globalAlpha = A;
+    }
+
+    // Tracks (unfilled), then the filled part up to the playhead.
+    c.lineCap = 'butt';
+    c.strokeStyle = p.n300;
+    c.lineWidth = lw;
+    c.beginPath(); c.moveTo(xa, yU); c.lineTo(xb, yU); c.stroke();
+    c.beginPath(); c.moveTo(X(mOct), yA); c.lineTo(X(mOpen), yA); c.stroke();
+    c.strokeStyle = p.accent;
+    c.beginPath(); c.moveTo(xa, yU); c.lineTo(X(head), yU); c.stroke();
+    if (head > mOct) {
+      c.beginPath(); c.moveTo(X(mOct), yA); c.lineTo(X(Math.min(head, mOpen)), yA); c.stroke();
+    }
+    // Start nodes.
+    [[xa, yU, head >= M0], [X(mOct), yA, head >= mOct]].forEach(function (n) {
+      c.fillStyle = n[2] ? p.accent : p.bg;
+      c.strokeStyle = n[2] ? p.accent : p.n500;
+      c.lineWidth = 1.5;
+      c.beginPath(); c.arc(n[0], n[1], lw * 1.3, 0, Math.PI * 2); c.fill(); c.stroke();
+    });
+
+    // Arrow head at the end of the user lane once the playhead is there.
+    if (head >= mNow - 0.05) {
+      c.fillStyle = p.accent;
+      c.beginPath();
+      c.moveTo(xb + lw * 2.4, yU); c.lineTo(xb - 1, yU - lw * 1.6); c.lineTo(xb - 1, yU + lw * 1.6);
+      c.closePath(); c.fill();
+    }
+
+    // The open: a gold diamond with a ring that expands once.
+    var openAt = 0.4 + 6 * easeInOutInv((mOpen - M0) / (mNow - M0));
+    var ok = prog(lt, openAt, 0.35);
+    if (ok > 0) {
+      var ox = X(mOpen), r = lw * 2.4 * easeOut(ok);
+      var ring = prog(lt, openAt, 1.1);
+      if (ring < 1) {
+        c.strokeStyle = rgba(p.gold, 0.8 * (1 - ring));
+        c.lineWidth = 2;
+        c.beginPath(); c.arc(ox, yA, lw * 2.4 + ring * s * 0.12, 0, Math.PI * 2); c.stroke();
+      }
+      c.fillStyle = p.gold;
+      c.beginPath();
+      c.moveTo(ox, yA - r); c.lineTo(ox + r, yA); c.lineTo(ox, yA + r); c.lineTo(ox - r, yA);
+      c.closePath(); c.fill();
+      c.globalAlpha = A * ok;
+      var fo = fitPx(c, '상용 오픈', f, 9, w * 0.3, 700);
+      var oxL = Math.min(ox, w * 0.97 - c.measureText('상용 오픈').width / 2);
+      label(c, '상용 오픈', oxL, yA + r + f * 1.1, fo, p.n800, 'center', 'middle', 700);
+      c.globalAlpha = A;
+    }
+
+    // 운영 중: pulses running along the user lane after the sweep.
+    var opK = prog(lt, 6.5, 0.5);
+    if (opK > 0) {
+      for (var q = 0; q < 3; q++) {
+        var u = ((lt - 6.5) * 0.22 + q / 3) % 1;
+        var px = lerp(X(mOpen), xb, u);
+        c.fillStyle = rgba(p.gold, opK * Math.sin(u * Math.PI));
+        c.beginPath(); c.arc(px, yU, lw * 0.9, 0, Math.PI * 2); c.fill();
+      }
+      c.globalAlpha = A * opK;
+      label(c, '운영 중', xb, yU + lw + f * 1.1, f, p.accent, 'right', 'middle', 700);
+      c.globalAlpha = A;
+    }
+    c.globalAlpha = 1;
+  }
+
+  // Inverse of easeInOut on [0, 1], by bisection (used once per frame).
+  function easeInOutInv(y) {
+    var lo = 0, hi = 1;
+    for (var i = 0; i < 18; i++) { var mid = (lo + hi) / 2; if (easeInOut(mid) < y) lo = mid; else hi = mid; }
+    return (lo + hi) / 2;
+  }
+
+  /* D. Architecture comparison: development knowledge goes down three
+     branches (RAG, Wiki, 혼합), each is checked in turn, and the branches
+     close into a single selected architecture. The page does not say which
+     approach won, so the scene does not name one. */
+
+  var ARCH = ['RAG', 'Wiki', '혼합'];
+
+  function sceneArch(c, w, h, t, p) {
+    var s = Math.min(w, h);
+    var f = clamp(s * 0.045, 10, 12.5);
+    var CYCLE = 12, lt = t % CYCLE;
+    var A = cycleAlpha(lt, CYCLE, 0.9);
+    c.globalAlpha = A;
+
+    var sx = w * 0.11, sy = h * 0.47;
+    var cx = w * 0.47, cw = clamp(w * 0.24, 64, 130), ch = clamp(h * 0.17, 30, 48);
+    var cys = [h * 0.17, h * 0.47, h * 0.77];
+    var ex = w * 0.86, ey = sy;
+    var node = clamp(s * 0.05, 9, 16);
+
+    // Source: a small stack of documents.
+    for (var d = 2; d >= 0; d--) {
+      c.fillStyle = p.bg;
+      c.strokeStyle = d ? p.n500 : p.n700;
+      c.lineWidth = 1.3;
+      c.fillRect(sx - node + d * 3, sy - node * 1.2 - d * 3, node * 2, node * 2.4);
+      c.strokeRect(sx - node + d * 3 + 0.65, sy - node * 1.2 - d * 3 + 0.65, node * 2 - 1.3, node * 2.4 - 1.3);
+    }
+    c.fillStyle = p.n400;
+    c.fillRect(sx - node * 0.6, sy - node * 0.5, node * 1.2, 1.5);
+    c.fillRect(sx - node * 0.6, sy, node * 0.9, 1.5);
+    var fs = fitPx(c, '개발 지식', f, 9, sx * 2 - 4, 600);
+    label(c, '개발 지식', sx, sy + node * 1.2 + fs * 1.1, fs, p.n700, 'center', 'middle', 600);
+
+    function branch(y0, y1, xA, xB) {
+      c.beginPath();
+      c.moveTo(xA, y0);
+      c.bezierCurveTo(lerp(xA, xB, 0.5), y0, lerp(xA, xB, 0.5), y1, xB, y1);
+    }
+    function bez(y0, y1, xA, xB, k) {
+      var mk = 1 - k, xm = lerp(xA, xB, 0.5);
+      return [mk * mk * mk * xA + 3 * mk * mk * k * xm + 3 * mk * k * k * xm + k * k * k * xB,
+              mk * mk * mk * y0 + 3 * mk * mk * k * y0 + 3 * mk * k * k * y1 + k * k * k * y1];
+    }
+
+    var merge = prog(lt, 6.6, 1.2);
+    var sel = prog(lt, 7.8, 0.4);
+
+    cys.forEach(function (cy, i) {
+      // Branch out.
+      c.strokeStyle = p.n300;
+      c.lineWidth = 1.5;
+      branch(sy, cy, sx + node + 6, cx - cw / 2);
+      c.stroke();
+      // Pulse travelling out to the candidate.
+      var pk = prog(lt, 0.6 + i * 0.35, 1.2);
+      if (pk > 0 && pk < 1) {
+        var q = bez(sy, cy, sx + node + 6, cx - cw / 2, easeInOut(pk));
+        c.fillStyle = p.accent2;
+        c.fillRect(q[0] - 3, q[1] - 3, 6, 6);
+      }
+      // Branch in to the selection, drawn as the comparison closes.
+      c.strokeStyle = merge > 0 ? rgba(p.accent, 0.35 + 0.65 * merge) : p.n300;
+      branch(cy, ey, cx + cw / 2, ex - node - 4);
+      c.stroke();
+      if (merge > 0 && merge < 1) {
+        var q2 = bez(cy, ey, cx + cw / 2, ex - node - 4, easeInOut(merge));
+        c.fillStyle = p.accent;
+        c.fillRect(q2[0] - 3, q2[1] - 3, 6, 6);
+      }
+
+      // Candidate card: checked in turn by a scanning frame.
+      var arrive = prog(lt, 0.6 + i * 0.35 + 1.1, 0.3);
+      var scanStart = 3.2 + i * 1.05;
+      var scan = prog(lt, scanStart, 1.0);
+      var inScan = lt >= scanStart && lt < scanStart + 1.0;
+      c.fillStyle = arrive > 0 ? p.bg : p.n100;
+      c.fillRect(cx - cw / 2, cy - ch / 2, cw, ch);
+      c.strokeStyle = inScan ? p.accent : scan >= 1 ? p.n700 : p.n500;
+      c.lineWidth = inScan ? 2 : 1.3;
+      c.strokeRect(cx - cw / 2 + 0.65, cy - ch / 2 + 0.65, cw - 1.3, ch - 1.3);
+      if (inScan) {
+        c.fillStyle = rgba(p.accent, 0.1);
+        c.fillRect(cx - cw / 2, cy - ch / 2, cw * easeOut(scan), ch);
+      }
+      var fc = fitPx(c, ARCH[i], f * 1.05, 9, cw * 0.55, 700);
+      label(c, ARCH[i], cx - cw / 2 + 9, cy, fc, p.n800, 'left', 'middle', 700);
+      // Three check rows on the right of the card.
+      for (var r = 0; r < 3; r++) {
+        var rk = prog(lt, scanStart + 0.15 + r * 0.25, 0.2);
+        var rx = cx + cw / 2 - 10, ry = cy - ch * 0.28 + r * ch * 0.28;
+        c.fillStyle = p.n300;
+        c.fillRect(rx - cw * 0.3, ry - 1, cw * 0.22, 2);
+        if (rk > 0) {
+          c.strokeStyle = p.accent;
+          c.lineWidth = 1.4;
+          c.globalAlpha = A * rk;
+          check(c, rx - 2, ry, clamp(ch * 0.2, 5, 9));
+          c.globalAlpha = A;
+        }
+      }
+    });
+
+    // The selected architecture.
+    c.fillStyle = sel > 0 ? p.gold : p.bg;
+    c.strokeStyle = sel > 0 ? p.gold : p.n500;
+    c.lineWidth = 1.5;
+    c.beginPath(); c.arc(ex, ey, node * (1 + 0.15 * Math.sin(sel * Math.PI)), 0, Math.PI * 2); c.fill(); c.stroke();
+    if (sel > 0) {
+      c.strokeStyle = p.bg;
+      c.lineWidth = 2;
+      c.globalAlpha = A * sel;
+      check(c, ex, ey, node * 1.0);
+    }
+    c.globalAlpha = A * (0.45 + 0.55 * sel);
+    var fe = fitPx(c, '아키텍처 선정', f, 9, (w - ex) * 2 - 6, 700);
+    label(c, '아키텍처 선정', ex, ey + node + fe * 1.2, fe, p.n800, 'center', 'middle', 700);
+    c.globalAlpha = 1;
+  }
+
+  /* E. Protection and quality: a scan masks parts of a document's lines,
+     then a Golden Questions list is checked row by row. */
+
+  var GUARD_LINES = [
+    [[0, 0.9]], [[0, 0.3], [0.32, 0.6, 1], [0.62, 0.84]], [[0, 0.72]],
+    [[0, 0.18], [0.2, 0.46, 1], [0.48, 0.9]], [[0, 0.55], [0.57, 0.8, 1]], [[0, 0.64]]
+  ];
+
+  function sceneGuard(c, w, h, t, p) {
+    var s = Math.min(w, h);
+    var f = clamp(s * 0.045, 10, 12.5);
+    var CYCLE = 11.5, lt = t % CYCLE;
+    var A = cycleAlpha(lt, CYCLE, 0.9);
+    c.globalAlpha = A;
+
+    // Left: the document being masked.
+    var dx = w * 0.05, dw = w * 0.46, dy = h * 0.2, dh = h * 0.72;
+    var fm = fitPx(c, '민감정보 마스킹', f, 9, dw, 700);
+    label(c, '민감정보 마스킹', dx, h * 0.1, fm, p.n800, 'left', 'middle', 700);
+    c.fillStyle = p.bg;
+    c.fillRect(dx, dy, dw, dh);
+    c.strokeStyle = p.n400;
+    c.lineWidth = 1;
+    c.strokeRect(dx + 0.5, dy + 0.5, dw - 1, dh - 1);
+    var pad = clamp(dw * 0.08, 8, 16);
+    var lx = dx + pad, lw = dw - pad * 2;
+    var lh = (dh - pad * 2) / GUARD_LINES.length;
+    var scanY = lerp(dy, dy + dh, easeInOut(prog(lt, 0.5, 3.4)));
+    var scanning = lt > 0.5 && lt < 3.9;
+    var barH = clamp(lh * 0.32, 4, 8);
+
+    GUARD_LINES.forEach(function (segs, li) {
+      var ly = dy + pad + lh * (li + 0.5);
+      segs.forEach(function (sg) {
+        var x0 = lx + sg[0] * lw, x1 = lx + sg[1] * lw;
+        if (!sg[2]) {
+          c.fillStyle = p.n400;
+          c.fillRect(x0, ly - 1, x1 - x0, 2);
+          return;
+        }
+        // A sensitive span: text first, then a mask sliding across it.
+        var mk = scanY > ly ? easeOut(prog(lt, 0.5 + 3.4 * ((ly - dy) / dh) * 0.85, 0.45)) : 0;
+        c.fillStyle = p.gold;
+        c.fillRect(x0, ly - 1, x1 - x0, 2);
+        if (mk > 0) {
+          c.fillStyle = p.n800;
+          c.fillRect(x0 - 1, ly - barH / 2, (x1 - x0 + 2) * mk, barH);
+        }
+      });
+    });
+    if (scanning) {
+      c.strokeStyle = rgba(p.accent, 0.8);
+      c.lineWidth = 1.5;
+      c.beginPath(); c.moveTo(dx + 2, scanY); c.lineTo(dx + dw - 2, scanY); c.stroke();
+      c.fillStyle = rgba(p.accent, 0.08);
+      c.fillRect(dx + 1, Math.max(dy + 1, scanY - lh), dw - 2, Math.min(lh, scanY - dy - 1));
+    }
+
+    // Right: the Golden Questions list.
+    var gx = w * 0.57, gw = w * 0.38;
+    var fg = fitPx(c, 'Golden Questions', f, 9, gw, 700);
+    label(c, 'Golden Questions', gx, h * 0.1, fg, p.n800, 'left', 'middle', 700);
+    var rows = 5, rh = dh / rows;
+    var box = clamp(rh * 0.42, 10, 18);
+    for (var r = 0; r < rows; r++) {
+      var ry = dy + rh * (r + 0.5);
+      var ck = prog(lt, 4.2 + r * 0.55, 0.3);
+      c.fillStyle = ck > 0 ? p.a100 : p.bg;
+      c.fillRect(gx, ry - box / 2, box, box);
+      c.strokeStyle = ck > 0 ? p.accent : p.n500;
+      c.lineWidth = 1.3;
+      c.strokeRect(gx + 0.65, ry - box / 2 + 0.65, box - 1.3, box - 1.3);
+      if (ck > 0) {
+        c.strokeStyle = p.accent;
+        c.lineWidth = 2;
+        c.globalAlpha = A * ck;
+        check(c, gx + box / 2, ry, box * 0.7);
+        c.globalAlpha = A;
+      }
+      c.fillStyle = ck >= 1 ? p.n600 : p.n400;
+      c.fillRect(gx + box + 8, ry - 1, (gw - box - 8) * (0.55 + hash(r * 11) * 0.45), 2);
+    }
+    // A thin rule ties the finished list together.
+    var done = prog(lt, 4.2 + rows * 0.55 + 0.2, 0.5);
+    if (done > 0) {
+      c.fillStyle = p.accent;
+      c.fillRect(gx - 8, dy, 3, dh * easeOut(done));
+    }
+    c.globalAlpha = 1;
+  }
+
+  /* F. Pilot then wider use: fourteen dots (two weeks) light up in the
+     pilot project, then travel over to 아이리플랫 and settle there. */
+
+  function sceneSpread(c, w, h, t, p) {
+    var s = Math.min(w, h);
+    var f = clamp(s * 0.045, 10, 12.5);
+    var CYCLE = 12, lt = t % CYCLE;
+    var A = cycleAlpha(lt, CYCLE, 0.9);
+    c.globalAlpha = A;
+
+    var R = Math.min(w * 0.19, h * 0.27);
+    var ax = w * 0.26, bx = w * 0.76, cy = h * 0.47;
+    var dr = clamp(R * 0.07, 2.6, 5);
+
+    // Pilot dots: 7 × 2 grid inside the left circle.
+    function pilotXY(i) {
+      var col = i % 7, row = Math.floor(i / 7);
+      var gw = R * 1.3;
+      return [ax - gw / 2 + col * gw / 6, cy - R * 0.14 + row * R * 0.28];
+    }
+    // Destination dots: a small sunflower inside the right circle.
+    function destXY(i) {
+      var a = i * 2.39996, rr = R * 0.72 * Math.sqrt((i + 0.6) / 14);
+      return [bx + Math.cos(a) * rr, cy + Math.sin(a) * rr];
+    }
+
+    var dest = prog(lt, 5.2, 0.4);
+    // Circles.
+    [[ax, true], [bx, false]].forEach(function (cc) {
+      var on = cc[1] ? prog(lt, 0.4, 0.4) : dest;
+      c.fillStyle = p.bg;
+      c.beginPath(); c.arc(cc[0], cy, R, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = on > 0.5 ? p.accent : p.n500;
+      c.lineWidth = 1.5;
+      if (!cc[1] && on < 0.5) { c.save(); c.setLineDash([3, 4]); }
+      c.beginPath(); c.arc(cc[0], cy, R, 0, Math.PI * 2); c.stroke();
+      if (!cc[1] && on < 0.5) c.restore();
+    });
+
+    // The arc between them, and its label.
+    var midX = (ax + bx) / 2, arcY = cy - R * 1.05;
+    var peakY = (2 * (cy - R * 0.72) + 2 * (arcY - R * 0.35)) / 4;
+    c.save(); c.setLineDash([3, 5]);
+    c.strokeStyle = p.n400;
+    c.lineWidth = 1.2;
+    c.beginPath(); c.moveTo(ax + R * 0.7, cy - R * 0.72); c.quadraticCurveTo(midX, arcY - R * 0.35, bx - R * 0.7, cy - R * 0.72); c.stroke();
+    c.restore();
+    var fx = fitPx(c, '적용 확대', f, 9, (bx - ax) * 0.6, 700);
+    c.globalAlpha = A * (0.4 + 0.6 * dest);
+    label(c, '적용 확대', midX, peakY - 6, fx, dest > 0 ? p.accent : p.n600, 'center', 'bottom', 700);
+    c.globalAlpha = A;
+
+    // Day dots fill one by one, then each crosses over.
+    for (var i = 0; i < 14; i++) {
+      var on = prog(lt, 0.8 + i * 0.28, 0.2);
+      var a = pilotXY(i);
+      c.fillStyle = on > 0 ? p.accent : p.n300;
+      c.beginPath(); c.arc(a[0], a[1], dr, 0, Math.PI * 2); c.fill();
+      var mk = prog(lt, 5.4 + i * 0.16, 1.1);
+      if (mk > 0) {
+        var b = destXY(i), k = easeInOut(mk), mk1 = 1 - k;
+        var hx = midX, hy = arcY - R * 0.35;
+        var px = mk1 * mk1 * a[0] + 2 * mk1 * k * hx + k * k * b[0];
+        var py = mk1 * mk1 * a[1] + 2 * mk1 * k * hy + k * k * b[1];
+        c.fillStyle = mk < 1 ? p.gold : p.accent;
+        c.beginPath(); c.arc(px, py, dr, 0, Math.PI * 2); c.fill();
+      }
+    }
+
+    // Labels under each circle.
+    var maxL = Math.min(ax, midX - ax) * 2 - 6;
+    var fp = fitPx(c, '키워드 트렌드 분석 SaaS', f, 8.5, maxL, 700);
+    label(c, '키워드 트렌드 분석 SaaS', ax, cy + R + fp * 1.2, fp, p.n800, 'center', 'middle', 700);
+    var lp = prog(lt, 0.8 + 14 * 0.28, 0.4);
+    c.globalAlpha = A * (0.45 + 0.55 * lp);
+    var f2 = fitPx(c, '2주 시범 운영', f * 0.95, 8.5, maxL, 600);
+    label(c, '2주 시범 운영', ax, cy + R + fp * 1.2 + f2 * 1.45, f2, lp > 0 ? p.accent : p.n600, 'center', 'middle', 600);
+    c.globalAlpha = A * (0.45 + 0.55 * dest);
+    label(c, '아이리플랫', bx, cy + R + fp * 1.2, fitPx(c, '아이리플랫', f, 8.5, maxL, 700), p.n800, 'center', 'middle', 700);
+    c.globalAlpha = 1;
+  }
+
+  // `start`: where the clock begins the first time the motif plays, for
+  // scenes that tell a story from the beginning. `still` is the reduced-
+  // motion frame and the frame shown before a motif has played.
   var SCENES = {
     sentiment: { draw: sceneSentiment, still: 9.6 },
     wiki: { draw: sceneWiki, still: 7.6 },
     rules: { draw: sceneRules, still: 2.3 },
     chat: { draw: sceneChat, still: 9.5 },
-    escape: { draw: sceneEscape, still: 7.5 }
+    escape: { draw: sceneEscape, still: 7.5 },
+    digest: { draw: sceneDigest, still: 10.5, start: 0 },
+    system: { draw: sceneSystem, still: 8.5, start: 0 },
+    launch: { draw: sceneLaunch, still: 9.5, start: 0 },
+    arch: { draw: sceneArch, still: 9.5, start: 0 },
+    guard: { draw: sceneGuard, still: 8.5, start: 0 },
+    spread: { draw: sceneSpread, still: 9.5, start: 0 }
   };
 
   /* ── Engine ──────────────────────────────────────────────────────────── */
@@ -925,7 +1640,8 @@
     c.setTransform(item.dpr, 0, 0, item.dpr, 0, 0);
     c.clearRect(0, 0, item.w, item.h);
     c.save();
-    item.scene.draw(c, item.w, item.h, reduce.matches ? item.scene.still : item.clock, palette);
+    var t = reduce.matches || !item.played ? item.scene.still : item.clock;
+    item.scene.draw(c, item.w, item.h, t, palette);
     c.restore();
   }
 
@@ -935,7 +1651,7 @@
     var canvas = el.querySelector('canvas') || el.appendChild(document.createElement('canvas'));
     var ctx = canvas.getContext('2d');
     if (!ctx) return;
-    var item = { el: el, canvas: canvas, ctx: ctx, scene: scene, clock: scene.still, visible: false, w: 0, h: 0, dpr: 1 };
+    var item = { el: el, canvas: canvas, ctx: ctx, scene: scene, clock: scene.still, played: false, visible: false, w: 0, h: 0, dpr: 1 };
     items.push(item);
     size(item);
   });
@@ -949,15 +1665,37 @@
     // high-refresh screens gain nothing at this pace of motion.
     if (dt && dt < (coarse.matches ? 1 / 32 : 1 / 64)) { raf = requestAnimationFrame(frame); return; }
     last = now;
-    var any = false;
+    // One moving motif per screen: of those on screen, the one showing the
+    // most of itself plays; the rest hold the frame they had.
+    var item = pickActive();
+    if (item) {
+      if (!item.played) {
+        item.played = true;
+        item.clock = item.scene.start != null ? item.scene.start : item.scene.still;
+      } else {
+        item.clock += dt;
+      }
+      paint(item);
+    }
+    // Keep ticking while anything is near the viewport (an item inside the
+    // observer's margin is "visible" but shows nothing yet).
+    if (items.some(function (i) { return i.visible; })) raf = requestAnimationFrame(frame);
+    else last = 0;
+  }
+
+  function pickActive() {
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    var best = null, bestShown = 0, bestDist = Infinity;
     items.forEach(function (item) {
       if (!item.visible) return;
-      any = true;
-      item.clock += dt;
-      paint(item);
+      var r = item.el.getBoundingClientRect();
+      var shown = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0)) / (r.height || 1);
+      var dist = Math.abs((r.top + r.bottom) / 2 - vh / 2);
+      if (shown > bestShown + 0.05 || (Math.abs(shown - bestShown) <= 0.05 && dist < bestDist)) {
+        best = item; bestShown = shown; bestDist = dist;
+      }
     });
-    if (any) raf = requestAnimationFrame(frame);
-    else last = 0;
+    return bestShown > 0 ? best : null;
   }
 
   function kick() {
