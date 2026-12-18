@@ -146,10 +146,12 @@ def review_pages(rdir, pages):
     return out
 
 
-def pick_issues(reviews, page_scores):
+def pick_issues(open_issues, page_scores):
+    """open_issues: {page: [issue]} from each page's latest review, minus ones already sent
+    to the writer. Pages that were not re-reviewed keep their open issues in the pool."""
     minor, major = [], []
-    for page, rv in reviews.items():
-        for it in rv["issues"]:
+    for page, items in open_issues.items():
+        for it in items:
             it = dict(it, page=page)
             (major if it["scope"] == "major" else minor).append(it)
     minor.sort(key=lambda i: (i["priority"], avg(page_scores[i["page"]])))
@@ -289,7 +291,15 @@ def run_rounds(st, max_rounds):
             return
 
         # 3. write top-N minor issues; major ones become owner questions
-        issues, major = pick_issues(reviews, scores)
+        pool = st.setdefault("open_issues", {})
+        for p, rv in reviews.items():
+            pool[p] = rv["issues"]  # a fresh review replaces that page's open issues
+        issues, major = pick_issues(pool, scores)
+        if not (rdir / "selected.json").exists():
+            sent = {i["id"] for i in issues} | {i["id"] for i in major}
+            for p in pool:
+                pool[p] = [i for i in pool[p] if i["id"] not in sent]
+            lib.dump(STATE, st)
         lib.dump(rdir / "questions.json", major)
         if major:
             log(f"{len(major)} major issue(s) need owner decision -> {rdir / 'questions.json'}")
