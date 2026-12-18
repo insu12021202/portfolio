@@ -192,8 +192,12 @@
     }
   },
   "changed_last": [
+    "work-01-inova.html",
     "work-02-ai-workflow.html",
     "work-03-ux-ai-hub.html"
   ],
-  "stop": "최대 4회차 도달"
+  "stop": "최대 4회차 도달",
+  "decisions_applied": [
+    "work-01-inova-3"
+  ]
 }
