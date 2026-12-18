@@ -236,7 +236,6 @@ def write_round(rdir, issues, base):
     for p in lib.PAGES:  # resume safety: discard half-finished writer edits
         guard.revert(base, p)
     listing = fmt_issues(issues)
-    lib.dump(rdir / "selected.json", issues)
     log(f"write {len(issues)} issue(s) on {sorted({i['page'] for i in issues})}")
     res = codex(tmpl("writer.md", ISSUES=listing, EXTRA="", **context()), "writer.schema.json",
                 rdir / "writer.tmp", WRITE_EFFORT, "workspace-write", lib.ROOT,
@@ -294,13 +293,16 @@ def run_rounds(st, max_rounds):
         pool = st.setdefault("open_issues", {})
         for p, rv in reviews.items():
             pool[p] = rv["issues"]  # a fresh review replaces that page's open issues
-        issues, major = pick_issues(pool, scores)
-        if not (rdir / "selected.json").exists():
+        if (rdir / "selected.json").exists():  # resume: keep the selection made before
+            issues, major = lib.load(rdir / "selected.json"), lib.load(rdir / "questions.json", [])
+        else:
+            issues, major = pick_issues(pool, scores)
+            lib.dump(rdir / "selected.json", issues)
+            lib.dump(rdir / "questions.json", major)
             sent = {i["id"] for i in issues} | {i["id"] for i in major}
             for p in pool:
                 pool[p] = [i for i in pool[p] if i["id"] not in sent]
             lib.dump(STATE, st)
-        lib.dump(rdir / "questions.json", major)
         if major:
             log(f"{len(major)} major issue(s) need owner decision -> {rdir / 'questions.json'}")
         base = git("rev-parse", "HEAD").strip()
