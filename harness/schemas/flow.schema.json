@@ -1,0 +1,160 @@
+{
+  "type": "object",
+  "properties": {
+    "scores": {
+      "type": "object",
+      "properties": {
+        "recruiter": {
+          "type": "object",
+          "properties": {
+            "structure": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "hierarchy": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "writing": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "impact": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "scan30": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            }
+          },
+          "required": [
+            "structure",
+            "hierarchy",
+            "writing",
+            "impact",
+            "scan30"
+          ],
+          "additionalProperties": false
+        },
+        "senior_pm": {
+          "type": "object",
+          "properties": {
+            "structure": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "hierarchy": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "writing": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "impact": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "scan30": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            }
+          },
+          "required": [
+            "structure",
+            "hierarchy",
+            "writing",
+            "impact",
+            "scan30"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "recruiter",
+        "senior_pm"
+      ],
+      "additionalProperties": false
+    },
+    "summary": {
+      "type": "string"
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "priority": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "minor",
+              "major"
+            ]
+          },
+          "major_kind": {
+            "type": "string",
+            "enum": [
+              "none",
+              "motto",
+              "project_order",
+              "structure"
+            ]
+          },
+          "location": {
+            "type": "string"
+          },
+          "problem": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "suggestion": {
+            "type": "string"
+          },
+          "page": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "priority",
+          "scope",
+          "major_kind",
+          "location",
+          "problem",
+          "reason",
+          "suggestion",
+          "page"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 8
+    }
+  },
+  "required": [
+    "scores",
+    "summary",
+    "issues"
+  ],
+  "additionalProperties": false
+}

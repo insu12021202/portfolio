@@ -1,0 +1,5 @@
+runs/*/shots/
+runs/*/_empty/
+runs/_*/
+*.tmp
+__pycache__/
