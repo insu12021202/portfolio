@@ -1,0 +1,30 @@
+{
+  "applied": [
+    {
+      "id": "work-02-ai-workflow-1",
+      "page": "work-02-ai-workflow.html",
+      "what": "전원 도입 완료와 2026년 8월 실사용 규모를 구분하고, 리드를 구현 범위와 개발조직 적용 준비 중심으로 정리했습니다."
+    },
+    {
+      "id": "work-02-ai-workflow-2",
+      "page": "work-02-ai-workflow.html",
+      "what": "컨텍스트 축소, 스킬 12종, 가드레일 훅 8종, 검증 테스트 301건을 섹션 첫 문단으로 옮겼습니다."
+    },
+    {
+      "id": "work-02-ai-workflow-3",
+      "page": "work-02-ai-workflow.html",
+      "what": "적용 결과를 전원 도입 완료, 6 / 8명 실사용, 활성 프로젝트 11개 순으로 정리했습니다. 파일럿 규모는 4번 섹션에 유지했습니다."
+    },
+    {
+      "id": "work-03-ux-ai-hub-1",
+      "page": "work-03-ux-ai-hub.html",
+      "what": "리뷰 방식 개선을 첫 화면에 제시하고, 관측 사실과 업무 상황을 구분했습니다. 확인 방법은 대상 HTML에 근거가 없어 추가하지 않았습니다."
+    },
+    {
+      "id": "work-03-ux-ai-hub-2",
+      "page": "work-03-ux-ai-hub.html",
+      "what": "운영 대상을 UX플랫폼개발팀으로 명시하고, 완료한 권한 설정과 CI/CD 자동화를 진행 중인 안정화 및 지표 개선보다 앞에 배치했습니다."
+    }
+  ],
+  "skipped": []
+}
