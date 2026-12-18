@@ -270,5 +270,12 @@
         "suggestion": "두 각주가 같은 근거를 가리키면 '시범 운영 기간·적용 범위는 2026-12-15 기준 본인 업무 기록에 따릅니다.'로 한 번만 표기한다. 근거가 가리키는 대상이 다르면 두 번째 각주에도 해당 대상을 명시한다."
       }
     ]
+  },
+  "final": {
+    "changed_pages": [
+      "index.html",
+      "work-04-campaign-report.html",
+      "work-06-team-llm-wiki.html"
+    ]
   }
 }
