@@ -1,0 +1,5 @@
+# 금지어 해시 목록. 단어 자체는 레포에 두지 않는다.
+# 형식: <글자 수> <sha256(NFC UTF-8)>
+# 단어 추가: harness/banned.local.txt(gitignore) 또는 환경변수 PORTFOLIO_BANNED_WORDS(쉼표 구분)에 넣고
+#   python harness/lib.py hash 로 해시 줄을 만들어 여기에 붙인다.
+5 e0fe83e4d0303746768305f99c33c031c6204cec1ce5e289b78e2c3efbbece42

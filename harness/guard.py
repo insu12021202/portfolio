@@ -6,7 +6,7 @@ Checks per changed page:
   html      tag balance no worse than before; same element skeleton (writer may
             reorder elements and edit text, not add/remove/restyle them)
   facts     every line of the page's ```facts block still appears on that page
-  banned    no banned word anywhere in visible text
+  banned    no banned word in visible text or raw HTML (sha256 match, harness/banned.sha256)
   numbers   no number fragment and no number+unit token the original site lacked
   visual    1440px and 390px headless render: no new horizontal overflow or JS errors
 """
@@ -126,8 +126,13 @@ def check_facts(page, after_text, facts):
     return [f"fact missing: {f}" for f in facts.get(page, []) if lib.normalize_dates(f) not in norm]
 
 
-def check_banned(after_text):
-    return [f"banned word: {w}" for w in lib.banned_words() if w in after_text]
+def check_banned(*texts):
+    """Hash-based; reports only hash prefixes so logs never contain the word."""
+    try:
+        hits = sorted({h for t in texts for h in lib.find_banned(t)})
+    except RuntimeError as e:
+        return [f"banned word check unavailable: {e}"]
+    return [f"banned word (sha256 {h}…)" for h in hits]
 
 
 def check_numbers(after_text, allowed):
@@ -191,7 +196,7 @@ def run(base, rdir, visual_before, server_url, allowed_numbers, allow=None):
         problems = []
         problems += check_html(before, after, (allow or {}).get(page, ()))
         problems += check_facts(page, text, facts)
-        problems += check_banned(text)
+        problems += check_banned(text, after)
         problems += check_numbers(text, allowed_numbers)
         problems += visual.compare(visual_before.get(page, {}), shots_after.get(page, {}))
         ok = not problems

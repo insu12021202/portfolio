@@ -4,8 +4,12 @@ The reviewer only ever sees `outline()` output: headings, body text and
 section order. CSS, JS, SVG and images are stripped to save tokens.
 """
 
+import hashlib
 import json
+import os
 import re
+import sys
+import unicodedata
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -24,10 +28,53 @@ PAGES = [
 ]
 
 
-def banned_words():
-    md = (HARNESS / "facts.md").read_text(encoding="utf-8")
-    m = re.search(r"```banned\n(.*?)```", md, re.S)
-    return [l.strip() for l in m[1].splitlines() if l.strip()] if m else []
+BANNED_HASHES = HARNESS / "banned.sha256"
+BANNED_LOCAL = HARNESS / "banned.local.txt"  # gitignored, optional
+
+
+def _h(word):
+    return hashlib.sha256(unicodedata.normalize("NFC", word).encode("utf-8")).hexdigest()
+
+
+def _local_words():
+    words = [w.strip() for w in os.environ.get("PORTFOLIO_BANNED_WORDS", "").split(",")]
+    if BANNED_LOCAL.exists():
+        words += [l.strip() for l in BANNED_LOCAL.read_text(encoding="utf-8").splitlines()
+                  if l.strip() and not l.startswith("#")]
+    return [w for w in words if w]
+
+
+def banned_hashes():
+    """{(length, sha256)} of banned words. The words themselves never live in the repo.
+
+    Source: harness/banned.sha256 (committed hashes) plus any words from
+    PORTFOLIO_BANNED_WORDS / harness/banned.local.txt. Raises if the list is empty,
+    so the guard fails closed.
+    """
+    out = set()
+    if BANNED_HASHES.exists():
+        for line in BANNED_HASHES.read_text(encoding="utf-8").splitlines():
+            parts = line.split("#", 1)[0].split()
+            if len(parts) == 2:
+                out.add((int(parts[0]), parts[1].lower()))
+    out |= {(len(unicodedata.normalize("NFC", w)), _h(w)) for w in _local_words()}
+    if not out:
+        raise RuntimeError("banned word list is empty: harness/banned.sha256 missing or empty")
+    return out
+
+
+def find_banned(text):
+    """Return the hashes of banned words found in text (also with whitespace removed)."""
+    hashes = banned_hashes()
+    text = unicodedata.normalize("NFC", text)
+    hits = set()
+    for t in (text, re.sub(r"\s+", "", text)):
+        for length in {n for n, _ in hashes}:
+            for i in range(len(t) - length + 1):
+                hv = _h(t[i:i + length])
+                if (length, hv) in hashes:
+                    hits.add(hv[:12])
+    return sorted(hits)
 
 
 SKIP_TAGS = {"script", "style", "svg", "head", "noscript", "template"}
@@ -252,3 +299,9 @@ def load(path, default=None):
         return json.loads(Path(path).read_text(encoding="utf-8"))
     except FileNotFoundError:
         return default
+
+
+if __name__ == "__main__" and sys.argv[1:2] == ["hash"]:
+    # print hash lines for local banned words (never prints the words)
+    for w in _local_words():
+        print(len(unicodedata.normalize("NFC", w)), _h(w))
