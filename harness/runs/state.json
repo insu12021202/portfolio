@@ -218,5 +218,13 @@
   ],
   "final_changed": [
     "work-01-inova.html"
-  ]
+  ],
+  "final": {
+    "changed_pages": [
+      "work-01-inova.html",
+      "work-02-ai-workflow.html",
+      "work-03-ux-ai-hub.html",
+      "work-05-keyword-saas.html"
+    ]
+  }
 }
