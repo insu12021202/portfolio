@@ -33,6 +33,7 @@ SITE_ORDER = ["index.html", "work-02-ai-workflow.html", "work-05-keyword-saas.ht
 TRAILER = "\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 
 STATE = lib.RUNS / "state.json"
+TARGETS = list(lib.PAGES)  # pages this run reviews and writes (--pages)
 
 
 class UsageLimit(Exception):
@@ -262,7 +263,7 @@ def run_rounds(st, max_rounds):
             apply_decisions(st, rdir)
 
         # 1. review: round 1 all pages, later only pages changed last round
-        to_review = list(st["changed_last"]) if n > 1 else list(lib.PAGES)
+        to_review = list(st["changed_last"]) if n > 1 else list(TARGETS)
         reviews = review_pages(rdir, to_review)
         scores = dict(st["page_scores"])
         for p, rv in reviews.items():
@@ -311,12 +312,13 @@ def run_rounds(st, max_rounds):
             with visual.server() as url:
                 vb = lib.load(rdir / "visual_before.json")
                 if vb is None:
-                    vb = visual.capture(url, lib.PAGES, rdir / "shots" / "before")
+                    vb = visual.capture(url, TARGETS, rdir / "shots" / "before")
                     lib.dump(rdir / "visual_before.json", vb)
                 if issues:
                     write_round(rdir, issues, base)
                 # 4. guard
-                rep = guard.run(base, rdir, vb, url, guard.site_numbers(st["origin"]))
+                rep = guard.run(base, rdir, vb, url, guard.site_numbers(st["origin"]),
+                                targets=TARGETS)
             lib.dump(guard_out, rep)
             for p, r in rep["pages"].items():
                 log(f"guard {p}: {'ok' if r['ok'] else 'REVERTED ' + '; '.join(r['problems'])}")
@@ -381,7 +383,7 @@ def final_pass(st):
         (final / "flow.tmp").unlink(missing_ok=True)
 
     changed_any = [p for p in lib.PAGES if guard.show(st["origin"], p) != lib.read(p)]
-    shots = lib.HARNESS / "shots"
+    shots = lib.HARNESS / "shots" if lib.RUNS.name == "runs" else lib.RUNS / "shots"
     if changed_any and lib.load(shots / "done.json") != changed_any:
         shutil.rmtree(shots, ignore_errors=True)
         wt = Path(tempfile.mkdtemp(prefix="portfolio-origin-")) / "wt"
@@ -404,13 +406,13 @@ def write_summary(st):
     hist = st["history"]
     rows = ["| 페이지 | " + " | ".join(label(h["round"]) for h in hist) + " |",
             "| --- |" + " ---: |" * len(hist)]
-    for p in lib.PAGES:
+    for p in st.get("targets", lib.PAGES):
         cells = []
         for h in hist:
             v = h["pages"].get(p)
             cells.append("-" if v is None else ("**%.2f**" % v if p in h["reviewed"] else "%.2f" % v))
         rows.append(f"| {p} | " + " | ".join(cells) + " |")
-    rows.append("| 사이트 평균 | " + " | ".join("%.2f" % h["avg"] for h in hist) + " |")
+    rows.append(("| 사이트 평균 | " if len(st.get("targets", lib.PAGES)) == len(lib.PAGES) else "| 대상 페이지 평균 | ") + " | ".join("%.2f" % h["avg"] for h in hist) + " |")
     flow = lib.load(lib.RUNS / "final" / "flow.json", {})
     md = ["# 검수 루프 결과", "", f"멈춘 이유: {st['stop']}", "",
           "점수: 두 관점(채용 담당자, 시니어 PM) × 5항목 평균(1~5). 굵은 값은 그 회차에 다시 검수한 페이지, "
@@ -423,7 +425,12 @@ def write_summary(st):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--max-rounds", type=int, default=MAX_ROUNDS)
+    ap.add_argument("--pages", nargs="+", choices=lib.PAGES, help="review/write only these pages")
+    ap.add_argument("--runs", default="runs", help="record dir under harness/ (e.g. runs-2)")
     args = ap.parse_args()
+    global STATE, TARGETS
+    lib.RUNS = lib.HARNESS / args.runs
+    STATE = lib.RUNS / "state.json"
 
     lib.RUNS.mkdir(parents=True, exist_ok=True)
     st = lib.load(STATE)
@@ -431,9 +438,11 @@ def main():
         if git("status", "--porcelain", "--", *lib.PAGES, "harness").strip():
             sys.exit("pages or harness have uncommitted changes; commit first "
                      "(the guard reverts anything uncommitted outside harness/runs/)")
+        targets = args.pages or list(lib.PAGES)
         st = {"origin": git("rev-parse", "HEAD").strip(), "round": 1, "history": [],
-              "page_scores": {}, "changed_last": list(lib.PAGES), "stop": None}
+              "page_scores": {}, "changed_last": targets, "targets": targets, "stop": None}
         lib.dump(STATE, st)
+    TARGETS = st.get("targets", list(lib.PAGES))
     try:
         run_rounds(st, args.max_rounds)
         final_decisions(st)

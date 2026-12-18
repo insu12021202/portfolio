@@ -167,7 +167,7 @@ def revert(base, path):
     git("checkout", base, "--", path)
 
 
-def run(base, rdir, visual_before, server_url, allowed_numbers, allow=None):
+def run(base, rdir, visual_before, server_url, allowed_numbers, allow=None, targets=None):
     """Return guard report dict. Reverts failing pages/files in place.
 
     Assumes the harness itself is committed: anything outside the page files
@@ -179,15 +179,20 @@ def run(base, rdir, visual_before, server_url, allowed_numbers, allow=None):
     report = {"base": base, "pages": {}, "reverted_files": [], "removed_untracked": []}
     tracked, untracked = changed_files(base)
     for f in tracked:
-        if f not in lib.PAGES and not f.startswith("harness/runs/"):
+        if f not in lib.PAGES and not f.startswith("harness/runs"):
             revert(base, f)
             report["reverted_files"].append(f)
     for f in untracked:
-        if not f.startswith("harness/runs/"):
+        if not f.startswith("harness/runs"):
             (lib.ROOT / f).unlink(missing_ok=True)
             report["removed_untracked"].append(f)
 
     pages = [p for p in tracked if p in lib.PAGES]
+    allowed_pages = set(targets or lib.PAGES) | set(allow or {})
+    for p in [p for p in pages if p not in allowed_pages]:
+        revert(base, p)
+        report["pages"][p] = {"ok": False, "problems": ["page is not a target of this run"]}
+    pages = [p for p in pages if p in allowed_pages]
     shots_after = visual.capture(server_url, pages, rdir / "shots" / "after") if pages else {}
     for page in pages:
         before = show(base, page)
