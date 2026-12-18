@@ -156,19 +156,87 @@ def pick_issues(reviews, page_scores):
     return minor[:TOP_N], major
 
 
+def fmt_issues(issues):
+    return "\n\n".join(
+        f"### {i['id']} · 파일 {i['page']} · 우선순위 {i['priority']}\n- 위치: {i['location']}\n"
+        f"- 문제: {i['problem']}\n- 이유: {i['reason']}\n- 제안: {i['suggestion']}"
+        for i in issues)
+
+
+def find_issue(iid):
+    for q in sorted(lib.RUNS.glob("*/questions.json")):
+        for it in lib.load(q, []):
+            if it["id"] == iid:
+                return it
+    return None
+
+
+def apply_decisions(st, rdir):
+    """Write owner-approved major issues once, before this round's review.
+
+    Returns the pages that changed and passed the guard.
+    """
+    todo = [a for a in lib.load_approvals() if a["id"] not in st.setdefault("decisions_applied", [])]
+    if not todo:
+        return []
+    ddir = rdir / "decision"
+    ddir.mkdir(parents=True, exist_ok=True)
+    issues, allow = [], {}
+    for a in todo:
+        it = find_issue(a["id"])
+        if not it:
+            raise RuntimeError(f"approved issue {a['id']} not found in runs/*/questions.json")
+        issues.append(it)
+        allow.setdefault(it["page"], []).extend(a["allow"])
+    base = git("rev-parse", "HEAD").strip()
+    if not (ddir / "guard.json").exists():
+        if not (ddir / "writer.json").exists():
+            for p in lib.PAGES:
+                guard.revert(base, p)
+            extra = ("## owner가 승인한 구조 변경\n아래 고칠 점은 owner 결정 사항에 따라 승인됐다. "
+                     "들어가는 내용(문단·표·그래픽·이미지·결과 카드)은 모두 그대로 두고 순서와 글만 바꾼다. "
+                     "섹션을 합칠 때만 빈 섹션 껍데기와 그 제목·번호를 지울 수 있다. "
+                     f"지울 수 있는 요소: {json.dumps(allow, ensure_ascii=False)}. 섹션 번호는 화면 순서대로 다시 매긴다.")
+            lib.dump(ddir / "selected.json", issues)
+            log(f"owner decision: write {[i['id'] for i in issues]}")
+            res = codex(tmpl("writer.md", ISSUES=fmt_issues(issues), EXTRA=extra, **context()),
+                        "writer.schema.json", ddir / "writer.tmp", WRITE_EFFORT, "workspace-write",
+                        lib.ROOT, ddir / "usage.jsonl", "writer:decision")
+            lib.dump(ddir / "writer.json", res)
+            (ddir / "writer.tmp").unlink(missing_ok=True)
+        with visual.server() as url:
+            # baseline render of the current committed pages, then put the writer's edits back
+            stash = {p: lib.read(p) for p in allow}
+            for p in allow:
+                guard.revert(base, p)
+            vb = visual.capture(url, list(allow), ddir / "shots" / "before")
+            for p, html in stash.items():
+                (lib.ROOT / p).write_text(html, encoding="utf-8", newline="")
+            rep = guard.run(base, ddir, vb, url, guard.site_numbers(st["origin"]), allow=allow)
+        lib.dump(ddir / "guard.json", rep)
+        for p, r in rep["pages"].items():
+            log(f"guard(decision) {p}: {'ok' if r['ok'] else 'REVERTED ' + '; '.join(r['problems'])}")
+    rep = lib.load(ddir / "guard.json")
+    changed = [p for p, r in rep["pages"].items() if r["ok"]]
+    (ddir / "diff.patch").write_text(git("diff", base, "--", *lib.PAGES), encoding="utf-8")
+    st["decisions_applied"] += [a["id"] for a in todo]
+    st["changed_last"] = sorted(set(st["changed_last"]) | set(changed))
+    lib.dump(STATE, st)
+    commit(f"harness: owner 결정 반영 ({', '.join(a['id'] for a in todo)})\n\n"
+           f"통과 {', '.join(changed) or '없음'}", *lib.PAGES, str(lib.RUNS))
+    return changed
+
+
 def write_round(rdir, issues, base):
     out = rdir / "writer.json"
     if out.exists():
         return lib.load(out)
     for p in lib.PAGES:  # resume safety: discard half-finished writer edits
         guard.revert(base, p)
-    listing = "\n\n".join(
-        f"### {i['id']} · 파일 {i['page']} · 우선순위 {i['priority']}\n- 위치: {i['location']}\n"
-        f"- 문제: {i['problem']}\n- 이유: {i['reason']}\n- 제안: {i['suggestion']}"
-        for i in issues)
+    listing = fmt_issues(issues)
     lib.dump(rdir / "selected.json", issues)
     log(f"write {len(issues)} issue(s) on {sorted({i['page'] for i in issues})}")
-    res = codex(tmpl("writer.md", ISSUES=listing, **context()), "writer.schema.json",
+    res = codex(tmpl("writer.md", ISSUES=listing, EXTRA="", **context()), "writer.schema.json",
                 rdir / "writer.tmp", WRITE_EFFORT, "workspace-write", lib.ROOT,
                 rdir / "usage.jsonl", "writer")
     lib.dump(out, res)
@@ -187,6 +255,10 @@ def run_rounds(st, max_rounds):
         n = st["round"]
         rdir = lib.RUNS / f"{n:02d}"
         rdir.mkdir(parents=True, exist_ok=True)
+
+        # 0. owner-approved major changes (decisions.md ```approve) go in first
+        if n > 1:
+            apply_decisions(st, rdir)
 
         # 1. review: round 1 all pages, later only pages changed last round
         to_review = list(st["changed_last"]) if n > 1 else list(lib.PAGES)
@@ -250,6 +322,38 @@ def run_rounds(st, max_rounds):
             log("no page passed the guard this round")
 
 
+def final_decisions(st):
+    """Owner decisions that arrive after the rounds stopped: write + guard + re-review once.
+
+    Not an extra automatic round; the result is shown as the "최종" column.
+    """
+    fdir = lib.RUNS / "final"
+    fdir.mkdir(parents=True, exist_ok=True)
+    pending = [a for a in lib.load_approvals() if a["id"] not in st.get("decisions_applied", [])]
+    if pending:
+        st["final_changed"] = apply_decisions(st, fdir)
+        lib.dump(STATE, st)
+    pages = st.get("final_changed") or []
+    if not pages:
+        return
+    reviews = review_pages(fdir, pages)
+    scores = dict(st["page_scores"])
+    for p, rv in reviews.items():
+        scores[p] = rv["scores"]
+    entry = {"round": "최종", "avg": site_avg(scores), "reviewed": pages,
+             "pages": {p: avg(s) for p, s in scores.items()}}
+    lib.dump(fdir / "scores.json", {**entry, "scores": scores})
+    st["page_scores"] = scores
+    st["history"] = [h for h in st["history"] if h["round"] != "최종"] + [entry]
+    lib.dump(STATE, st)
+    log(f"final (owner decisions) avg {entry['avg']}")
+    commit("harness: owner 결정 반영 페이지 재검수", str(lib.RUNS))
+
+
+def label(r):
+    return f"{r:02d}회차" if isinstance(r, int) else str(r)
+
+
 def final_pass(st):
     final = lib.RUNS / "final"
     final.mkdir(exist_ok=True)
@@ -286,7 +390,7 @@ def final_pass(st):
 
 def write_summary(st):
     hist = st["history"]
-    rows = ["| 페이지 | " + " | ".join(f"{h['round']:02d}회차" for h in hist) + " |",
+    rows = ["| 페이지 | " + " | ".join(label(h["round"]) for h in hist) + " |",
             "| --- |" + " ---: |" * len(hist)]
     for p in lib.PAGES:
         cells = []
@@ -320,6 +424,7 @@ def main():
         lib.dump(STATE, st)
     try:
         run_rounds(st, args.max_rounds)
+        final_decisions(st)
         final_pass(st)
     except UsageLimit as e:
         where = lib.RUNS / (f"{st['round']:02d}" if not st["stop"] else "final")

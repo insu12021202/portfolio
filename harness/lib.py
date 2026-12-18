@@ -222,6 +222,26 @@ def load_facts():
     return facts
 
 
+def load_approvals():
+    """```approve lines in decisions.md: `<issue-id> | allow: tag.class, tag, ...`.
+
+    An approved major issue is written once by the loop. `allow` lists element
+    signatures (tag or tag.class) the guard lets that page drop or re-use, so
+    sections can be merged; every other element must survive unchanged.
+    """
+    md = (HARNESS / "decisions.md").read_text(encoding="utf-8")
+    out = []
+    for m in re.finditer(r"```approve\n(.*?)```", md, re.S):
+        for line in m[1].splitlines():
+            if not line.strip():
+                continue
+            iid, _, rest = line.partition("|")
+            allow = rest.split("allow:", 1)[1] if "allow:" in rest else ""
+            out.append({"id": iid.strip(),
+                        "allow": [a.strip() for a in allow.split(",") if a.strip()]})
+    return out
+
+
 def dump(path, obj):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(obj, ensure_ascii=False, indent=2), encoding="utf-8")

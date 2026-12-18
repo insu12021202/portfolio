@@ -94,14 +94,25 @@ def skeleton(html):
     return s
 
 
-def check_html(before, after):
+def _allowed(sig, allow):
+    cls = (dict(sig[1:]).get("class") or "").split()
+    names = {sig[0]} | ({sig[0] + "." + cls[0]} if cls else set())
+    return bool(names & set(allow))
+
+
+def check_html(before, after, allow=()):
+    """allow: element signatures (tag / tag.firstclass) an owner-approved change may drop,
+    or add again only if the same signature already existed on the page."""
     b, a = skeleton(before), skeleton(after)
     problems = []
     if a.errors > b.errors:
         problems.append(f"tag balance errors {b.errors} -> {a.errors}")
-    if a.elems != b.elems:
-        added = a.elems - b.elems
-        removed = b.elems - a.elems
+    added = a.elems - b.elems
+    removed = b.elems - a.elems
+    if allow:
+        added = Counter({s: c for s, c in added.items() if not (_allowed(s, allow) and s in b.elems)})
+        removed = Counter({s: c for s, c in removed.items() if not _allowed(s, allow)})
+    if added or removed:
         problems.append(f"element skeleton changed: added={list(added)[:4]} removed={list(removed)[:4]}")
     if not a.p_classes <= b.p_classes:
         problems.append(f"new p/li signature: {list(a.p_classes - b.p_classes)[:4]}")
@@ -151,7 +162,7 @@ def revert(base, path):
     git("checkout", base, "--", path)
 
 
-def run(base, rdir, visual_before, server_url, allowed_numbers):
+def run(base, rdir, visual_before, server_url, allowed_numbers, allow=None):
     """Return guard report dict. Reverts failing pages/files in place.
 
     Assumes the harness itself is committed: anything outside the page files
@@ -178,7 +189,7 @@ def run(base, rdir, visual_before, server_url, allowed_numbers):
         after = lib.read(page)
         text = lib.plain_text(after)
         problems = []
-        problems += check_html(before, after)
+        problems += check_html(before, after, (allow or {}).get(page, ()))
         problems += check_facts(page, text, facts)
         problems += check_banned(text)
         problems += check_numbers(text, allowed_numbers)
