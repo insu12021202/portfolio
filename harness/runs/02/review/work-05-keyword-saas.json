@@ -1,0 +1,92 @@
+{
+  "page": "work-05-keyword-saas.html",
+  "scores": {
+    "recruiter": {
+      "structure": 4,
+      "hierarchy": 4,
+      "writing": 4,
+      "impact": 5,
+      "scan30": 5
+    },
+    "senior_pm": {
+      "structure": 3,
+      "hierarchy": 4,
+      "writing": 3,
+      "impact": 4,
+      "scan30": 4
+    }
+  },
+  "summary": "관리자 서비스 PL, 상용 오픈일, 디자인 시스템 개선 사항 26건이 첫 화면에 드러나 채용 담당자가 대표 성과를 빠르게 파악할 수 있다. 다만 본문은 업무 목록 중심이라 개발 과정에서 어떤 문제를 발견하고 무엇을 근거로 판단했는지 파악하기 어렵다. 개선 사항의 구체적인 사례와 PL의 의사결정 과정을 보강하는 것이 가장 효과적이다.",
+  "issues": [
+    {
+      "id": "work-05-keyword-saas-1",
+      "priority": 1,
+      "scope": "minor",
+      "major_kind": "none",
+      "location": "h2 \"디자인 시스템 적용과 개선\" > p.prose 두 번째 문장",
+      "problem": "‘필요한 변경점을 정리했습니다’는 앞 문장의 ‘개선 사항 26건을 도출했습니다’를 반복한다. 실제로 어떤 문제를 발견했는지 알 수 없다.",
+      "reason": "대표 수치의 집계 대상은 분명하지만 개선 사항의 내용과 중요성을 판단하기 어려워 senior_pm의 impact와 writing이 낮아진다.",
+      "suggestion": "두 번째 문장을 업무 기록에서 확인할 수 있는 대표 사례로 교체한다. 어떤 관리자 화면에서 기존 컴포넌트의 어떤 한계를 발견했고 어떤 변경을 제안했는지 쓴다. 실제 반영 여부가 확인되지 않으면 도출·제안 범위까지만 서술한다."
+    },
+    {
+      "id": "work-05-keyword-saas-2",
+      "priority": 1,
+      "scope": "minor",
+      "major_kind": "none",
+      "location": "h2 \"관리자 서비스 · PL로 개발과 배포\" > p.prose 및 표 ‘품질과 협업’",
+      "problem": "일정 수립, 업무 분배, 진행 관리, 배포 조율이 나열돼 PL로서 어떤 판단을 내렸는지 드러나지 않는다.",
+      "reason": "상용 오픈이라는 결과와 본인의 기여를 연결할 근거가 부족해 senior_pm의 structure와 scan30에서 강점이 흐려진다.",
+      "suggestion": "첫 문단에 상용 오픈을 준비하며 실제로 해결한 일정·품질·협업 문제를 제시한다. 당시 제약, 본인이 정한 우선순위, 팀원이나 유관 부서와 조율한 내용을 확인 가능한 사례로 연결한다."
+    },
+    {
+      "id": "work-05-keyword-saas-3",
+      "priority": 2,
+      "scope": "minor",
+      "major_kind": "none",
+      "location": "h1 \"키워드 트렌드 분석 SaaS\" > p.work-page__lead 두 번째 문장 및 meta description",
+      "problem": "‘프론트엔드 개발 기반’과 ‘주요 기능’만으로는 사용자 서비스에서 구현한 제품 경험을 알기 어렵다.",
+      "reason": "관리자 서비스 성과에 비해 프론트엔드 개발자로서의 전문성이 추상적으로 전달돼 writing과 hierarchy가 약해진다.",
+      "suggestion": "사용자 서비스의 핵심 기능과 기술 기여를 구체화한다. 예를 들어 ‘사용자 서비스에서는 프론트엔드 아키텍처를 설계하고 키워드 다이제스트·비교 기능과 차트·테이블을 구현했습니다.’로 바꾼다."
+    },
+    {
+      "id": "work-05-keyword-saas-4",
+      "priority": 2,
+      "scope": "minor",
+      "major_kind": "none",
+      "location": "h2 \"사용자 서비스 · 개발 기반과 기능\" > p.prose",
+      "problem": "아키텍처 설계, 일정 산정, 업무 분배, 라이브러리 검토, UI 구성이 연달아 등장해 기술적 판단의 맥락이 빠져 있다.",
+      "reason": "어떤 제품 요구사항을 해결하기 위한 작업인지 본문을 읽어도 분명하지 않아 senior_pm의 structure와 writing이 낮아진다.",
+      "suggestion": "키워드 비교나 데이터 시각화에서 실제로 고려한 요구사항을 먼저 설명하고, 그에 따라 라이브러리를 검토하거나 공통 컴포넌트를 구성한 근거를 이어 쓴다. 일정 산정과 업무 분배는 별도 문장으로 분리한다."
+    },
+    {
+      "id": "work-05-keyword-saas-5",
+      "priority": 3,
+      "scope": "minor",
+      "major_kind": "none",
+      "location": "h2 \"관리자 서비스 · PL로 개발과 배포\" 및 h2 \"디자인 시스템 적용과 개선\"",
+      "problem": "소제목에서 상용 오픈과 개선 사항 26건이 빠져 제목만 훑으면 대표 성과가 다시 보이지 않는다.",
+      "reason": "리드에서 강조한 결과가 본문에서는 일반적인 작업명으로 바뀌어 hierarchy가 약해진다.",
+      "suggestion": "각각 ‘관리자 서비스 · PL로 상용 오픈 주도’, ‘디자인 시스템 2.0 적용과 개선 사항 26건 도출’처럼 결과가 드러나는 소제목으로 다듬는다."
+    },
+    {
+      "id": "work-05-keyword-saas-6",
+      "priority": 3,
+      "scope": "minor",
+      "major_kind": "none",
+      "location": "h2 \"사용자 서비스 · 개발 기반과 기능\" > 표 ‘검증과 운영’ 및 h2 \"상용 오픈과 후속 운영\" > p.prose",
+      "problem": "사용자 서비스의 기능 개선과 접근 보안 강화가 두 섹션에서 반복된다. 검증과 운영을 다룬 표 셀에는 도구와 활동도 몰려 있다.",
+      "reason": "섹션의 목적이 겹치고 긴 나열이 이어져 structure와 writing이 약해진다.",
+      "suggestion": "표에서는 Storybook·Chromatic을 활용한 UI 검증, Playwright E2E 자동화, Sentry 에러 모니터링과 디자인·기획 QA에 집중한다. 상용 오픈 후 기능 개선과 접근 보안 강화는 마지막 운영 문단에만 남긴다."
+    },
+    {
+      "id": "work-05-keyword-saas-7",
+      "priority": 4,
+      "scope": "minor",
+      "major_kind": "none",
+      "location": "h2 \"관리자 서비스 · PL로 개발과 배포\" > 표 ‘품질과 협업’",
+      "problem": "‘팀원·인턴 코드 리뷰, 테스트 자동화와 CI/CD, 개발자 QA·통합 QA를 진행했습니다’는 서로 다른 활동을 하나의 동사로 묶어 본인의 행동이 흐리다.",
+      "reason": "협업 대상과 기술 작업의 범위를 구별하기 어려워 writing이 낮아진다.",
+      "suggestion": "‘팀원과 인턴의 코드를 리뷰했습니다’처럼 협업 대상을 명시한다. 테스트 자동화·CI/CD에서 직접 수행한 작업과 개발자 QA·통합 QA 참여 범위는 확인된 역할에 맞춰 문장을 나눈다."
+    }
+  ]
+}

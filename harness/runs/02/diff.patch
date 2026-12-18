@@ -1,0 +1,84 @@
+diff --git a/work-02-ai-workflow.html b/work-02-ai-workflow.html
+index 4e34734..f753fb2 100644
+--- a/work-02-ai-workflow.html
++++ b/work-02-ai-workflow.html
+@@ -7,7 +7,7 @@
+   <script>(function () { var t = null; try { t = localStorage.getItem("theme"); } catch (e) {}
+     if (t !== "dark" && t !== "light") { t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; }
+     document.documentElement.setAttribute("data-theme", t); })();</script>
+-  <title>AI 개발 워크플로 표준화 · 팀에서 개발조직으로 | 여인수</title>
++  <title>AI 개발 워크플로 표준화 · 팀 표준화 완료와 개발조직 적용 준비 | 여인수</title>
+   <meta name="description" content="팀 프론트엔드 전원에게 AI 개발 플러그인을 도입하고, 저장소 20개·MR 601건 분석을 바탕으로 개발조직 공통 규칙을 설계하고 있습니다. 2026-12-15 본인 업무 기록 기준.">
+   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4f2ea'/%3E%3Cg fill='%230d6b45'%3E%3Cpath d='M16 1.5 C14 4.5 13.6 8 16 11.5 C18.4 8 18 4.5 16 1.5 Z'/%3E%3Cpath d='M9 4 C9.5 7.5 11.5 10 15 11.8 C14.6 8 12.6 5.2 9 4 Z'/%3E%3Cpath d='M23 4 C22.5 7.5 20.5 10 17 11.8 C17.4 8 19.4 5.2 23 4 Z'/%3E%3C/g%3E%3Cellipse cx='16' cy='20.8' rx='8.2' ry='9' fill='%23e8b64a'/%3E%3C/svg%3E">
+   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+@@ -37,10 +37,14 @@
+ 
+ <main class="work-page shell">
+   <p class="work-page__kicker">01 · AI 기반 개발 워크플로 표준화</p>
+-  <h1 class="work-page__title">AI 개발 워크플로 표준화<br>팀에서 개발조직으로</h1>
++  <h1 class="work-page__title">AI 개발 워크플로 표준화<br>팀 표준화 완료와 개발조직 적용 준비</h1>
+   <div class="work-hero">
+     <div class="work-hero__text">
+       <div class="hero-metrics">
++        <div class="hero-metric">
++          <div class="hero-metric__value">팀 프론트엔드 개발자 전원 도입</div>
++          <div class="hero-metric__note">2026-12-15 본인 업무 기록 기준</div>
++        </div>
+         <div class="hero-metric">
+           <div class="hero-metric__value">6 / 8명 실사용</div>
+           <div class="hero-metric__note">개발자 기준 · 2026년 8월 확인</div>
+@@ -49,12 +53,8 @@
+           <div class="hero-metric__value">활성 프로젝트 11개</div>
+           <div class="hero-metric__note">플러그인이 적용된 프로젝트 · 2026년 8월 기존 포트폴리오 기준</div>
+         </div>
+-        <div class="hero-metric">
+-          <div class="hero-metric__value">팀 프론트엔드 개발자 전원 도입</div>
+-          <div class="hero-metric__note">2026-12-15 본인 업무 기록 기준</div>
+-        </div>
+       </div>
+-      <p class="work-page__lead">PL이자 팀 TF 리드로서 2025.12부터 2026.09까지 팀원마다 달랐던 개발 절차를 Claude Code 플러그인으로 표준화했습니다. 팀 프론트엔드 개발자 전원이 플러그인을 도입했습니다. 2026.09부터는 프론트엔드 저장소 20개와 MR 601건을 분석한 결과를 바탕으로 개발조직 공통 규칙을 설계하고 단계별 적용을 준비하고 있습니다.</p>
++      <p class="work-page__lead">PL이자 팀 TF 리드로서 2025.12부터 2026.09까지 팀원마다 달랐던 개발 절차를 Claude Code 플러그인으로 표준화했습니다. 2026년 8월에는 개발자 중 실제 사용 인원을 확인했고, 2026-12-15 기준으로 팀 프론트엔드 개발자 전원이 도입을 마쳤습니다. 2026.09부터는 프론트엔드 저장소 20개와 MR 601건을 분석한 결과를 바탕으로 개발조직 공통 규칙을 설계하고 단계별 적용을 준비하고 있습니다.</p>
+     </div>
+     <div class="work-hero__media">
+       <figure>
+@@ -67,7 +67,7 @@
+   </div>
+ 
+   <div class="factbar">
+-    <span><strong>기간</strong> 팀 표준화 2025.12 – 2026.09 · 개발조직 확산 2026.09 – 현재</span>
++    <span><strong>기간</strong> 팀 표준화 2025.12 – 2026.09 · 개발조직 공통 규칙 설계와 적용 준비 2026.09 – 현재</span>
+     <span><strong>역할</strong> PL · 팀 TF 리드 · 워크플로 설계·구현·배포</span>
+     <span><strong>범위</strong> 팀 공통 플러그인 → 개발조직 공통 규칙과 단계별 적용 계획</span>
+     <span><strong>릴리스</strong> v1.3.0 정식(2026.08.05) → v1.4.0(08.12)</span>
+@@ -183,7 +183,7 @@
+   </section>
+ 
+ <section class="wsec">
+-<h2 class="wsec__title"><span class="wsec__num">8</span> 개발조직 확산 · 2026년 9월부터</h2>
++<h2 class="wsec__title"><span class="wsec__num">8</span> 개발조직 공통 규칙 설계와 적용 준비 · 2026년 9월부터</h2>
+ <p class="prose">팀 프론트엔드 개발자 전원에게 표준 플러그인 도입을 완료한 뒤, 개발조직으로 적용 범위를 넓히는 계획을 세웠습니다. 프론트엔드 저장소 20개와 MR 601건을 분석해 개발 업무 유형을 파악하고, 프론트엔드·백엔드의 개발 환경과 업무 방식을 비교했습니다.</p>
+ <div class="motif motif--band" data-motif="rules" aria-hidden="true"><canvas></canvas></div>
+ <table class="table wtable wtable--wrap wtable--loose">
+diff --git a/work-03-ux-ai-hub.html b/work-03-ux-ai-hub.html
+index 80298f6..22d1696 100644
+--- a/work-03-ux-ai-hub.html
++++ b/work-03-ux-ai-hub.html
+@@ -46,15 +46,15 @@
+           <div class="hero-metric__note">2026.08.26 대시보드 기준 · 정식 오픈 전 관측</div>
+         </div>
+         <div class="hero-metric">
+-          <div class="hero-metric__value">작업 범위에 따라 리뷰 방식 선택 가능</div>
+-          <div class="hero-metric__note">간단 리뷰 또는 독립 에이전트 반복 리뷰</div>
++          <div class="hero-metric__value">리뷰 기록 누락 사례를 조사해 리뷰 방식 개선</div>
++          <div class="hero-metric__note">작업 범위에 따라 간단 리뷰 또는 독립 에이전트 반복 리뷰 선택</div>
+         </div>
+         <div class="hero-metric">
+           <div class="hero-metric__value">2026.09.30 팀 정식 오픈</div>
+           <div class="hero-metric__note">UX AI Hub 팀 운영 시작</div>
+         </div>
+       </div>
+-      <p class="work-page__lead">팀에 배포한 AI 개발 플러그인이 실제 업무에서 어떻게 사용되는지 확인하고, 개선 방향을 판단하기 위해 구축한 플랫폼입니다. 스킬 사용 현황, 프로젝트별 개발 활동, 작업 문서와 리뷰 기록을 살펴볼 수 있도록 지표 설계부터 수집·집계 서버, AWS 배포, 대시보드까지 직접 구현했습니다.</p>
++      <p class="work-page__lead">팀에 배포한 AI 개발 플러그인의 실제 사용 흐름을 확인하기 위해 UX AI Hub를 구축했습니다. PL로서 지표 설계부터 수집·집계 서버, AWS 배포, 대시보드까지 단독 구현했습니다.</p>
+     </div>
+     <div class="work-hero__media">
+       <figure>
