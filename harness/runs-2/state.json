@@ -43,6 +43,20 @@
         "work-04-campaign-report.html": 4.0,
         "work-06-team-llm-wiki.html": 4.3
       }
+    },
+    {
+      "round": 4,
+      "avg": 4.167,
+      "reviewed": [
+        "index.html",
+        "work-04-campaign-report.html",
+        "work-06-team-llm-wiki.html"
+      ],
+      "pages": {
+        "index.html": 4.0,
+        "work-04-campaign-report.html": 4.2,
+        "work-06-team-llm-wiki.html": 4.3
+      }
     }
   ],
   "page_scores": {
@@ -52,11 +66,11 @@
         "hierarchy": 4,
         "writing": 4,
         "impact": 4,
-        "scan30": 4
+        "scan30": 5
       },
       "senior_pm": {
         "structure": 4,
-        "hierarchy": 3,
+        "hierarchy": 4,
         "writing": 3,
         "impact": 4,
         "scan30": 4
@@ -68,12 +82,12 @@
         "hierarchy": 4,
         "writing": 4,
         "impact": 5,
-        "scan30": 4
+        "scan30": 5
       },
       "senior_pm": {
         "structure": 4,
         "hierarchy": 4,
-        "writing": 3,
+        "writing": 4,
         "impact": 4,
         "scan30": 4
       }
@@ -84,10 +98,10 @@
         "hierarchy": 4,
         "writing": 4,
         "impact": 5,
-        "scan30": 5
+        "scan30": 4
       },
       "senior_pm": {
-        "structure": 4,
+        "structure": 5,
         "hierarchy": 4,
         "writing": 4,
         "impact": 4,
@@ -105,7 +119,7 @@
     "work-04-campaign-report.html",
     "work-06-team-llm-wiki.html"
   ],
-  "stop": null,
+  "stop": "최대 4회차 도달",
   "decisions_applied": [
     "work-01-inova-3"
   ],
