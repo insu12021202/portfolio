@@ -1,0 +1,57 @@
+[
+  {
+    "id": "work-02-ai-workflow-1",
+    "priority": 1,
+    "scope": "minor",
+    "major_kind": "none",
+    "location": "h1 아래 hero-metric 세 번째 항목 및 p.work-page__lead",
+    "problem": "대표 성과인 팀 프론트엔드 개발자 전원 도입은 5번 섹션에 가야 나온다. 첫 화면에는 6 / 8명 실사용과 기능 설명인 ‘작업에 맞춘 리뷰’가 나란히 있어 도입 범위를 오해하기 쉽다.",
+    "reason": "impact와 scan30에서 가장 중요한 도입 결과가 빠져 있다. 서로 다른 시점과 대상의 실사용 기록과 도입 완료 사실을 처음부터 구분해야 한다.",
+    "suggestion": "세 번째 항목을 ‘팀 프론트엔드 개발자 전원 도입’으로 바꾸고 2026-12-15 본인 업무 기록 기준을 붙인다. 6 / 8명 실사용과 활성 프로젝트 11개는 기존의 2026년 8월 기준을 유지한다. 리뷰 방식은 본문에서 설명한다.",
+    "page": "work-02-ai-workflow.html"
+  },
+  {
+    "id": "work-02-ai-workflow-2",
+    "priority": 1,
+    "scope": "minor",
+    "major_kind": "none",
+    "location": "p.work-page__lead 및 바로 아래 기간·역할·범위 메타",
+    "problem": "리드가 작업 절차를 길게 나열하고, PL·팀 TF 리드라는 역할과 프로젝트 기간은 README 안내 뒤에 나온다. 제목에서 예고한 개발조직 단계도 리드에 없다.",
+    "reason": "hierarchy와 scan30에서 담당 범위와 현재 진행 상태를 빠르게 파악하기 어렵다. 개발조직까지 도입을 완료한 것으로 읽힐 여지도 있다.",
+    "suggestion": "역할과 기간 메타를 리드 바로 앞이나 뒤로 올린다. 리드는 ‘팀 TF 리드로서 팀원마다 달랐던 개발 절차를 Claude Code 플러그인으로 표준화했습니다. 팀 프론트엔드 개발자 전원에게 도입했고, 현재는 프론트엔드 저장소 20개와 MR 601건 분석을 바탕으로 개발조직 공통 규칙을 설계하고 단계별 적용을 준비하고 있습니다.’처럼 압축한다.",
+    "page": "work-02-ai-workflow.html"
+  },
+  {
+    "id": "work-03-ux-ai-hub-1",
+    "priority": 1,
+    "scope": "minor",
+    "major_kind": "none",
+    "location": "h1 아래 div.hero-metric__value·div.hero-metric__note 전체",
+    "problem": "상단의 세 항목이 모두 조회 가능한 기능을 소개한다. 플랫폼을 구축해 무엇을 발견했고 어떤 결정을 내렸는지는 본문 후반에 나온다.",
+    "reason": "채용 담당자가 처음 훑을 때 기술적 구현 범위는 파악해도 실제 업무에 미친 영향을 놓치기 쉽다. hierarchy와 scan30, impact를 낮춘다.",
+    "suggestion": "상단에 ‘리뷰 기록 없는 머지 42건 발견’, ‘작업 범위에 따라 리뷰 방식 선택 가능’, ‘2026.09.30 팀 정식 오픈’을 우선 배치한다. 42건에는 ‘2026.08.26 대시보드 기준 · 정식 오픈 전 관측’을 붙인다. 기존 기능별 설명은 3절의 지표 표에서 확인할 수 있다.",
+    "page": "work-03-ux-ai-hub.html"
+  },
+  {
+    "id": "work-03-ux-ai-hub-2",
+    "priority": 1,
+    "scope": "minor",
+    "major_kind": "none",
+    "location": "h2 \"5 관측 결과와 활용\" > span.wsec__qualifier 및 h2 \"8 정식 오픈과 운영\" > p.result-footnote",
+    "problem": "관측 수치가 정식 오픈 이전 기록이라는 안내가 마지막 절에만 있다. 5절의 날짜만 보면 정식 운영 중의 성과로 오해할 수 있다.",
+    "reason": "시니어 PM이 관측 시점과 결과의 의미를 판단하려면 서로 떨어진 날짜를 대조해야 한다. 특히 약 94%를 개선 효과로 해석할 여지가 있어 impact의 신뢰도가 떨어진다.",
+    "suggestion": "5절의 기준 문구를 ‘2026.08.26 대시보드 기준 · 8월 관측 수치는 정식 오픈 이전 기록’으로 보완한다. 약 94%는 현재처럼 수집된 작업의 머지 도달 비율로 한정하고, 8절에는 2026.12.15 기준일과 본인 업무 기록 출처를 남긴다.",
+    "page": "work-03-ux-ai-hub.html"
+  },
+  {
+    "id": "work-05-keyword-saas-1",
+    "priority": 1,
+    "scope": "minor",
+    "major_kind": "none",
+    "location": "h1 아래 p.work-page__lead 및 meta description",
+    "problem": "리드가 담당 업무 중심이고, 유일한 정량 결과인 개선 사항 26건은 세 번째 섹션에 들어가야 보인다.",
+    "reason": "채용 담당자가 첫 화면에서 역할은 파악해도 대표 성과까지 기억하기 어렵다. impact와 scan30을 낮추는 가장 큰 요인이다.",
+    "suggestion": "상용 오픈과 개선 사항 도출을 리드에 넣는다. 예를 들어 “관리자 서비스 PL로 2026년 12월 11일 상용 오픈을 이끌고, 디자인 시스템 2.0 적용 과정에서 개선 사항 26건을 도출했습니다. 사용자 서비스에서는 프론트엔드 개발 기반과 주요 기능을 구현했습니다.”로 정리한다. 상세 기준과 출처는 기존 각주에 유지한다.",
+    "page": "work-05-keyword-saas.html"
+  }
+]

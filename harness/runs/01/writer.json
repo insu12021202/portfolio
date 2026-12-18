@@ -1,0 +1,30 @@
+{
+  "applied": [
+    {
+      "id": "work-02-ai-workflow-1",
+      "page": "work-02-ai-workflow.html",
+      "what": "상단에 팀 프론트엔드 개발자 전원 도입과 2026-12-15 기준을 명시하고, 8월 실사용 지표를 유지했습니다."
+    },
+    {
+      "id": "work-02-ai-workflow-2",
+      "page": "work-02-ai-workflow.html",
+      "what": "리드에 PL·팀 TF 리드 역할, 기간, 팀 표준화 성과와 개발조직 적용 준비 단계를 명시했습니다. HTML 구조를 유지하기 위해 기존 메타는 그대로 두고 핵심 정보를 리드에 반영했습니다."
+    },
+    {
+      "id": "work-03-ux-ai-hub-1",
+      "page": "work-03-ux-ai-hub.html",
+      "what": "상단 세 항목을 리뷰 기록 없는 머지 42건 발견, 작업 범위별 리뷰 방식 선택, 팀 정식 오픈으로 교체했습니다."
+    },
+    {
+      "id": "work-03-ux-ai-hub-2",
+      "page": "work-03-ux-ai-hub.html",
+      "what": "5절에 정식 오픈 이전 관측임을 명시하고, 8절에 기준일과 출처를 남겼습니다. 약 94%의 의미는 유지했습니다."
+    },
+    {
+      "id": "work-05-keyword-saas-1",
+      "page": "work-05-keyword-saas.html",
+      "what": "리드와 메타 설명에 관리자 서비스 상용 오픈 날짜, PL 역할, 디자인 시스템 개선 사항 26건과 사용자 서비스 담당 범위를 반영했습니다."
+    }
+  ],
+  "skipped": []
+}
