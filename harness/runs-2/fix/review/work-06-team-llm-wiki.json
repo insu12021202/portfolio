@@ -1,0 +1,82 @@
+{
+  "page": "work-06-team-llm-wiki.html",
+  "scores": {
+    "recruiter": {
+      "structure": 5,
+      "hierarchy": 4,
+      "writing": 4,
+      "impact": 5,
+      "scan30": 5
+    },
+    "senior_pm": {
+      "structure": 4,
+      "hierarchy": 4,
+      "writing": 4,
+      "impact": 4,
+      "scan30": 4
+    }
+  },
+  "summary": "PL 역할과 2주 시범 운영 후 아이리플랫으로 적용을 확대한 성과가 상단에 있어 채용 담당자가 빠르게 파악할 수 있다. 시니어 PM 관점에서는 혼합 방식 선정과 비용 최적화에 관한 표현이 실제로 확인할 수 있는 판단과 행동의 범위를 흐린다. 소제목과 본문을 구체화하고 중복 각주를 정리하면 전달력이 높아진다.",
+  "issues": [
+    {
+      "id": "work-06-team-llm-wiki-1",
+      "priority": 1,
+      "scope": "minor",
+      "major_kind": "none",
+      "location": "h2 \"1 문제 정의와 아키텍처 검증\" > p.prose",
+      "problem": "개발 지식이 흩어진 문제, PL로서의 업무 배분, 아키텍처 선정이 한 문단에 섞여 있고 핵심 결정인 혼합 방식 선정이 문장 끝에 묻힌다.",
+      "reason": "시니어 PM이 문제 정의와 기술적 판단, 협업 범위를 구분해 읽기 어려워 structure와 scan30 점수가 낮아진다.",
+      "suggestion": "소제목을 \"흩어진 개발 지식 통합을 위해 혼합 방식 선정\"으로 바꾸고 본문에서 문제, 비교·선정, 협업 범위를 각각 한 문장으로 구분한다. 선정 이유는 새로 덧붙이지 않는다."
+    },
+    {
+      "id": "work-06-team-llm-wiki-2",
+      "priority": 2,
+      "scope": "minor",
+      "major_kind": "none",
+      "location": "h2 \"3 품질·정보 보호·비용 검증\" > p.prose 두 번째 문장",
+      "problem": "\"비용 최적화를 진행했습니다\"는 실제 비용 개선이 확인됐는지, 비용을 줄이기 위한 작업을 했는지 모호하다.",
+      "reason": "확인 가능한 행동과 성과의 경계가 흐려 시니어 PM 관점에서 impact와 writing의 신뢰도가 떨어진다.",
+      "suggestion": "\"모델별 성능을 비교하고 비용 최적화를 위해 프롬프트 캐싱을 적용했습니다.\"로 고쳐 작업의 목적과 구현 내용을 분명히 한다."
+    },
+    {
+      "id": "work-06-team-llm-wiki-3",
+      "priority": 2,
+      "scope": "minor",
+      "major_kind": "none",
+      "location": "h2 \"4 시범 운영과 적용 확대\" 및 p.prose",
+      "problem": "소제목에는 적용을 확대한 대상이 없고 본문도 결과 보고를 거쳐 마지막 문장에서야 확대 성과를 제시한다.",
+      "reason": "상단에서 확인한 대표 성과가 결과 섹션의 제목만으로는 다시 드러나지 않아 hierarchy와 impact가 약해진다.",
+      "suggestion": "소제목을 \"2주 시범 운영 후 아이리플랫으로 적용 확대\"로 바꾼다. 본문은 키워드 트렌드 분석 SaaS에서 시범 운영하고 결과를 보고한 경위를 설명하는 순서로 유지한다."
+    },
+    {
+      "id": "work-06-team-llm-wiki-4",
+      "priority": 3,
+      "scope": "minor",
+      "major_kind": "none",
+      "location": "h2 \"3 품질·정보 보호·비용 검증\" 및 p.prose 첫 문장",
+      "problem": "소제목은 세 항목 모두를 검증했다고 읽히지만 본문에는 품질 평가 체계 구축, 민감정보 마스킹 적용, 비용 최적화 작업이 각각 제시된다. 제목과 본문의 항목 순서도 다르다.",
+      "reason": "소제목이 실제 작업의 성격을 정확히 대표하지 못해 hierarchy가 낮아진다.",
+      "suggestion": "소제목을 \"답변 품질 평가와 민감정보 보호, 비용 관리\"로 다듬고 본문도 Golden Questions를 활용한 평가 체계 구축, 민감정보 마스킹, 모델 비교와 프롬프트 캐싱 순으로 정리한다."
+    },
+    {
+      "id": "work-06-team-llm-wiki-5",
+      "priority": 3,
+      "scope": "minor",
+      "major_kind": "none",
+      "location": "h2 \"2 수집에서 검색까지 연결\" > 표 \"문서 검토\" 행",
+      "problem": "\"체계를 마련했습니다\"라는 추상적인 표현 때문에 AI의 문서 생성과 사람의 검토·승인을 어떻게 연결했는지 한 번에 읽히지 않는다.",
+      "reason": "개발자가 구현한 업무 흐름이 추상적인 서술에 가려져 writing의 구체성이 떨어진다.",
+      "suggestion": "\"AI가 생성한 지식 문서를 사람이 검토·승인하도록 구성했습니다.\"로 간결하게 쓴다."
+    },
+    {
+      "id": "work-06-team-llm-wiki-6",
+      "priority": 4,
+      "scope": "minor",
+      "major_kind": "none",
+      "location": "h2 \"4 시범 운영과 적용 확대\" > p.result-footnote 두 곳",
+      "problem": "같은 기준일과 본인 업무 기록 출처가 두 번 나오고 각주 안에서도 \"기준\"이 반복된다.",
+      "reason": "보조 정보가 중복돼 결과 섹션의 hierarchy와 writing이 약해진다.",
+      "suggestion": "두 각주가 공통으로 설명하는 기준일과 출처를 한 곳에 모아 \"시범 운영 기간·적용 범위는 2026.12.15 기준 본인 업무 기록에 따름\"으로 정리한다."
+    }
+  ]
+}

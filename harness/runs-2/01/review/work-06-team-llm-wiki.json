@@ -1,0 +1,102 @@
+{
+  "page": "work-06-team-llm-wiki.html",
+  "scores": {
+    "recruiter": {
+      "structure": 5,
+      "hierarchy": 4,
+      "writing": 4,
+      "impact": 4,
+      "scan30": 4
+    },
+    "senior_pm": {
+      "structure": 4,
+      "hierarchy": 4,
+      "writing": 4,
+      "impact": 3,
+      "scan30": 4
+    }
+  },
+  "summary": "PL로서 기획부터 개발까지 맡은 범위와 시범 운영 후 적용을 확대한 결과가 분명하다. 다만 혼합 아키텍처를 선택한 이유와 품질 평가 결과가 드러나지 않아 기술적 판단의 설득력이 약하다. 상단에 시범 운영 기간을 명시하고, 본문에서 선택 근거와 실제 검증 내용을 구체화하는 것이 우선이다.",
+  "issues": [
+    {
+      "id": "work-06-team-llm-wiki-1",
+      "priority": 1,
+      "scope": "minor",
+      "major_kind": "none",
+      "location": "h1 \"팀 LLM Wiki\" > span \"적용 키워드 트렌드 분석 SaaS 시범 운영 → 아이리플랫 확대\"",
+      "problem": "대표 성과인 적용 확대는 상단에 있지만 시범 운영 기간인 2주는 마지막 섹션에서만 확인할 수 있다.",
+      "reason": "채용 담당자가 첫 화면에서 도입 경과와 성과를 함께 파악하기 어려워 impact와 scan30이 낮아진다.",
+      "suggestion": "상단 적용 문구를 \"적용 키워드 트렌드 분석 SaaS 2주 시범 운영 → 아이리플랫으로 확대\"로 다듬는다."
+    },
+    {
+      "id": "work-06-team-llm-wiki-2",
+      "priority": 1,
+      "scope": "minor",
+      "major_kind": "none",
+      "location": "h2 \"문제 정의와 아키텍처 검증\" > p.prose 마지막 문장",
+      "problem": "RAG·Wiki·혼합 방식을 비교했다는 사실과 최종 선택만 있고 혼합 방식을 선택한 근거가 없다.",
+      "reason": "시니어 PM이 PL의 기술적 판단과 대안별 장단점을 평가하기 어렵다. 아키텍처 비교 검증을 대표 역할로 내세운 만큼 impact와 scan30에 미치는 영향이 크다.",
+      "suggestion": "업무 분담과 아키텍처 선정을 별도 문장으로 나눈다. 실제 비교한 기준과 혼합 방식이 해당 요구를 충족한 이유를 업무 기록에서 확인해 한 문장으로 덧붙인다."
+    },
+    {
+      "id": "work-06-team-llm-wiki-3",
+      "priority": 2,
+      "scope": "minor",
+      "major_kind": "none",
+      "location": "h2 \"품질·정보 보호·비용 검증\" > p.prose",
+      "problem": "Golden Questions가 어떤 질문으로 구성되고 답변을 어떻게 판정했는지 설명하지 않는다. 비용 역시 프롬프트 캐싱을 적용한 뒤 무엇을 확인했는지 불분명하다.",
+      "reason": "평가 방법을 구축한 일과 실제 검증 결과를 구분하기 어려워 시니어 PM 관점의 impact가 낮아진다.",
+      "suggestion": "Golden Questions의 용도와 실제 판정 기준을 짧게 설명한다. 비용 절감 결과가 확인되지 않았다면 \"비용 최적화를 진행했습니다\"를 \"비용을 줄이기 위해 프롬프트 캐싱을 적용했습니다\"로 바꾼다. 소제목도 확인된 범위에 맞춰 \"답변 품질 평가와 민감정보 보호·비용 관리\"로 다듬는다."
+    },
+    {
+      "id": "work-06-team-llm-wiki-4",
+      "priority": 2,
+      "scope": "minor",
+      "major_kind": "none",
+      "location": "h2 \"문제 정의와 아키텍처 검증\" > p.prose 첫 문장",
+      "problem": "문제 정의가 협업 도구에 지식이 나뉘어 있다는 상황 설명에 그치고 곧바로 서비스 기획으로 넘어간다.",
+      "reason": "팀원이 어떤 작업에서 어려움을 겪었는지 알 수 없어 문서 검토와 출처 확인 기능이 필요한 이유가 약해진다. 문제와 해결 행동을 잇는 structure가 아쉽다.",
+      "suggestion": "실제로 겪은 검색이나 출처 확인의 어려움을 첫 문장에 명시한다. 이어서 그 문제를 해결하기 위해 Confluence·Jira·GitLab의 개발 지식을 통합하는 서비스를 기획했다고 설명한다."
+    },
+    {
+      "id": "work-06-team-llm-wiki-5",
+      "priority": 3,
+      "scope": "minor",
+      "major_kind": "none",
+      "location": "h2 \"시범 운영과 적용 확대\" > p.prose 첫 문장",
+      "problem": "\"결과를 보고했습니다\"에서 보고한 내용이 빠져 있어 시범 운영에서 무엇을 확인했는지 알 수 없다.",
+      "reason": "적용 확대 자체는 명확한 성과지만 시범 운영과 확대 사이의 판단 과정을 평가하기 어려워 결과의 설득력이 떨어진다.",
+      "suggestion": "보고 기록에서 확인할 수 있는 관찰 결과나 팀 피드백이 있다면 핵심만 덧붙인다. 확인할 내용이 없다면 보고 행위에 대한 표현을 줄이고 2주 시범 운영과 아이리플랫 적용 확대를 중심으로 쓴다."
+    },
+    {
+      "id": "work-06-team-llm-wiki-6",
+      "priority": 3,
+      "scope": "minor",
+      "major_kind": "none",
+      "location": "h1 \"팀 LLM Wiki\" > p.work-page__lead 및 meta description",
+      "problem": "\"검토한 문서와 출처를 확인하며 검색\"은 누가 문서를 검토하고 무엇의 출처를 확인하는지 모호하다.",
+      "reason": "사람의 문서 승인과 답변 출처 확인이라는 서비스의 특징이 첫 문장에서 선명하게 전달되지 않아 writing과 scan30이 낮아진다.",
+      "suggestion": "리드와 메타 설명을 \"협업 도구에 흩어진 개발 지식을 모아 팀 LLM Wiki를 기획·개발했습니다. AI가 작성한 문서는 사람이 검토·승인하고, 사용자는 검색 답변의 출처를 확인할 수 있습니다.\"처럼 다듬는다."
+    },
+    {
+      "id": "work-06-team-llm-wiki-7",
+      "priority": 4,
+      "scope": "minor",
+      "major_kind": "none",
+      "location": "h2 \"수집에서 검색까지 연결\" > 표 \"문서 검토\" 행",
+      "problem": "\"체계를 마련했습니다\"라는 표현이 개발자가 구현한 작업의 범위를 흐린다.",
+      "reason": "다른 행의 수집 파이프라인 구성과 검색 화면 구현에 비해 담당 행동이 추상적이어서 writing의 일관성이 떨어진다.",
+      "suggestion": "\"AI가 생성한 지식 문서를 사람이 검토하고 승인하는 절차를 설계했습니다\"처럼 실제 담당 행동을 명시한다. 구현까지 맡았는지는 확인된 범위에서만 표현한다."
+    },
+    {
+      "id": "work-06-team-llm-wiki-8",
+      "priority": 5,
+      "scope": "minor",
+      "major_kind": "none",
+      "location": "h2 \"시범 운영과 적용 확대\" > p.result-footnote 두 곳",
+      "problem": "같은 기준일과 출처가 연달아 나오고 각 문구 안에서도 \"기준\"이 반복된다.",
+      "reason": "보조 정보가 중복돼 결과 섹션의 hierarchy와 writing이 약해진다.",
+      "suggestion": "두 각주가 같은 내용을 뒷받침한다면 \"시범 운영 기간·적용 범위는 2026.12.15 기준 본인 업무 기록에 따름\"으로 한 번만 표기한다. 서로 다른 내용을 뒷받침한다면 각주마다 해당 대상을 명시한다."
+    }
+  ]
+}

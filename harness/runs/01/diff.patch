@@ -1,0 +1,86 @@
+diff --git a/work-02-ai-workflow.html b/work-02-ai-workflow.html
+index 54be553..4e34734 100644
+--- a/work-02-ai-workflow.html
++++ b/work-02-ai-workflow.html
+@@ -50,11 +50,11 @@
+           <div class="hero-metric__note">플러그인이 적용된 프로젝트 · 2026년 8월 기존 포트폴리오 기준</div>
+         </div>
+         <div class="hero-metric">
+-          <div class="hero-metric__value">작업에 맞춘 리뷰</div>
+-          <div class="hero-metric__note">간단 리뷰와 독립 에이전트 반복 리뷰</div>
++          <div class="hero-metric__value">팀 프론트엔드 개발자 전원 도입</div>
++          <div class="hero-metric__note">2026-12-15 본인 업무 기록 기준</div>
+         </div>
+       </div>
+-      <p class="work-page__lead">팀원마다 달랐던 AI 활용 방식과 개발 절차를 공통 워크플로로 정리했습니다. 요구사항을 함께 검토하는 단계부터 Jira 티켓·GitLab 이슈·작업 브랜치 준비, 커밋·리뷰·MR 작성까지 연결하고 Claude Code 플러그인으로 배포했습니다. 파일럿과 실제 사용에서 받은 피드백을 반영해 작업 범위에 맞는 리뷰 방식을 선택할 수 있도록 개선했습니다.</p>
++      <p class="work-page__lead">PL이자 팀 TF 리드로서 2025.12부터 2026.09까지 팀원마다 달랐던 개발 절차를 Claude Code 플러그인으로 표준화했습니다. 팀 프론트엔드 개발자 전원이 플러그인을 도입했습니다. 2026.09부터는 프론트엔드 저장소 20개와 MR 601건을 분석한 결과를 바탕으로 개발조직 공통 규칙을 설계하고 단계별 적용을 준비하고 있습니다.</p>
+     </div>
+     <div class="work-hero__media">
+       <figure>
+diff --git a/work-03-ux-ai-hub.html b/work-03-ux-ai-hub.html
+index f724891..80298f6 100644
+--- a/work-03-ux-ai-hub.html
++++ b/work-03-ux-ai-hub.html
+@@ -42,16 +42,16 @@
+     <div class="work-hero__text">
+       <div class="hero-metrics">
+         <div class="hero-metric">
+-          <div class="hero-metric__value">스킬 사용 현황</div>
+-          <div class="hero-metric__note">기능별 활용 횟수 확인</div>
++          <div class="hero-metric__value">리뷰 기록 없는 머지 42건 발견</div>
++          <div class="hero-metric__note">2026.08.26 대시보드 기준 · 정식 오픈 전 관측</div>
+         </div>
+         <div class="hero-metric">
+-          <div class="hero-metric__value">프로젝트별 MR 추이</div>
+-          <div class="hero-metric__note">주간 MR 횟수로 개발 활동 추이 확인</div>
++          <div class="hero-metric__value">작업 범위에 따라 리뷰 방식 선택 가능</div>
++          <div class="hero-metric__note">간단 리뷰 또는 독립 에이전트 반복 리뷰</div>
+         </div>
+         <div class="hero-metric">
+-          <div class="hero-metric__value">작업 문서 연결</div>
+-          <div class="hero-metric__note">plan.md·progress.md와 관련 작업의 연결 상태 확인</div>
++          <div class="hero-metric__value">2026.09.30 팀 정식 오픈</div>
++          <div class="hero-metric__note">UX AI Hub 팀 운영 시작</div>
+         </div>
+       </div>
+       <p class="work-page__lead">팀에 배포한 AI 개발 플러그인이 실제 업무에서 어떻게 사용되는지 확인하고, 개선 방향을 판단하기 위해 구축한 플랫폼입니다. 스킬 사용 현황, 프로젝트별 개발 활동, 작업 문서와 리뷰 기록을 살펴볼 수 있도록 지표 설계부터 수집·집계 서버, AWS 배포, 대시보드까지 직접 구현했습니다.</p>
+@@ -137,7 +137,7 @@
+   </section>
+ 
+   <section class="wsec wsec--gap">
+-    <h2 class="wsec__title wsec__title--grid"><span class="wsec__num">5</span> 관측 결과와 활용 <span class="wsec__qualifier">(2026.08.26 대시보드 기준)</span></h2>
++    <h2 class="wsec__title wsec__title--grid"><span class="wsec__num">5</span> 관측 결과와 활용 <span class="wsec__qualifier">(2026.08.26 대시보드 기준 · 8월 관측 수치는 정식 오픈 이전 기록)</span></h2>
+     <div class="result-grid">
+       <div class="result"><div class="result__value result__value--text">리뷰 기록 없는 머지 42건</div><div class="result__note">원인 확인과 리뷰 방식 개선에 활용</div></div>
+       <div class="result"><div class="result__value result__value--text">작업 261건 중 246건 머지 도달</div><div class="result__note">수집된 작업 기록 기준 · 약 94%</div></div>
+@@ -188,7 +188,7 @@
+ <h2 class="wsec__title"><span class="wsec__num">8</span> 정식 오픈과 운영</h2>
+ <p class="prose">2026년 9월 30일 UX플랫폼개발팀을 대상으로 정식 오픈했습니다. 이후 데이터 수집과 대시보드를 안정화하고, 팀원별 AI 활용 현황과 프로젝트별 표준 준수율을 확인할 수 있도록 고도화하고 있습니다.</p>
+ <p class="prose">관리자 접근 권한과 개인정보 보호를 반영하고, CI/CD에 테스트·배포 자동화를 연결했습니다. 사용 데이터는 워크플로의 적용 상태를 확인하고 개선 방향을 판단하는 근거로 활용합니다.</p>
+-<p class="result-footnote">2026-12-15 기준 · 본인 업무 기록 기준 · 이 페이지의 8월 관측 수치는 정식 오픈 이전 기록입니다.</p>
++<p class="result-footnote">2026-12-15 기준 · 본인 업무 기록</p>
+ </section>
+   <div class="work-pager"><a class="btn btn-ghost" href="work-06-team-llm-wiki.html">← 팀 LLM Wiki</a><a class="btn btn-secondary" href="work-01-inova.html">다음: i-Nova →</a></div>
+ </main>
+diff --git a/work-05-keyword-saas.html b/work-05-keyword-saas.html
+index bebe884..3a98516 100644
+--- a/work-05-keyword-saas.html
++++ b/work-05-keyword-saas.html
+@@ -8,7 +8,7 @@
+     if (t !== "dark" && t !== "light") { t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; }
+     document.documentElement.setAttribute("data-theme", t); })();</script>
+   <title>키워드 트렌드 분석 SaaS | 여인수</title>
+-  <meta name="description" content="사용자 서비스의 공통 개발 기반과 기능을 구현하고, 관리자 서비스는 PL로 개발 일정부터 상용 배포까지 맡았습니다.">
++  <meta name="description" content="관리자 서비스 PL로 2026년 12월 11일 상용 오픈을 이끌고, 디자인 시스템 2.0을 적용하며 개선 사항 26건을 도출했습니다. 사용자 서비스에서는 프론트엔드 개발 기반을 마련하고 주요 기능을 구현했습니다.">
+   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4f2ea'/%3E%3Cg fill='%230d6b45'%3E%3Cpath d='M16 1.5 C14 4.5 13.6 8 16 11.5 C18.4 8 18 4.5 16 1.5 Z'/%3E%3Cpath d='M9 4 C9.5 7.5 11.5 10 15 11.8 C14.6 8 12.6 5.2 9 4 Z'/%3E%3Cpath d='M23 4 C22.5 7.5 20.5 10 17 11.8 C17.4 8 19.4 5.2 23 4 Z'/%3E%3C/g%3E%3Cellipse cx='16' cy='20.8' rx='8.2' ry='9' fill='%23e8b64a'/%3E%3C/svg%3E">
+   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+@@ -40,7 +40,7 @@
+ <h1 class="work-page__title">키워드 트렌드 분석 SaaS</h1>
+ <div class="work-hero">
+ <div class="work-hero__text">
+-<p class="work-page__lead">사용자 서비스의 공통 개발 기반과 기능을 구현하고, 관리자 서비스는 PL로 개발 일정부터 상용 배포까지 맡았습니다.</p>
++<p class="work-page__lead">관리자 서비스 PL로 2026년 12월 11일 상용 오픈을 이끌고, 디자인 시스템 2.0을 적용하며 개선 사항 26건을 도출했습니다. 사용자 서비스에서는 프론트엔드 개발 기반을 마련하고 주요 기능을 구현했습니다.</p>
+ </div>
+ <div class="work-hero__media"><div class="motif" data-motif="sentiment" aria-hidden="true"><canvas></canvas></div></div>
+ </div>

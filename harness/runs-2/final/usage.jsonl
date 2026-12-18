@@ -1,0 +1,1 @@
+{"at": "2026-12-18T14:23:19", "label": "flow", "effort": "medium", "sandbox": "read-only", "thread": "01a28799-e1d2-7cf2-a9a7-2035fff87c7a", "usage": {"input_tokens": 29852, "cached_input_tokens": 0, "cache_write_input_tokens": 0, "output_tokens": 2297, "reasoning_output_tokens": 0}, "rc": 0}

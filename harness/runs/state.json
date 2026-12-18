@@ -1,0 +1,230 @@
+{
+  "origin": "307d39dffa0afdc7258b2c91531df47b709c3deb",
+  "round": 4,
+  "history": [
+    {
+      "round": 1,
+      "avg": 3.814,
+      "reviewed": [
+        "index.html",
+        "work-01-inova.html",
+        "work-02-ai-workflow.html",
+        "work-03-ux-ai-hub.html",
+        "work-04-campaign-report.html",
+        "work-05-keyword-saas.html",
+        "work-06-team-llm-wiki.html"
+      ],
+      "pages": {
+        "index.html": 3.8,
+        "work-01-inova.html": 3.9,
+        "work-02-ai-workflow.html": 3.7,
+        "work-03-ux-ai-hub.html": 3.7,
+        "work-04-campaign-report.html": 4.0,
+        "work-05-keyword-saas.html": 3.7,
+        "work-06-team-llm-wiki.html": 3.9
+      }
+    },
+    {
+      "round": 2,
+      "avg": 3.914,
+      "reviewed": [
+        "work-02-ai-workflow.html",
+        "work-03-ux-ai-hub.html",
+        "work-05-keyword-saas.html"
+      ],
+      "pages": {
+        "index.html": 3.8,
+        "work-01-inova.html": 3.9,
+        "work-02-ai-workflow.html": 3.9,
+        "work-03-ux-ai-hub.html": 3.9,
+        "work-04-campaign-report.html": 4.0,
+        "work-05-keyword-saas.html": 4.0,
+        "work-06-team-llm-wiki.html": 3.9
+      }
+    },
+    {
+      "round": 3,
+      "avg": 3.914,
+      "reviewed": [
+        "work-02-ai-workflow.html",
+        "work-03-ux-ai-hub.html"
+      ],
+      "pages": {
+        "index.html": 3.8,
+        "work-01-inova.html": 3.9,
+        "work-02-ai-workflow.html": 3.8,
+        "work-03-ux-ai-hub.html": 4.0,
+        "work-04-campaign-report.html": 4.0,
+        "work-05-keyword-saas.html": 4.0,
+        "work-06-team-llm-wiki.html": 3.9
+      }
+    },
+    {
+      "round": 4,
+      "avg": 3.943,
+      "reviewed": [
+        "work-02-ai-workflow.html",
+        "work-03-ux-ai-hub.html"
+      ],
+      "pages": {
+        "index.html": 3.8,
+        "work-01-inova.html": 3.9,
+        "work-02-ai-workflow.html": 3.9,
+        "work-03-ux-ai-hub.html": 4.1,
+        "work-04-campaign-report.html": 4.0,
+        "work-05-keyword-saas.html": 4.0,
+        "work-06-team-llm-wiki.html": 3.9
+      }
+    },
+    {
+      "round": "최종",
+      "avg": 3.986,
+      "reviewed": [
+        "work-01-inova.html"
+      ],
+      "pages": {
+        "index.html": 3.8,
+        "work-01-inova.html": 4.2,
+        "work-02-ai-workflow.html": 3.9,
+        "work-03-ux-ai-hub.html": 4.1,
+        "work-04-campaign-report.html": 4.0,
+        "work-05-keyword-saas.html": 4.0,
+        "work-06-team-llm-wiki.html": 3.9
+      }
+    }
+  ],
+  "page_scores": {
+    "index.html": {
+      "recruiter": {
+        "structure": 4,
+        "hierarchy": 4,
+        "writing": 4,
+        "impact": 4,
+        "scan30": 4
+      },
+      "senior_pm": {
+        "structure": 4,
+        "hierarchy": 3,
+        "writing": 3,
+        "impact": 4,
+        "scan30": 4
+      }
+    },
+    "work-01-inova.html": {
+      "recruiter": {
+        "structure": 5,
+        "hierarchy": 4,
+        "writing": 4,
+        "impact": 4,
+        "scan30": 4
+      },
+      "senior_pm": {
+        "structure": 5,
+        "hierarchy": 4,
+        "writing": 4,
+        "impact": 4,
+        "scan30": 4
+      }
+    },
+    "work-02-ai-workflow.html": {
+      "recruiter": {
+        "structure": 4,
+        "hierarchy": 4,
+        "writing": 4,
+        "impact": 4,
+        "scan30": 4
+      },
+      "senior_pm": {
+        "structure": 4,
+        "hierarchy": 4,
+        "writing": 3,
+        "impact": 4,
+        "scan30": 4
+      }
+    },
+    "work-03-ux-ai-hub.html": {
+      "recruiter": {
+        "structure": 4,
+        "hierarchy": 4,
+        "writing": 4,
+        "impact": 4,
+        "scan30": 5
+      },
+      "senior_pm": {
+        "structure": 4,
+        "hierarchy": 4,
+        "writing": 4,
+        "impact": 4,
+        "scan30": 4
+      }
+    },
+    "work-04-campaign-report.html": {
+      "recruiter": {
+        "structure": 4,
+        "hierarchy": 4,
+        "writing": 4,
+        "impact": 5,
+        "scan30": 5
+      },
+      "senior_pm": {
+        "structure": 3,
+        "hierarchy": 4,
+        "writing": 3,
+        "impact": 4,
+        "scan30": 4
+      }
+    },
+    "work-05-keyword-saas.html": {
+      "recruiter": {
+        "structure": 4,
+        "hierarchy": 4,
+        "writing": 4,
+        "impact": 5,
+        "scan30": 5
+      },
+      "senior_pm": {
+        "structure": 3,
+        "hierarchy": 4,
+        "writing": 3,
+        "impact": 4,
+        "scan30": 4
+      }
+    },
+    "work-06-team-llm-wiki.html": {
+      "recruiter": {
+        "structure": 5,
+        "hierarchy": 4,
+        "writing": 4,
+        "impact": 4,
+        "scan30": 4
+      },
+      "senior_pm": {
+        "structure": 4,
+        "hierarchy": 3,
+        "writing": 4,
+        "impact": 3,
+        "scan30": 4
+      }
+    }
+  },
+  "changed_last": [
+    "work-01-inova.html",
+    "work-02-ai-workflow.html",
+    "work-03-ux-ai-hub.html"
+  ],
+  "stop": "최대 4회차 도달",
+  "decisions_applied": [
+    "work-01-inova-3"
+  ],
+  "final_changed": [
+    "work-01-inova.html"
+  ],
+  "final": {
+    "changed_pages": [
+      "work-01-inova.html",
+      "work-02-ai-workflow.html",
+      "work-03-ux-ai-hub.html",
+      "work-05-keyword-saas.html"
+    ]
+  }
+}

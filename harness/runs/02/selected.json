@@ -1,0 +1,57 @@
+[
+  {
+    "id": "work-02-ai-workflow-1",
+    "priority": 1,
+    "scope": "minor",
+    "major_kind": "none",
+    "location": "h1 아래 hero-metric 3개 및 p.work-page__lead",
+    "problem": "과거의 6 / 8명 실사용이 가장 먼저 나오고, 최신 성과인 팀 프론트엔드 개발자 전원 도입은 마지막에 나온다. 두 지표의 대상과 의미도 다르다.",
+    "reason": "채용 담당자가 빠르게 훑으면 일부만 사용 중인 프로젝트로 기억하거나 전원 도입과 실사용 수치가 모순된다고 느낄 수 있어 impact와 scan30이 낮아진다.",
+    "suggestion": "팀 프론트엔드 개발자 전원 도입을 첫 지표로 옮기고 2026-12-15 기준을 유지한다. 이어서 2026년 8월 당시의 6 / 8명 실사용과 활성 프로젝트 11개를 제시한다. 실사용과 도입 완료를 구분하는 설명도 리드에서 짧게 밝혀 둔다.",
+    "page": "work-02-ai-workflow.html"
+  },
+  {
+    "id": "work-02-ai-workflow-2",
+    "priority": 1,
+    "scope": "minor",
+    "major_kind": "none",
+    "location": "h1 \"AI 개발 워크플로 표준화 / 팀에서 개발조직으로\" 및 h2 \"개발조직 확산 · 2026년 9월부터\"",
+    "problem": "제목만 읽으면 개발조직 전체에 적용을 완료한 것으로 해석할 여지가 있다. 실제로는 공통 규칙 설계와 단계별 적용 준비 단계다.",
+    "reason": "제목과 본문의 진행 상태가 다르게 읽히면 senior_pm 관점에서 성과의 신뢰도가 떨어지고, hierarchy와 scan30에도 영향을 준다.",
+    "suggestion": "h1의 부제를 \"팀 표준화 완료와 개발조직 적용 준비\"로, 마지막 h2를 \"개발조직 공통 규칙 설계와 적용 준비 · 2026년 9월부터\"로 다듬는다. 기간 메타의 \"개발조직 확산\"도 같은 표현으로 맞춘다.",
+    "page": "work-02-ai-workflow.html"
+  },
+  {
+    "id": "work-03-ux-ai-hub-1",
+    "priority": 1,
+    "scope": "minor",
+    "major_kind": "none",
+    "location": "h1 아래 두 번째 div.hero-metric__value 및 div.hero-metric__note",
+    "problem": "‘작업 범위에 따라 리뷰 방식 선택 가능’은 기능 설명에 그쳐 앞의 42건 발견과 어떤 관계인지 바로 알기 어렵다.",
+    "reason": "발견한 문제를 실제 제품 개선으로 연결한 역량이 첫 화면에서 분산돼 impact와 scan30이 낮아진다.",
+    "suggestion": "두 번째 핵심 문구를 ‘리뷰 기록 누락 사례를 조사해 리뷰 방식 개선’으로 바꾸고, 보조 문구에 ‘작업 범위에 따라 간단 리뷰 또는 독립 에이전트 반복 리뷰 선택’을 둔다. 개선 후 누락이 감소했다는 주장은 추가하지 않는다.",
+    "page": "work-03-ux-ai-hub.html"
+  },
+  {
+    "id": "work-03-ux-ai-hub-2",
+    "priority": 1,
+    "scope": "minor",
+    "major_kind": "none",
+    "location": "h1 아래 p.work-page__lead 및 기간·역할 span",
+    "problem": "리드가 측정 목적과 수집 항목을 길게 나열하고, PL과 단독 구현 범위는 뒤의 메타에서야 명확해진다.",
+    "reason": "채용 담당자가 초반에 개발 책임 범위와 기술적 강점을 파악하는 데 시간이 걸려 hierarchy와 scan30이 낮아진다.",
+    "suggestion": "리드를 ‘팀에 배포한 AI 개발 플러그인의 실제 사용 흐름을 확인하기 위해 UX AI Hub를 구축했습니다. PL로서 지표 설계부터 수집·집계 서버, AWS 배포, 대시보드까지 단독 구현했습니다.’로 압축한다. 세부 측정 항목은 3절 표에서 설명한다.",
+    "page": "work-03-ux-ai-hub.html"
+  },
+  {
+    "id": "work-05-keyword-saas-1",
+    "priority": 1,
+    "scope": "minor",
+    "major_kind": "none",
+    "location": "h2 \"디자인 시스템 적용과 개선\" > p.prose 두 번째 문장",
+    "problem": "‘필요한 변경점을 정리했습니다’는 앞 문장의 ‘개선 사항 26건을 도출했습니다’를 반복한다. 실제로 어떤 문제를 발견했는지 알 수 없다.",
+    "reason": "대표 수치의 집계 대상은 분명하지만 개선 사항의 내용과 중요성을 판단하기 어려워 senior_pm의 impact와 writing이 낮아진다.",
+    "suggestion": "두 번째 문장을 업무 기록에서 확인할 수 있는 대표 사례로 교체한다. 어떤 관리자 화면에서 기존 컴포넌트의 어떤 한계를 발견했고 어떤 변경을 제안했는지 쓴다. 실제 반영 여부가 확인되지 않으면 도출·제안 범위까지만 서술한다.",
+    "page": "work-05-keyword-saas.html"
+  }
+]

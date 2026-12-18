@@ -1,0 +1,6 @@
+runs*/*/shots/
+runs*/*/_empty/
+runs/_*/
+*.tmp
+__pycache__/
+banned.local.txt

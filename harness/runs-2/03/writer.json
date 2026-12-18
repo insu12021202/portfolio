@@ -1,0 +1,30 @@
+{
+  "applied": [
+    {
+      "id": "index-1",
+      "page": "index.html",
+      "what": "첫 소개에 i-Nova의 개발 역할, 2026년 8월 기준 전사 약 200명 대상과 실사용자 약 100명, 팀 프론트엔드 전원의 공통 AI 개발 플러그인 도입을 명시했습니다."
+    },
+    {
+      "id": "index-2",
+      "page": "index.html",
+      "what": "02~05의 제목을 프로젝트별 성과 중심으로 바꾸고, i-Nova 본문 첫머리에 실사용자 수와 기준일을 배치했습니다."
+    },
+    {
+      "id": "work-04-campaign-report-1",
+      "page": "work-04-campaign-report.html",
+      "what": "상단과 결과 영역에서 일평균 수작업 4시간과 최초 설정 완료 후 10분 내 다운로드를 독립적으로 표현하고 출처와 설정 시간 제외 안내를 유지했습니다."
+    },
+    {
+      "id": "work-04-campaign-report-2",
+      "page": "work-04-campaign-report.html",
+      "what": "초기 MVP의 전체 설계와 프론트엔드·백엔드 단독 구현을 명시하고, 리드를 과제 목적과 단계별 역할 중심으로 줄였습니다."
+    },
+    {
+      "id": "work-06-team-llm-wiki-1",
+      "page": "work-06-team-llm-wiki.html",
+      "what": "초기 혼합 방식의 선택 근거와 시범 운영 피드백에 따른 최신 정보 실시간 조회 개선을 구분했습니다."
+    }
+  ],
+  "skipped": []
+}

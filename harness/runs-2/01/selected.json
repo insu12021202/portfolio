@@ -1,0 +1,57 @@
+[
+  {
+    "id": "index-1",
+    "priority": 1,
+    "scope": "minor",
+    "major_kind": "none",
+    "location": "About > p.hero__lead, p.hero__evidence",
+    "problem": "첫 문단은 일반적인 업무 방식을 설명하고, 다음 문단도 플러그인 배포와 서비스 개발 등 행동 위주로 끝난다. 팀 전원 도입과 관리자 서비스 상용 오픈은 Impact Overview까지 읽어야 확인할 수 있다.",
+    "reason": "채용 담당자가 첫 소개만 읽었을 때 개발자의 정체성은 알 수 있지만 실제로 무엇을 변화시켰는지 바로 설명하기 어렵다. scan30과 impact를 낮춘다.",
+    "suggestion": "모토는 유지하고 리드를 한 문장으로 줄인다. 이어지는 근거 문단은 ‘팀 프론트엔드 전원이 사용하는 AI 개발 플러그인을 배포했습니다. 키워드 트렌드 분석 SaaS 관리자 서비스는 PL로 개발과 배포를 이끌어 상용 오픈했습니다.’처럼 결과를 먼저 쓴다. 개발조직 공통 규칙은 설계 중이라는 상태를 유지한다.",
+    "page": "index.html"
+  },
+  {
+    "id": "index-2",
+    "priority": 1,
+    "scope": "minor",
+    "major_kind": "none",
+    "location": "h2 \"Impact Overview\" > 첫 번째와 세 번째 span.stat__value, p.stat__label",
+    "problem": "첫 항목의 ‘저장소 20개 · MR 601건’만 읽으면 분석 대상인지 직접 개발한 실적인지 구분하기 어렵다. 실제 도입 결과는 마지막 항목에 있다.",
+    "reason": "분석 규모가 성과처럼 먼저 읽혀 시니어 PM이 수치의 의미를 다시 확인해야 한다. hierarchy와 impact를 낮춘다.",
+    "suggestion": "Impact Overview 안에서 팀 프론트엔드 전원 도입 → 관리자 서비스 상용 오픈 → 공통 규칙 설계를 위한 분석 순으로 배치한다. 분석 항목의 값은 ‘저장소 20개 · MR 601건 분석’으로 쓰고, 설명에는 개발조직 공통 규칙 설계에 활용하고 있음을 명시한다.",
+    "page": "index.html"
+  },
+  {
+    "id": "work-06-team-llm-wiki-1",
+    "priority": 1,
+    "scope": "minor",
+    "major_kind": "none",
+    "location": "h1 \"팀 LLM Wiki\" > span \"적용 키워드 트렌드 분석 SaaS 시범 운영 → 아이리플랫 확대\"",
+    "problem": "대표 성과인 적용 확대는 상단에 있지만 시범 운영 기간인 2주는 마지막 섹션에서만 확인할 수 있다.",
+    "reason": "채용 담당자가 첫 화면에서 도입 경과와 성과를 함께 파악하기 어려워 impact와 scan30이 낮아진다.",
+    "suggestion": "상단 적용 문구를 \"적용 키워드 트렌드 분석 SaaS 2주 시범 운영 → 아이리플랫으로 확대\"로 다듬는다.",
+    "page": "work-06-team-llm-wiki.html"
+  },
+  {
+    "id": "work-06-team-llm-wiki-2",
+    "priority": 1,
+    "scope": "minor",
+    "major_kind": "none",
+    "location": "h2 \"문제 정의와 아키텍처 검증\" > p.prose 마지막 문장",
+    "problem": "RAG·Wiki·혼합 방식을 비교했다는 사실과 최종 선택만 있고 혼합 방식을 선택한 근거가 없다.",
+    "reason": "시니어 PM이 PL의 기술적 판단과 대안별 장단점을 평가하기 어렵다. 아키텍처 비교 검증을 대표 역할로 내세운 만큼 impact와 scan30에 미치는 영향이 크다.",
+    "suggestion": "업무 분담과 아키텍처 선정을 별도 문장으로 나눈다. 실제 비교한 기준과 혼합 방식이 해당 요구를 충족한 이유를 업무 기록에서 확인해 한 문장으로 덧붙인다.",
+    "page": "work-06-team-llm-wiki.html"
+  },
+  {
+    "id": "work-04-campaign-report-1",
+    "priority": 1,
+    "scope": "minor",
+    "major_kind": "none",
+    "location": "상단 div.hero-metric__value \"4시간 → 10분 내\" 및 h2 \"결과와 서비스 확장\" > 두 번째 div.result__value",
+    "problem": "자동화 전은 마케터의 하루 평균 수작업 시간이고, 자동화 후는 최초 설정을 마친 뒤 다운로드까지 걸리는 시간이다. 상단 수치만 읽으면 같은 범위의 업무 시간을 비교한 것으로 받아들이기 쉽다.",
+    "reason": "senior_pm의 impact와 scan30에 영향을 준다. 전후 측정 범위가 다르다는 점을 즉시 알 수 있어야 시간 단축의 의미를 정확히 판단할 수 있다.",
+    "suggestion": "상단 수치에 각각의 기준을 붙여 \"일평균 수작업 4시간 → 최초 설정 후 10분 내 다운로드\"로 쓴다. 설명에는 마케터 1인당 기준을 명시하고 사내 기획 문서 출처를 유지한다. 결과에서도 같은 기준으로 표현한다.",
+    "page": "work-04-campaign-report.html"
+  }
+]

@@ -82,10 +82,23 @@
 
   <section class="wsec">
     <h2 class="wsec__title"><span class="wsec__num">2</span> 맡은 역할</h2>
-    <h3 class="wsub">초기 PoC · 전체 설계와 FE·BE 단독 구현</h3>
-    <p class="prose-sm prose-sm--loose">LiteLLM을 활용해 최소 기능의 사내 챗봇을 설계하고, 프론트엔드와 백엔드를 연결한 전체 동작 흐름을 단독으로 구현했습니다.</p>
-    <h3 class="wsub">정식 개발·고도화 · 4인 팀의 프론트엔드 전담</h3>
-    <p class="prose-sm prose-sm--tight">백엔드 개발자·기획자·디자이너와 협업하며 프론트엔드 전체를 담당했습니다. 베타 파일럿의 피드백을 반영해 기능을 확장했으며, 담당 범위는 다음과 같습니다.</p>
+    <h3 class="wsub">초기 PoC 단독 설계·구현과 정식 서비스 프론트엔드 전담</h3>
+    <p class="prose-sm prose-sm--loose">LiteLLM으로 최소 기능의 사내 챗봇을 설계하고 프론트엔드와 백엔드를 단독으로 구현했습니다. 정식 개발부터는 백엔드 개발자·기획자·디자이너와 협업하며 프론트엔드 전체를 맡았습니다.</p>
+    <ol class="steps steps--loose">
+      <li>
+        <div class="steps__title">약 1주 만에 첫 리뷰</div>
+        <div class="steps__note">개발을 시작한 지 약 1주 만에 팀장님과 챗봇 PoC를 검토했습니다. 이어 본부장님과 정식 서비스로 발전시킬 방향을 확인했습니다.</div>
+      </li>
+      <li>
+        <div class="steps__title">4인 팀으로 정식 서비스 개발</div>
+        <div class="steps__note">구성원이 모델을 선택하고 파일을 첨부해 대화할 수 있도록 채팅 화면과 파일 입력 기능을 구현하고 사내 인증을 연동했습니다.</div>
+      </li>
+      <li>
+        <div class="steps__title">베타 파일럿 이후 협업 기능 고도화</div>
+        <div class="steps__note">베타 피드백을 바탕으로 아티팩트 편집과 공유, 버전별 변경 비교 기능을 개발했습니다.</div>
+      </li>
+    </ol>
+    <h3 class="wsub">프론트엔드 담당 범위</h3>
     <ul class="role-list">
       <li>
         <span class="role-list__label">채팅과 파일 활용</span>
@@ -104,6 +117,7 @@
 
   <section class="wsec">
     <h2 class="wsec__title wsec__title--grid"><span class="wsec__num">3</span> 핵심 판단과 설계</h2>
+    <p class="prose-sm prose-sm--tight">베타 파일럿의 피드백 채널에서 마케터들이 챗봇으로 생성한 HTML 문서를 함께 편집하고 싶다는 의견을 남겼습니다. 이 요구를 바탕으로 아티팩트 협업 PoC를 구현했습니다.</p>
     <div class="judgment-grid">
       <div class="judgment">
         <h3>일정과 안정성을 고려한 편집 방식 선택</h3>
@@ -123,27 +137,16 @@
   </section>
 
   <section class="wsec">
-    <h2 class="wsec__title"><span class="wsec__num">4</span> 해결 과정</h2>
-    <h3 class="wsub">PoC에서 협업 기능 고도화까지</h3>
-    <ol class="steps steps--loose">
-      <li>
-        <div class="steps__title">약 1주 만에 최소 PoC 구현과 첫 리뷰</div>
-        <div class="steps__note">LiteLLM을 활용해 최소 기능의 챗봇을 FE·BE 단독으로 구현하고, 약 1주 만에 팀장님 리뷰를 진행했습니다. 이후 본부장님 리뷰로 이어지며 정식 서비스로 발전시키는 방향을 확인했습니다.</div>
-      </li>
-      <li>
-        <div class="steps__title">4인 팀으로 정식 서비스 개발</div>
-        <div class="steps__note">백엔드 개발자·기획자·디자이너와 함께 서비스를 구체화하고, 프론트엔드를 전담했습니다. 채팅·모델 선택·파일 입력·인증 등 구성원이 실제로 사용할 기능을 구현했습니다.</div>
-      </li>
-      <li>
-        <div class="steps__title">베타 피드백을 협업 기능으로 확장</div>
-        <div class="steps__note">베타 파일럿의 피드백 채널을 통해 마케터의 HTML 문서 공동 작업 요구를 확인했습니다. 아티팩트 협업 PoC를 빠르게 구현한 뒤, 한 번에 한 명이 편집하는 방식으로 정식 기능을 고도화했습니다.</div>
-      </li>
-    </ol>
+    <h2 class="wsec__title"><span class="wsec__num">4</span> 서비스 운영과 개선</h2>
     <h3 class="wsub">운영 중 개선 사례</h3>
     <h4 class="wsub-sm">생성 문서의 내용과 표시 형식 보완</h4>
     <p class="prose-sm prose-sm--loose">LLM 응답을 화면에 표시하는 과정에서 불릿과 강조 표현이 깨지거나, 복잡한 표의 내용이 누락되는 문제를 확인했습니다. 불필요한 전처리는 제거하고, 마크다운 변환 과정에서 정보가 손실되는 표는 HTML로 유지하도록 처리 경로를 조정했습니다.</p>
     <h4 class="wsub-sm">긴 문서의 PDF 다운로드 개선</h4>
     <p class="prose-sm">긴 아티팩트를 PDF로 내려받을 때 빈 문서가 생성되는 문제를 확인했습니다. 문서 전체를 한 번에 이미지로 만드는 방식의 크기 제약을 확인하고, 문서를 여러 영역으로 나누어 캡처한 뒤 페이지 단위로 PDF를 구성하는 방식으로 변경했습니다.</p>
+    <h3 class="wsub">2026년 하반기 개발·운영</h3>
+<p class="prose">폴더 공유와 아티팩트 협업 기능을 개발하고, 상용 환경에서 발생한 인증·SSE 스트리밍 이슈에 대응했습니다. 프론트엔드 보안 취약점을 점검·개선하고 경영지원 챗봇을 연동했습니다.</p>
+<p class="prose">정식 서비스의 프론트엔드를 담당하며 협업 기능 개발과 상용 이슈 대응, 보안 개선을 이어가고 있습니다.</p>
+<p class="result-footnote">하반기 업무: 2026-12-15 기준 · 본인 업무 기록 기준 · 사용자 수: 기존 포트폴리오 2026년 8월 확인 · 토큰: 2026.07.28 – 08.27 운영 대시보드</p>
   </section>
 
   <section class="wsec wsec--gap">
@@ -193,12 +196,6 @@
     <p class="prose">작동하는 PoC는 관계자와 서비스의 가능성을 판단하는 기준이 됐고, 베타 사용자의 피드백은 다음에 필요한 기능을 구체화하는 계기가 됐습니다. 아티팩트 협업에서도 당시 일정과 구현 복잡도를 고려해 검증 가능한 범위를 정했습니다. 초기 구현 이후에도 실제 사용에서 드러나는 요구와 제약에 맞춰 서비스의 범위와 구현 방식을 조정하는 과정이 중요하다는 점을 배웠습니다.</p>
   </section>
 
-<section class="wsec">
-<h2 class="wsec__title"><span class="wsec__num">8</span> 2026년 하반기 개발·운영</h2>
-<p class="prose">폴더 공유와 아티팩트 협업 기능을 개발하고, 상용 환경에서 발생한 인증·SSE 스트리밍 이슈에 대응했습니다. 프론트엔드 보안 취약점을 점검·개선하고 경영지원 챗봇을 연동했습니다.</p>
-<p class="prose">정식 서비스의 프론트엔드를 담당하며 협업 기능 개발과 상용 이슈 대응, 보안 개선을 이어가고 있습니다.</p>
-<p class="result-footnote">하반기 업무: 2026-12-15 기준 · 본인 업무 기록 기준 · 사용자 수: 기존 포트폴리오 2026년 8월 확인 · 토큰: 2026.07.28 – 08.27 운영 대시보드</p>
-</section>
   <div class="work-pager"><a class="btn btn-ghost" href="work-03-ux-ai-hub.html">← UX AI Hub</a><a class="btn btn-secondary" href="work-02-ai-workflow.html">다음: 워크플로 표준화 →</a></div>
 </main>
 

@@ -1,0 +1,19 @@
+{
+  "base": "def2c594fc4e268e5e0a4783173d57d23cf9994e",
+  "pages": {
+    "index.html": {
+      "ok": true,
+      "problems": []
+    },
+    "work-04-campaign-report.html": {
+      "ok": true,
+      "problems": []
+    },
+    "work-06-team-llm-wiki.html": {
+      "ok": true,
+      "problems": []
+    }
+  },
+  "reverted_files": [],
+  "removed_untracked": []
+}

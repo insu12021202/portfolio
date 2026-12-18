@@ -7,7 +7,7 @@
   <script>(function () { var t = null; try { t = localStorage.getItem("theme"); } catch (e) {}
     if (t !== "dark" && t !== "light") { t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; }
     document.documentElement.setAttribute("data-theme", t); })();</script>
-  <title>AI 개발 워크플로 표준화 · 팀에서 개발조직으로 | 여인수</title>
+  <title>AI 개발 워크플로 표준화 · 팀 표준화 완료와 개발조직 적용 준비 | 여인수</title>
   <meta name="description" content="팀 프론트엔드 전원에게 AI 개발 플러그인을 도입하고, 저장소 20개·MR 601건 분석을 바탕으로 개발조직 공통 규칙을 설계하고 있습니다. 2026-12-15 본인 업무 기록 기준.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4f2ea'/%3E%3Cg fill='%230d6b45'%3E%3Cpath d='M16 1.5 C14 4.5 13.6 8 16 11.5 C18.4 8 18 4.5 16 1.5 Z'/%3E%3Cpath d='M9 4 C9.5 7.5 11.5 10 15 11.8 C14.6 8 12.6 5.2 9 4 Z'/%3E%3Cpath d='M23 4 C22.5 7.5 20.5 10 17 11.8 C17.4 8 19.4 5.2 23 4 Z'/%3E%3C/g%3E%3Cellipse cx='16' cy='20.8' rx='8.2' ry='9' fill='%23e8b64a'/%3E%3C/svg%3E">
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
@@ -37,24 +37,24 @@
 
 <main class="work-page shell">
   <p class="work-page__kicker">01 · AI 기반 개발 워크플로 표준화</p>
-  <h1 class="work-page__title">AI 개발 워크플로 표준화<br>팀에서 개발조직으로</h1>
+  <h1 class="work-page__title">AI 개발 워크플로 표준화<br>팀 표준화 완료와 개발조직 적용 준비</h1>
   <div class="work-hero">
     <div class="work-hero__text">
       <div class="hero-metrics">
         <div class="hero-metric">
-          <div class="hero-metric__value">6 / 8명 실사용</div>
-          <div class="hero-metric__note">개발자 기준 · 2026년 8월 확인</div>
+          <div class="hero-metric__value">팀 프론트엔드 개발자 전원 도입 완료</div>
+          <div class="hero-metric__note">2026-12-15 본인 업무 기록 기준</div>
+        </div>
+        <div class="hero-metric">
+          <div class="hero-metric__value">2026년 8월 개발자 6 / 8명 실사용</div>
+          <div class="hero-metric__note">2026년 8월 확인</div>
         </div>
         <div class="hero-metric">
           <div class="hero-metric__value">활성 프로젝트 11개</div>
           <div class="hero-metric__note">플러그인이 적용된 프로젝트 · 2026년 8월 기존 포트폴리오 기준</div>
         </div>
-        <div class="hero-metric">
-          <div class="hero-metric__value">작업에 맞춘 리뷰</div>
-          <div class="hero-metric__note">간단 리뷰와 독립 에이전트 반복 리뷰</div>
-        </div>
       </div>
-      <p class="work-page__lead">팀원마다 달랐던 AI 활용 방식과 개발 절차를 공통 워크플로로 정리했습니다. 요구사항을 함께 검토하는 단계부터 Jira 티켓·GitLab 이슈·작업 브랜치 준비, 커밋·리뷰·MR 작성까지 연결하고 Claude Code 플러그인으로 배포했습니다. 파일럿과 실제 사용에서 받은 피드백을 반영해 작업 범위에 맞는 리뷰 방식을 선택할 수 있도록 개선했습니다.</p>
+      <p class="work-page__lead">PL이자 팀 TF 리드로서 2025.12부터 2026.09까지 팀 공통 개발 절차를 정의하고, 스킬과 가드레일 훅을 구현해 Claude Code 플러그인으로 배포했습니다. 2026.09부터는 프론트엔드 저장소 20개와 MR 601건을 분석한 결과를 바탕으로 개발조직 공통 규칙을 설계하고 단계별 적용을 준비하고 있습니다.</p>
     </div>
     <div class="work-hero__media">
       <figure>
@@ -67,7 +67,7 @@
   </div>
 
   <div class="factbar">
-    <span><strong>기간</strong> 팀 표준화 2025.12 – 2026.09 · 개발조직 확산 2026.09 – 현재</span>
+    <span><strong>기간</strong> 팀 표준화 2025.12 – 2026.09 · 개발조직 공통 규칙 설계와 적용 준비 2026.09 – 현재</span>
     <span><strong>역할</strong> PL · 팀 TF 리드 · 워크플로 설계·구현·배포</span>
     <span><strong>범위</strong> 팀 공통 플러그인 → 개발조직 공통 규칙과 단계별 적용 계획</span>
     <span><strong>릴리스</strong> v1.3.0 정식(2026.08.05) → v1.4.0(08.12)</span>
@@ -87,6 +87,7 @@
 
   <section class="wsec">
     <h2 class="wsec__title"><span class="wsec__num">3</span> 실제 작업 흐름과 검증</h2>
+    <p class="result-footnote">상시 로드되는 컨텍스트를 103,380자에서 3,779자로 줄였습니다. 스킬 12종과 가드레일 훅 8종을 구성하고 플러그인 검증 테스트 301건을 구축했습니다.</p>
     <h3 class="wsub-sm">요구사항에서 개발 착수까지 연결하는 /start</h3>
     <p class="prose-sm prose-sm--tight">기존 Jira 티켓이 있으면 요구사항을 읽고 사용자와 함께 작업 계획을 세웁니다. 티켓이 없으면 계획부터 정리한 뒤 공통 작성 가이드에 맞춰 Jira 티켓을 생성합니다.</p>
     <p class="prose-sm prose-sm--loose">이후 같은 내용을 개발자 관점의 GitLab 이슈로 구체화하고, 이슈 번호를 바탕으로 작업 브랜치를 생성합니다. 개발을 시작할 준비가 완료되면 /start의 동작이 종료됩니다.</p>
@@ -103,7 +104,6 @@
     <h3 class="wsub-sm">반복 점검을 개발 절차에 연결</h3>
     <p class="prose-sm">타입 검사·자동 포맷·변경 기록과 민감 파일 관련 경고 등을 훅으로 연결했습니다. 훅의 배포 설정과 검사 대상도 검증해, 자동화 절차 자체가 의도대로 동작하는지 확인하도록 했습니다.</p>
 
-    <p class="result-footnote">스킬 12종과 가드레일 훅 8종을 구성하고, 플러그인 검증 테스트 301건을 구축했습니다. 상시 로드되는 컨텍스트는 103,380자에서 3,779자로 줄여 기본 로드 범위를 정리했습니다.</p>
   </section>
 
   <section class="wsec">
@@ -122,13 +122,13 @@
   <section class="wsec wsec--gap">
     <h2 class="wsec__title wsec__title--grid"><span class="wsec__num">5</span> 적용 결과</h2>
     <div class="result-grid">
-      <div class="result"><div class="result__value">6 / 8명 실사용</div><div class="result__note">개발자 기준 · 2026년 8월 확인</div></div>
+      <div class="result"><div class="result__value">팀 프론트엔드 개발자 전원 도입 완료</div><div class="result__note">2026-12-15 본인 업무 기록 기준</div></div>
       <div class="result">
-<div class="result__value">활성 프로젝트 11개</div>
-<div class="result__note">플러그인이 적용된 프로젝트 · 2026년 8월 기존 포트폴리오 기준</div></div>
-      <div class="result"><div class="result__value result__value--text">3명·3개 프로젝트 파일럿</div><div class="result__note">작은 범위에서 적용과 피드백을 확인한 뒤 팀 배포</div></div>
+<div class="result__value">6 / 8명 실사용</div>
+<div class="result__note">개발자 기준 · 2026년 8월 확인</div></div>
+      <div class="result"><div class="result__value result__value--text">활성 프로젝트 11개</div><div class="result__note">플러그인이 적용된 프로젝트 · 2026년 8월 기존 포트폴리오 기준</div></div>
     </div>
-    <p class="prose">팀 프론트엔드 개발자 전원에게 표준 플러그인 도입을 완료했습니다. 실사용 수치는 도입 완료와 구분해 2026년 8월 당시 기록으로 제시합니다.</p>
+    <p class="prose">2026년 8월에는 개발자 중 실제 사용 인원을 확인했고, 2026-12-15에는 팀 프론트엔드 개발자 전원이 표준 플러그인 도입을 마친 상태였습니다.</p>
 <p class="result-footnote">도입 완료: 2026-12-15 기준 · 본인 업무 기록 기준</p>
     <p class="result-footnote">구현 범위: 스킬 12종 · 가드레일 훅 8종 · 플러그인 검증 테스트 301건</p>
   </section>
@@ -183,7 +183,7 @@
   </section>
 
 <section class="wsec">
-<h2 class="wsec__title"><span class="wsec__num">8</span> 개발조직 확산 · 2026년 9월부터</h2>
+<h2 class="wsec__title"><span class="wsec__num">8</span> 개발조직 공통 규칙 설계와 적용 준비 · 2026년 9월부터</h2>
 <p class="prose">팀 프론트엔드 개발자 전원에게 표준 플러그인 도입을 완료한 뒤, 개발조직으로 적용 범위를 넓히는 계획을 세웠습니다. 프론트엔드 저장소 20개와 MR 601건을 분석해 개발 업무 유형을 파악하고, 프론트엔드·백엔드의 개발 환경과 업무 방식을 비교했습니다.</p>
 <div class="motif motif--band" data-motif="rules" aria-hidden="true"><canvas></canvas></div>
 <table class="table wtable wtable--wrap wtable--loose">

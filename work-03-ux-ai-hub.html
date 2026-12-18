@@ -42,19 +42,19 @@
     <div class="work-hero__text">
       <div class="hero-metrics">
         <div class="hero-metric">
-          <div class="hero-metric__value">스킬 사용 현황</div>
-          <div class="hero-metric__note">기능별 활용 횟수 확인</div>
+          <div class="hero-metric__value">리뷰 기록 없는 머지 42건 발견</div>
+          <div class="hero-metric__note">2026.08.26 대시보드 기준 · 정식 오픈 전 관측</div>
         </div>
         <div class="hero-metric">
-          <div class="hero-metric__value">프로젝트별 MR 추이</div>
-          <div class="hero-metric__note">주간 MR 횟수로 개발 활동 추이 확인</div>
+          <div class="hero-metric__value">작업 범위에 따라 리뷰 방식을 선택하도록 개선</div>
+          <div class="hero-metric__note">간단 리뷰 또는 독립 에이전트 반복 리뷰</div>
         </div>
         <div class="hero-metric">
-          <div class="hero-metric__value">작업 문서 연결</div>
-          <div class="hero-metric__note">plan.md·progress.md와 관련 작업의 연결 상태 확인</div>
+          <div class="hero-metric__value">2026.09.30 팀 정식 오픈</div>
+          <div class="hero-metric__note">UX플랫폼개발팀 대상</div>
         </div>
       </div>
-      <p class="work-page__lead">팀에 배포한 AI 개발 플러그인이 실제 업무에서 어떻게 사용되는지 확인하고, 개선 방향을 판단하기 위해 구축한 플랫폼입니다. 스킬 사용 현황, 프로젝트별 개발 활동, 작업 문서와 리뷰 기록을 살펴볼 수 있도록 지표 설계부터 수집·집계 서버, AWS 배포, 대시보드까지 직접 구현했습니다.</p>
+      <p class="work-page__lead">팀에 배포한 AI 개발 플러그인의 실제 사용 흐름을 확인하기 위해 UX AI Hub를 구축했습니다. PL로서 지표 설계부터 수집·집계 서버, AWS 배포, 대시보드까지 단독 구현했습니다.</p>
     </div>
     <div class="work-hero__media">
       <figure>
@@ -115,8 +115,8 @@
         <div class="steps__note">데이터에서 리뷰 기록 없이 머지되는 사례를 발견했습니다.</div>
       </li>
       <li>
-        <div class="steps__title">원인 확인</div>
-        <div class="steps__note">작은 작업이나 일정상 빠르게 머지해 확인해야 하는 상황이 있음을 확인했습니다.</div>
+        <div class="steps__title">업무 상황 확인</div>
+        <div class="steps__note">리뷰 기록만으로는 실제 리뷰 여부를 판단할 수 없어 팀의 업무 상황을 살폈습니다. 변경 범위가 작거나 일정이 촉박해 머지 후 바로 결과를 확인해야 하는 작업도 있었습니다.</div>
       </li>
       <li>
         <div class="steps__title">개선</div>
@@ -137,7 +137,7 @@
   </section>
 
   <section class="wsec wsec--gap">
-    <h2 class="wsec__title wsec__title--grid"><span class="wsec__num">5</span> 관측 결과와 활용 <span class="wsec__qualifier">(2026.08.26 대시보드 기준)</span></h2>
+    <h2 class="wsec__title wsec__title--grid"><span class="wsec__num">5</span> 관측 결과와 활용 <span class="wsec__qualifier">(2026.08.26 대시보드 기준 · 8월 관측 수치는 정식 오픈 이전 기록)</span></h2>
     <div class="result-grid">
       <div class="result"><div class="result__value result__value--text">리뷰 기록 없는 머지 42건</div><div class="result__note">원인 확인과 리뷰 방식 개선에 활용</div></div>
       <div class="result"><div class="result__value result__value--text">작업 261건 중 246건 머지 도달</div><div class="result__note">수집된 작업 기록 기준 · 약 94%</div></div>
@@ -186,9 +186,9 @@
 
 <section class="wsec">
 <h2 class="wsec__title"><span class="wsec__num">8</span> 정식 오픈과 운영</h2>
-<p class="prose">2026년 9월 30일 UX플랫폼개발팀을 대상으로 정식 오픈했습니다. 이후 데이터 수집과 대시보드를 안정화하고, 팀원별 AI 활용 현황과 프로젝트별 표준 준수율을 확인할 수 있도록 고도화하고 있습니다.</p>
-<p class="prose">관리자 접근 권한과 개인정보 보호를 반영하고, CI/CD에 테스트·배포 자동화를 연결했습니다. 사용 데이터는 워크플로의 적용 상태를 확인하고 개선 방향을 판단하는 근거로 활용합니다.</p>
-<p class="result-footnote">2026-12-15 기준 · 본인 업무 기록 기준 · 이 페이지의 8월 관측 수치는 정식 오픈 이전 기록입니다.</p>
+<p class="prose">2026년 9월 30일 UX플랫폼개발팀을 대상으로 정식 오픈했습니다. 관리자 접근 권한을 설정하고 개인정보 보호 조치를 적용했습니다. CI/CD로 테스트와 배포를 자동화했습니다.</p>
+<p class="prose">현재 데이터 수집과 대시보드를 안정화하고, 팀원별 AI 활용 현황과 프로젝트별 표준 준수율을 확인할 수 있도록 지표를 개선하고 있습니다. 사용 데이터는 워크플로의 적용 상태를 확인하고 개선 방향을 판단하는 근거로 활용합니다.</p>
+<p class="result-footnote">2026-12-15 기준 · 본인 업무 기록</p>
 </section>
   <div class="work-pager"><a class="btn btn-ghost" href="work-06-team-llm-wiki.html">← 팀 LLM Wiki</a><a class="btn btn-secondary" href="work-01-inova.html">다음: i-Nova →</a></div>
 </main>

@@ -1,0 +1,92 @@
+{
+  "page": "work-06-team-llm-wiki.html",
+  "scores": {
+    "recruiter": {
+      "structure": 5,
+      "hierarchy": 4,
+      "writing": 4,
+      "impact": 5,
+      "scan30": 4
+    },
+    "senior_pm": {
+      "structure": 4,
+      "hierarchy": 4,
+      "writing": 4,
+      "impact": 4,
+      "scan30": 4
+    }
+  },
+  "summary": "PL 역할과 기간, 2주 시범 운영 후 아이리플랫으로 적용을 확대한 결과가 상단에 명확히 드러난다. 혼합 검색 방식을 선택한 근거도 구체적이다. 다만 개발 지식이 흩어져 발생한 업무상 문제와 시범 운영에서 확인한 내용이 부족해, 기술적 판단이 실제 적용으로 이어진 과정을 파악하기 어렵다.",
+  "issues": [
+    {
+      "id": "work-06-team-llm-wiki-1",
+      "priority": 1,
+      "scope": "minor",
+      "major_kind": "none",
+      "location": "h2 \"시범 운영과 적용 확대\" > p.prose",
+      "problem": "시범 운영 결과를 보고했다고만 쓰고, 무엇을 확인했는지는 설명하지 않는다.",
+      "reason": "적용 확대는 확인 가능한 성과지만, 시니어 PM이 시범 운영의 의미와 확대 판단의 근거를 평가하기 어렵다. impact와 scan30을 낮춘다.",
+      "suggestion": "업무 기록에서 확인할 수 있다면 시범 운영 중 확인한 검색 품질이나 사용자 피드백을 보고와 적용 확대 사이에 한 문장으로 넣는다. 확대 결정과의 인과관계는 기록으로 확인되는 범위에서만 설명한다."
+    },
+    {
+      "id": "work-06-team-llm-wiki-2",
+      "priority": 1,
+      "scope": "minor",
+      "major_kind": "none",
+      "location": "h2 \"문제 정의와 아키텍처 검증\" > p.prose 첫 문장",
+      "problem": "개발 지식이 여러 도구에 나뉘어 있다는 상황에서 곧바로 서비스 기획으로 넘어간다. 팀원이 어떤 업무에서 어려움을 겪었는지 빠져 있다.",
+      "reason": "해결하려는 문제가 구체적이지 않아 원문 검색과 출처 확인이 왜 중요했는지 독자가 추론해야 한다. structure와 scan30을 낮춘다.",
+      "suggestion": "실제로 겪은 업무 상황을 첫 문장에 제시한다. 예를 들어 개발 결정의 근거나 최신 정보를 찾기 위해 여러 도구를 오가야 했던 상황이 사실이라면 이를 먼저 쓰고 서비스 기획으로 연결한다."
+    },
+    {
+      "id": "work-06-team-llm-wiki-3",
+      "priority": 2,
+      "scope": "minor",
+      "major_kind": "none",
+      "location": "p.work-page__lead",
+      "problem": "‘검토한 문서와 출처를 확인하며 검색’이라는 표현에서 문서 검토 주체와 검색 사용자가 구분되지 않는다.",
+      "reason": "사람이 AI 생성 문서를 승인하고 사용자가 답변의 출처를 확인할 수 있다는 서비스의 특징이 첫 문장에서 흐려진다. writing과 scan30을 낮춘다.",
+      "suggestion": "‘협업 도구에 흩어진 개발 지식을 AI가 문서로 정리하고 팀원이 검토·승인하는 서비스를 기획·개발했습니다. 검색할 때는 답변의 출처까지 확인할 수 있습니다.’처럼 두 행동을 구분한다."
+    },
+    {
+      "id": "work-06-team-llm-wiki-4",
+      "priority": 2,
+      "scope": "minor",
+      "major_kind": "none",
+      "location": "h2 \"품질·정보 보호·비용 검증\" > p.prose",
+      "problem": "‘비용 최적화를 진행했습니다’는 실제 비용 개선 여부가 모호하다. 제목의 ‘정보 보호·비용 검증’도 본문에 적힌 마스킹과 캐싱 적용보다 넓은 의미를 담고 있다.",
+      "reason": "적용한 조치와 검증한 결과의 경계가 흐려져 시니어 PM 관점에서 impact와 writing의 신뢰도가 떨어진다.",
+      "suggestion": "제목을 ‘답변 품질 평가와 민감정보·비용 관리’로 다듬는다. 비용 관련 문장은 ‘모델별 성능을 비교하고 비용을 줄이기 위해 프롬프트 캐싱을 적용했습니다.’처럼 목적과 행동을 구분한다."
+    },
+    {
+      "id": "work-06-team-llm-wiki-5",
+      "priority": 3,
+      "scope": "minor",
+      "major_kind": "none",
+      "location": "h2 \"문제 정의와 아키텍처 검증\" 및 h2 \"수집에서 검색까지 연결\"",
+      "problem": "소제목만 읽으면 혼합 검색 방식을 채택한 결정과 사람이 문서를 승인하는 과정이 드러나지 않는다.",
+      "reason": "기술 선택과 서비스 구현의 차별점을 파악하려면 본문과 표를 모두 읽어야 해 hierarchy가 약해진다.",
+      "suggestion": "각각 ‘Wiki와 원문 검색을 결합한 이유’, ‘지식 수집부터 문서 승인·출처 확인까지’처럼 핵심 결정과 구현 범위가 보이는 소제목으로 다듬는다."
+    },
+    {
+      "id": "work-06-team-llm-wiki-6",
+      "priority": 3,
+      "scope": "minor",
+      "major_kind": "none",
+      "location": "h2 \"품질·정보 보호·비용 검증\" > p.prose 첫 문장",
+      "problem": "Golden Questions가 무엇이며 답변의 어떤 요소를 평가하는지 설명하지 않는다.",
+      "reason": "평가 방법을 모르는 독자는 앞서 설명한 아키텍처 비교와 품질 평가가 어떻게 연결되는지 파악하기 어렵다. writing과 impact를 낮춘다.",
+      "suggestion": "Golden Questions가 실제로 사용한 평가용 질문 모음이라면 그 뜻을 짧게 풀어 쓴다. 앞서 언급한 근거와 출처의 정확성을 이 평가에서도 확인했다면 해당 기준을 함께 명시한다."
+    },
+    {
+      "id": "work-06-team-llm-wiki-7",
+      "priority": 4,
+      "scope": "minor",
+      "major_kind": "none",
+      "location": "h2 \"시범 운영과 적용 확대\" > p.result-footnote 두 곳",
+      "problem": "같은 기준일과 본인 업무 기록이라는 출처가 반복되고, 마지막 각주는 어떤 내용을 뒷받침하는지 불분명하다.",
+      "reason": "보조 정보가 중복돼 결과 섹션의 마무리가 늘어지고 hierarchy가 약해진다.",
+      "suggestion": "두 각주가 같은 내용을 뒷받침한다면 ‘시범 운영 기간·적용 범위는 2026-12-15 기준 본인 업무 기록에 따름’으로 한 번만 표기한다. 대상이 다르면 마지막 각주에 해당 대상을 명시한다."
+    }
+  ]
+}
