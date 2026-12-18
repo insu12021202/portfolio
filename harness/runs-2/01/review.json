@@ -1,0 +1,306 @@
+{
+  "round": 1,
+  "reviewed": [
+    "index.html",
+    "work-04-campaign-report.html",
+    "work-06-team-llm-wiki.html"
+  ],
+  "reviews": {
+    "index.html": {
+      "page": "index.html",
+      "scores": {
+        "recruiter": {
+          "structure": 4,
+          "hierarchy": 4,
+          "writing": 4,
+          "impact": 4,
+          "scan30": 4
+        },
+        "senior_pm": {
+          "structure": 4,
+          "hierarchy": 4,
+          "writing": 3,
+          "impact": 4,
+          "scan30": 4
+        }
+      },
+      "summary": "프론트엔드 개발을 중심으로 AI 서비스 개발과 팀 개발 방식 개선을 병행한 경력이 분명하다. 프로젝트별 기간과 역할, 상용 오픈과 도입 실적도 잘 드러난다. 다만 첫 소개에서 업무 방식이 실제 성과보다 먼저 나오고, 대표 수치인 저장소 20개와 MR 601건은 분석 규모라는 점이 뒤늦게 밝혀진다. 프로젝트별 결과를 앞세우고 판단 근거와 협업 범위를 구체화하면 두 관점 모두에서 설득력이 높아진다. 모토와 프로젝트 순서, 페이지 구조는 유지해도 된다.",
+      "issues": [
+        {
+          "id": "index-1",
+          "priority": 1,
+          "scope": "minor",
+          "major_kind": "none",
+          "location": "About > p.hero__lead, p.hero__evidence",
+          "problem": "첫 문단은 일반적인 업무 방식을 설명하고, 다음 문단도 플러그인 배포와 서비스 개발 등 행동 위주로 끝난다. 팀 전원 도입과 관리자 서비스 상용 오픈은 Impact Overview까지 읽어야 확인할 수 있다.",
+          "reason": "채용 담당자가 첫 소개만 읽었을 때 개발자의 정체성은 알 수 있지만 실제로 무엇을 변화시켰는지 바로 설명하기 어렵다. scan30과 impact를 낮춘다.",
+          "suggestion": "모토는 유지하고 리드를 한 문장으로 줄인다. 이어지는 근거 문단은 ‘팀 프론트엔드 전원이 사용하는 AI 개발 플러그인을 배포했습니다. 키워드 트렌드 분석 SaaS 관리자 서비스는 PL로 개발과 배포를 이끌어 상용 오픈했습니다.’처럼 결과를 먼저 쓴다. 개발조직 공통 규칙은 설계 중이라는 상태를 유지한다."
+        },
+        {
+          "id": "index-2",
+          "priority": 1,
+          "scope": "minor",
+          "major_kind": "none",
+          "location": "h2 \"Impact Overview\" > 첫 번째와 세 번째 span.stat__value, p.stat__label",
+          "problem": "첫 항목의 ‘저장소 20개 · MR 601건’만 읽으면 분석 대상인지 직접 개발한 실적인지 구분하기 어렵다. 실제 도입 결과는 마지막 항목에 있다.",
+          "reason": "분석 규모가 성과처럼 먼저 읽혀 시니어 PM이 수치의 의미를 다시 확인해야 한다. hierarchy와 impact를 낮춘다.",
+          "suggestion": "Impact Overview 안에서 팀 프론트엔드 전원 도입 → 관리자 서비스 상용 오픈 → 공통 규칙 설계를 위한 분석 순으로 배치한다. 분석 항목의 값은 ‘저장소 20개 · MR 601건 분석’으로 쓰고, 설명에는 개발조직 공통 규칙 설계에 활용하고 있음을 명시한다."
+        },
+        {
+          "id": "index-3",
+          "priority": 2,
+          "scope": "minor",
+          "major_kind": "none",
+          "location": "h2 \"Selected Work\" > 02 키워드 트렌드 분석 SaaS, 03 팀 LLM Wiki, 04 UX AI Hub의 p.work-item__body",
+          "problem": "관리자 서비스 상용 오픈, 시범 운영 후 적용 확대, 팀 정식 오픈이 모두 구현 과정과 기술 설명 뒤에 나온다. 특히 SaaS는 두 서비스의 업무가 길게 이어져 PL로 이끈 결과가 묻힌다.",
+          "reason": "프로젝트 제목과 본문 첫 문장만 훑으면 구현 대상은 알 수 있지만 출시·도입 여부를 놓치기 쉽다. impact와 scan30을 낮춘다.",
+          "suggestion": "각 프로젝트 본문을 확인된 결과로 시작한다. SaaS는 관리자 서비스의 2026년 12월 11일 상용 오픈과 PL 역할을 먼저 쓰고 사용자 서비스 프론트엔드 기여를 구분한다. Wiki는 키워드 트렌드 분석 SaaS에서 2주 시범 운영 후 아이리플랫으로 확대한 사실을, Hub는 2026년 9월 30일 UX플랫폼개발팀 정식 오픈을 첫 문장으로 옮긴다."
+        },
+        {
+          "id": "index-4",
+          "priority": 2,
+          "scope": "minor",
+          "major_kind": "none",
+          "location": "h2 \"Selected Work\" > 01 AI 개발 워크플로 표준화 > p.work-item__body 두 문단",
+          "problem": "첫 문단에서 프로젝트마다 설정을 따로 관리하던 문제가 작업 범위 나열 뒤에 나온다. 둘째 문단은 분석, 공동 설계, 기준 합의, 적용 준비가 이어져 완료된 일과 진행 중인 일의 경계가 흐리다.",
+          "reason": "시니어 PM이 플러그인을 만든 이유와 팀 도입 이후 조직 차원에서 실제로 어디까지 진행했는지 판단하기 어렵다. writing과 impact를 낮춘다.",
+          "suggestion": "첫 문단은 ‘프로젝트마다 따로 관리하던 AI 개발 설정을 공통 플러그인으로 배포해 팀 프론트엔드 전원이 도입했습니다.’로 시작한다. 둘째 문단에서는 저장소와 MR 분석의 용도를 밝히고, 프론트엔드·백엔드 실무자와 공통 규칙을 설계하며 단계별 적용을 준비 중이라는 점을 구분해 쓴다."
+        },
+        {
+          "id": "index-5",
+          "priority": 2,
+          "scope": "minor",
+          "major_kind": "none",
+          "location": "h2 \"Selected Work\" > 03 팀 LLM Wiki > p.work-item__body 첫 문단과 둘째 문단 첫 문장",
+          "problem": "RAG·Wiki·혼합 방식을 비교했다고 하지만 무엇을 기준으로 선택했는지 드러나지 않는다. ‘Golden Questions 기반 답변 평가 체계를 마련했습니다’도 평가 대상과 방법이 추상적이다.",
+          "reason": "아키텍처 검증을 맡은 PL의 핵심 판단이 기술명과 작업 목록에 묻힌다. 시니어 PM 관점에서 writing과 결과의 신뢰도를 낮춘다.",
+          "suggestion": "상세 기록에서 확인할 수 있는 비교 기준과 선택 이유를 한 문장으로 요약한다. 근거가 부족하면 선택 이유를 추정하지 말고, 문서 검토·승인과 검색 답변의 출처 확인이 어떻게 연결되는지 설명한다. 답변 평가는 ‘Golden Questions로 검색 답변의 품질을 평가했습니다’처럼 행동을 명시한다."
+        },
+        {
+          "id": "index-6",
+          "priority": 3,
+          "scope": "minor",
+          "major_kind": "none",
+          "location": "h2 \"Selected Work\" > 01~05 p.work-item__kicker 및 바로 뒤 h3",
+          "problem": "모든 프로젝트에서 번호가 붙은 소개 문구와 제목이 같은 내용을 연속으로 반복한다. 워크플로 표준화와 UX AI Hub는 부제까지 중복된다.",
+          "reason": "프로젝트마다 같은 제목을 두 번 읽게 되어 기간·역할·성과로 넘어가는 흐름이 느려진다. hierarchy와 scan30을 낮춘다.",
+          "suggestion": "h3에는 기존 프로젝트명을 유지하고 kicker에는 번호와 해당 프로젝트의 핵심 결과만 남긴다. 예를 들어 01은 ‘01 · 팀 프론트엔드 전원 도입’, 03은 ‘03 · 2주 시범 운영 후 적용 확대’로 구분한다."
+        },
+        {
+          "id": "index-7",
+          "priority": 3,
+          "scope": "minor",
+          "major_kind": "none",
+          "location": "h2 \"Capabilities\" > h3 \"업무 이해와 요구사항 구체화\", \"사용자 피드백·데이터 기반 개선\", \"팀 개발 기반과 품질 검증 자동화\" 아래 p",
+          "problem": "‘개선할 부분까지 구체화합니다’, ‘기능과 절차를 조정합니다’, ‘환경을 구축합니다’처럼 일반적인 업무 원칙이 반복된다. 연결된 프로젝트에서 어떤 근거로 무엇을 바꿨는지는 본문에 드러나지 않는다.",
+          "reason": "앞서 소개한 프로젝트를 통해 검증할 수 있는 역량이 자기평가로 읽힌다. 특히 시니어 PM 관점에서 writing과 impact를 낮춘다.",
+          "suggestion": "각 항목의 두 번째 문장을 연결된 프로젝트의 구체적인 행동으로 교체한다. 품질 검증 항목은 SaaS에서 UI 검증·E2E 테스트·에러 모니터링을 연결한 사례를 쓴다. 피드백 항목은 실제 조정 사례가 확인되는 범위에서 관찰한 문제와 변경 내용을 함께 적는다."
+        },
+        {
+          "id": "index-8",
+          "priority": 4,
+          "scope": "minor",
+          "major_kind": "none",
+          "location": "h2 \"Experience\" > h3 \"제품 개발과 AI 개발 워크플로 표준화\", \"공통 개발 기반과 서비스 운영\" 아래 p",
+          "problem": "첫 경력 설명은 앞서 나온 플러그인 배포와 조직 공통 규칙 설계를 반복한다. 반면 이 섹션에서 처음 등장하는 디자인 시스템 개선과 송년회 서비스 PL 경험은 포괄적인 소제목 아래 긴 업무 목록으로 묶여 있다.",
+          "reason": "Selected Work를 읽은 뒤 Experience에서 새로 확인할 수 있는 책임 범위가 눈에 띄지 않는다. structure와 hierarchy를 낮춘다.",
+          "suggestion": "첫 항목은 제품 개발·운영과 팀 표준화 업무를 병행하며 협업 범위가 개발조직으로 넓어진 경력 흐름만 간결하게 남긴다. 둘째 소제목은 ‘디자인 시스템 개선과 송년회 서비스 PL’로 구체화하고 각 업무의 책임 범위를 문장별로 나눈다."
+        }
+      ]
+    },
+    "work-04-campaign-report.html": {
+      "page": "work-04-campaign-report.html",
+      "scores": {
+        "recruiter": {
+          "structure": 4,
+          "hierarchy": 4,
+          "writing": 4,
+          "impact": 5,
+          "scan30": 5
+        },
+        "senior_pm": {
+          "structure": 4,
+          "hierarchy": 4,
+          "writing": 3,
+          "impact": 4,
+          "scan30": 4
+        }
+      },
+      "summary": "1주일 만의 MVP 단독 구현, 리포트 작성 시간 단축, i-flow 확장이 상단에 드러나 채용 담당자가 성과를 빠르게 파악할 수 있다. 다만 자동화 전후의 시간 기준과 실제로 내린 설계 판단을 더 선명하게 써야 한다. 역할·개발 과정·결과에서 반복되는 설명을 줄이면 프로젝트의 강점인 현업 분석과 자동화 범위 결정이 더 잘 남는다.",
+      "issues": [
+        {
+          "id": "work-04-campaign-report-1",
+          "priority": 1,
+          "scope": "minor",
+          "major_kind": "none",
+          "location": "상단 div.hero-metric__value \"4시간 → 10분 내\" 및 h2 \"결과와 서비스 확장\" > 두 번째 div.result__value",
+          "problem": "자동화 전은 마케터의 하루 평균 수작업 시간이고, 자동화 후는 최초 설정을 마친 뒤 다운로드까지 걸리는 시간이다. 상단 수치만 읽으면 같은 범위의 업무 시간을 비교한 것으로 받아들이기 쉽다.",
+          "reason": "senior_pm의 impact와 scan30에 영향을 준다. 전후 측정 범위가 다르다는 점을 즉시 알 수 있어야 시간 단축의 의미를 정확히 판단할 수 있다.",
+          "suggestion": "상단 수치에 각각의 기준을 붙여 \"일평균 수작업 4시간 → 최초 설정 후 10분 내 다운로드\"로 쓴다. 설명에는 마케터 1인당 기준을 명시하고 사내 기획 문서 출처를 유지한다. 결과에서도 같은 기준으로 표현한다."
+        },
+        {
+          "id": "work-04-campaign-report-2",
+          "priority": 1,
+          "scope": "minor",
+          "major_kind": "none",
+          "location": "h2 \"핵심 판단과 구현\" > 첫 p.prose 및 설계 판단 표",
+          "problem": "자동화할 부분과 사용자가 설정할 부분을 구분했다는 설명은 반복되지만, 표에서는 실제로 어떤 처리를 시스템에 맡기고 어떤 조건을 마케터에게 맡겼는지 한눈에 드러나지 않는다.",
+          "reason": "senior_pm의 writing과 hierarchy를 낮춘다. 현업의 복잡한 요구를 제품 기능으로 바꾼 판단이 이 프로젝트의 핵심인데 구현 항목을 읽으며 독자가 직접 추론해야 한다.",
+          "suggestion": "첫 문장에서 \"매체 데이터와 캠페인 정보를 연결해 엑셀 리포트를 생성하는 과정은 자동화하고, 캠페인마다 달라지는 계산 조건과 옵션은 마케터가 설정하도록 했습니다\"라고 구분한다. 표에서는 매체 구조 차이, 설정 입력과 검증, 미리보기 등 각 판단의 근거와 구현을 짝지어 쓴다."
+        },
+        {
+          "id": "work-04-campaign-report-3",
+          "priority": 2,
+          "scope": "minor",
+          "major_kind": "none",
+          "location": "p.work-page__lead 및 상단 역할·기간 span",
+          "problem": "리드가 인턴 과제의 배경부터 i-flow 확장까지 모두 설명해 상단 성과와 역할 메타를 반복한다. 단독 구현과 협업의 경계도 긴 문장 사이에 들어 있다.",
+          "reason": "recruiter의 hierarchy와 writing에 영향을 준다. 초기 MVP의 단독 구현 범위와 정식 개발에서 맡은 역할을 더 빨리 구분할 수 있다.",
+          "suggestion": "리드는 현업 문제와 단계별 역할을 중심으로 압축한다. 예를 들어 \"채용전환형 인턴 과제로 마케터의 리포트 작성 과정을 분석하고, 엑셀 리포트를 생성하는 MVP를 1주일 만에 단독 구현했습니다. 정식 개발에서는 백엔드 개발자와 협업해 프론트엔드를 담당했습니다.\" 후속 개발 기간과 기록 기준은 기존 메타에 유지한다."
+        },
+        {
+          "id": "work-04-campaign-report-4",
+          "priority": 2,
+          "scope": "minor",
+          "major_kind": "none",
+          "location": "h2 \"MVP에서 정식 서비스까지\" > div.steps__title 및 div.steps__note 전체",
+          "problem": "앞선 업무 분석과 역할 설명을 다시 서술하고 마지막 단계에서는 다음 결과 섹션의 i-flow 확장을 반복한다. 이 섹션에서 새롭게 드러나는 요약 시트, 전체 미리보기, 차트 옵션이 묻힌다.",
+          "reason": "두 관점의 structure와 writing을 낮춘다. 독자가 개발 단계별로 무엇이 달라졌는지 파악하기 전에 이미 읽은 내용을 다시 만나게 된다.",
+          "suggestion": "기존 단계는 유지하되 앞부분은 분석 범위와 연구소장 리뷰를 통한 정식 개발 결정만 짧게 남긴다. 정식 개발 단계에서는 요약 시트, 전체 미리보기, 차트 옵션을 구체적으로 앞세우고 마지막 단계는 i-flow로 이어진 경위만 간결하게 적는다."
+        },
+        {
+          "id": "work-04-campaign-report-5",
+          "priority": 3,
+          "scope": "minor",
+          "major_kind": "none",
+          "location": "h2 \"결과와 서비스 확장\" > div.result__value 및 div.result__note 전체",
+          "problem": "첫 결과가 구현 기간이고 사용자의 업무 변화는 두 번째에 나온다. 첫 번째와 세 번째 설명은 제목의 구현·확장 사실을 반복한다.",
+          "reason": "senior_pm의 impact와 두 관점의 writing에 영향을 준다. 결과 섹션에서 사용자에게 생긴 변화와 정식 개발로 이어진 의사결정의 의미가 약해진다.",
+          "suggestion": "결과 섹션 안에서 시간 변화, 1주일 MVP 구현, i-flow 확장 순으로 배치한다. MVP 설명에는 연구소장 리뷰를 거쳐 정식 개발이 결정된 사실을, 확장 설명에는 여러 광고 업무 서비스를 통합한 i-flow에 캠페인 리포트 기능으로 이어진 사실을 남긴다."
+        },
+        {
+          "id": "work-04-campaign-report-6",
+          "priority": 3,
+          "scope": "minor",
+          "major_kind": "none",
+          "location": "h2 \"시작 배경과 업무 분석\" 및 h2 \"핵심 판단과 구현\"",
+          "problem": "두 제목 모두 일반적인 작업 단계만 나타내서 제목만 훑으면 매체마다 다른 광고 구조와 계산 조건이 왜 중요한 문제였는지 알기 어렵다.",
+          "reason": "두 관점의 hierarchy를 낮춘다. 본문에 있는 구체적인 문제와 해결 원칙이 제목에서 이어지지 않는다.",
+          "suggestion": "각 제목을 \"매체마다 달랐던 리포트 작성 기준\"과 \"반복 처리 자동화와 캠페인별 설정 분리\"처럼 구체화해 문제와 판단이 제목만으로 연결되게 한다."
+        },
+        {
+          "id": "work-04-campaign-report-7",
+          "priority": 4,
+          "scope": "minor",
+          "major_kind": "none",
+          "location": "h2 \"배운 점\" > p.prose 두 문단",
+          "problem": "업무 이해, 핵심 흐름 구현, 관계자 확인이라는 일반적인 교훈을 두 문단에 걸쳐 반복한다. 이 프로젝트에서 확인한 매체별 예외와 자동화 범위의 관계는 약하게 남는다.",
+          "reason": "senior_pm의 writing과 scan30에 영향을 준다. 앞서 설명한 경험에서 어떤 판단 원칙을 얻었는지 구체적으로 기억하기 어렵다.",
+          "suggestion": "매체별 구조와 계산 조건을 살펴본 경험에서 얻은 원칙을 먼저 쓴다. \"반복 업무를 자동화할 때는 매번 같은 처리와 사용자가 직접 정해야 하는 조건을 먼저 구분합니다\"처럼 정리하고, 이후에도 핵심 흐름을 먼저 구현해 관계자와 확인한다는 내용으로 마무리한다."
+        }
+      ]
+    },
+    "work-06-team-llm-wiki.html": {
+      "page": "work-06-team-llm-wiki.html",
+      "scores": {
+        "recruiter": {
+          "structure": 5,
+          "hierarchy": 4,
+          "writing": 4,
+          "impact": 4,
+          "scan30": 4
+        },
+        "senior_pm": {
+          "structure": 4,
+          "hierarchy": 4,
+          "writing": 4,
+          "impact": 3,
+          "scan30": 4
+        }
+      },
+      "summary": "PL로서 기획부터 개발까지 맡은 범위와 시범 운영 후 적용을 확대한 결과가 분명하다. 다만 혼합 아키텍처를 선택한 이유와 품질 평가 결과가 드러나지 않아 기술적 판단의 설득력이 약하다. 상단에 시범 운영 기간을 명시하고, 본문에서 선택 근거와 실제 검증 내용을 구체화하는 것이 우선이다.",
+      "issues": [
+        {
+          "id": "work-06-team-llm-wiki-1",
+          "priority": 1,
+          "scope": "minor",
+          "major_kind": "none",
+          "location": "h1 \"팀 LLM Wiki\" > span \"적용 키워드 트렌드 분석 SaaS 시범 운영 → 아이리플랫 확대\"",
+          "problem": "대표 성과인 적용 확대는 상단에 있지만 시범 운영 기간인 2주는 마지막 섹션에서만 확인할 수 있다.",
+          "reason": "채용 담당자가 첫 화면에서 도입 경과와 성과를 함께 파악하기 어려워 impact와 scan30이 낮아진다.",
+          "suggestion": "상단 적용 문구를 \"적용 키워드 트렌드 분석 SaaS 2주 시범 운영 → 아이리플랫으로 확대\"로 다듬는다."
+        },
+        {
+          "id": "work-06-team-llm-wiki-2",
+          "priority": 1,
+          "scope": "minor",
+          "major_kind": "none",
+          "location": "h2 \"문제 정의와 아키텍처 검증\" > p.prose 마지막 문장",
+          "problem": "RAG·Wiki·혼합 방식을 비교했다는 사실과 최종 선택만 있고 혼합 방식을 선택한 근거가 없다.",
+          "reason": "시니어 PM이 PL의 기술적 판단과 대안별 장단점을 평가하기 어렵다. 아키텍처 비교 검증을 대표 역할로 내세운 만큼 impact와 scan30에 미치는 영향이 크다.",
+          "suggestion": "업무 분담과 아키텍처 선정을 별도 문장으로 나눈다. 실제 비교한 기준과 혼합 방식이 해당 요구를 충족한 이유를 업무 기록에서 확인해 한 문장으로 덧붙인다."
+        },
+        {
+          "id": "work-06-team-llm-wiki-3",
+          "priority": 2,
+          "scope": "minor",
+          "major_kind": "none",
+          "location": "h2 \"품질·정보 보호·비용 검증\" > p.prose",
+          "problem": "Golden Questions가 어떤 질문으로 구성되고 답변을 어떻게 판정했는지 설명하지 않는다. 비용 역시 프롬프트 캐싱을 적용한 뒤 무엇을 확인했는지 불분명하다.",
+          "reason": "평가 방법을 구축한 일과 실제 검증 결과를 구분하기 어려워 시니어 PM 관점의 impact가 낮아진다.",
+          "suggestion": "Golden Questions의 용도와 실제 판정 기준을 짧게 설명한다. 비용 절감 결과가 확인되지 않았다면 \"비용 최적화를 진행했습니다\"를 \"비용을 줄이기 위해 프롬프트 캐싱을 적용했습니다\"로 바꾼다. 소제목도 확인된 범위에 맞춰 \"답변 품질 평가와 민감정보 보호·비용 관리\"로 다듬는다."
+        },
+        {
+          "id": "work-06-team-llm-wiki-4",
+          "priority": 2,
+          "scope": "minor",
+          "major_kind": "none",
+          "location": "h2 \"문제 정의와 아키텍처 검증\" > p.prose 첫 문장",
+          "problem": "문제 정의가 협업 도구에 지식이 나뉘어 있다는 상황 설명에 그치고 곧바로 서비스 기획으로 넘어간다.",
+          "reason": "팀원이 어떤 작업에서 어려움을 겪었는지 알 수 없어 문서 검토와 출처 확인 기능이 필요한 이유가 약해진다. 문제와 해결 행동을 잇는 structure가 아쉽다.",
+          "suggestion": "실제로 겪은 검색이나 출처 확인의 어려움을 첫 문장에 명시한다. 이어서 그 문제를 해결하기 위해 Confluence·Jira·GitLab의 개발 지식을 통합하는 서비스를 기획했다고 설명한다."
+        },
+        {
+          "id": "work-06-team-llm-wiki-5",
+          "priority": 3,
+          "scope": "minor",
+          "major_kind": "none",
+          "location": "h2 \"시범 운영과 적용 확대\" > p.prose 첫 문장",
+          "problem": "\"결과를 보고했습니다\"에서 보고한 내용이 빠져 있어 시범 운영에서 무엇을 확인했는지 알 수 없다.",
+          "reason": "적용 확대 자체는 명확한 성과지만 시범 운영과 확대 사이의 판단 과정을 평가하기 어려워 결과의 설득력이 떨어진다.",
+          "suggestion": "보고 기록에서 확인할 수 있는 관찰 결과나 팀 피드백이 있다면 핵심만 덧붙인다. 확인할 내용이 없다면 보고 행위에 대한 표현을 줄이고 2주 시범 운영과 아이리플랫 적용 확대를 중심으로 쓴다."
+        },
+        {
+          "id": "work-06-team-llm-wiki-6",
+          "priority": 3,
+          "scope": "minor",
+          "major_kind": "none",
+          "location": "h1 \"팀 LLM Wiki\" > p.work-page__lead 및 meta description",
+          "problem": "\"검토한 문서와 출처를 확인하며 검색\"은 누가 문서를 검토하고 무엇의 출처를 확인하는지 모호하다.",
+          "reason": "사람의 문서 승인과 답변 출처 확인이라는 서비스의 특징이 첫 문장에서 선명하게 전달되지 않아 writing과 scan30이 낮아진다.",
+          "suggestion": "리드와 메타 설명을 \"협업 도구에 흩어진 개발 지식을 모아 팀 LLM Wiki를 기획·개발했습니다. AI가 작성한 문서는 사람이 검토·승인하고, 사용자는 검색 답변의 출처를 확인할 수 있습니다.\"처럼 다듬는다."
+        },
+        {
+          "id": "work-06-team-llm-wiki-7",
+          "priority": 4,
+          "scope": "minor",
+          "major_kind": "none",
+          "location": "h2 \"수집에서 검색까지 연결\" > 표 \"문서 검토\" 행",
+          "problem": "\"체계를 마련했습니다\"라는 표현이 개발자가 구현한 작업의 범위를 흐린다.",
+          "reason": "다른 행의 수집 파이프라인 구성과 검색 화면 구현에 비해 담당 행동이 추상적이어서 writing의 일관성이 떨어진다.",
+          "suggestion": "\"AI가 생성한 지식 문서를 사람이 검토하고 승인하는 절차를 설계했습니다\"처럼 실제 담당 행동을 명시한다. 구현까지 맡았는지는 확인된 범위에서만 표현한다."
+        },
+        {
+          "id": "work-06-team-llm-wiki-8",
+          "priority": 5,
+          "scope": "minor",
+          "major_kind": "none",
+          "location": "h2 \"시범 운영과 적용 확대\" > p.result-footnote 두 곳",
+          "problem": "같은 기준일과 출처가 연달아 나오고 각 문구 안에서도 \"기준\"이 반복된다.",
+          "reason": "보조 정보가 중복돼 결과 섹션의 hierarchy와 writing이 약해진다.",
+          "suggestion": "두 각주가 같은 내용을 뒷받침한다면 \"시범 운영 기간·적용 범위는 2026.12.15 기준 본인 업무 기록에 따름\"으로 한 번만 표기한다. 서로 다른 내용을 뒷받침한다면 각주마다 해당 대상을 명시한다."
+        }
+      ]
+    }
+  }
+}

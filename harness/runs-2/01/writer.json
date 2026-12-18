@@ -1,0 +1,30 @@
+{
+  "applied": [
+    {
+      "id": "index-1",
+      "page": "index.html",
+      "what": "모토를 유지하고 리드를 한 문장으로 줄였습니다. 팀 전원 도입과 관리자 서비스 상용 오픈을 앞세우고 공통 규칙은 설계 중임을 명시했습니다."
+    },
+    {
+      "id": "index-2",
+      "page": "index.html",
+      "what": "팀 전원 도입, 관리자 서비스 상용 오픈, 공통 규칙 설계용 분석 순으로 재배치했습니다. 저장소 20개와 MR 601건이 분석 대상임을 명시했습니다."
+    },
+    {
+      "id": "work-06-team-llm-wiki-1",
+      "page": "work-06-team-llm-wiki.html",
+      "what": "상단 적용 문구에 2주 시범 운영 기간과 아이리플랫 확대 경과를 명시했습니다."
+    },
+    {
+      "id": "work-06-team-llm-wiki-2",
+      "page": "work-06-team-llm-wiki.html",
+      "what": "업무 분담과 아키텍처 선정을 분리했습니다. Slack의 PoC 기록을 바탕으로 답변 근거와 출처의 정확성을 비교한 기준과 혼합 방식의 원문 검색 이점을 설명했습니다."
+    },
+    {
+      "id": "work-04-campaign-report-1",
+      "page": "work-04-campaign-report.html",
+      "what": "상단과 결과에 마케터 1인당 일평균 수작업 4시간과 최초 설정 후 10분 내 다운로드의 측정 기준을 구분하고 사내 기획 문서 출처를 유지했습니다."
+    }
+  ],
+  "skipped": []
+}

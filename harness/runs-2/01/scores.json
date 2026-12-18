@@ -1,0 +1,64 @@
+{
+  "round": 1,
+  "avg": 4.0,
+  "reviewed": [
+    "index.html",
+    "work-04-campaign-report.html",
+    "work-06-team-llm-wiki.html"
+  ],
+  "pages": {
+    "index.html": 3.9,
+    "work-04-campaign-report.html": 4.1,
+    "work-06-team-llm-wiki.html": 4.0
+  },
+  "scores": {
+    "index.html": {
+      "recruiter": {
+        "structure": 4,
+        "hierarchy": 4,
+        "writing": 4,
+        "impact": 4,
+        "scan30": 4
+      },
+      "senior_pm": {
+        "structure": 4,
+        "hierarchy": 4,
+        "writing": 3,
+        "impact": 4,
+        "scan30": 4
+      }
+    },
+    "work-04-campaign-report.html": {
+      "recruiter": {
+        "structure": 4,
+        "hierarchy": 4,
+        "writing": 4,
+        "impact": 5,
+        "scan30": 5
+      },
+      "senior_pm": {
+        "structure": 4,
+        "hierarchy": 4,
+        "writing": 3,
+        "impact": 4,
+        "scan30": 4
+      }
+    },
+    "work-06-team-llm-wiki.html": {
+      "recruiter": {
+        "structure": 5,
+        "hierarchy": 4,
+        "writing": 4,
+        "impact": 4,
+        "scan30": 4
+      },
+      "senior_pm": {
+        "structure": 4,
+        "hierarchy": 4,
+        "writing": 4,
+        "impact": 3,
+        "scan30": 4
+      }
+    }
+  }
+}
