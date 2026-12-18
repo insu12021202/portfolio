@@ -440,7 +440,9 @@ def main():
                      "(the guard reverts anything uncommitted outside harness/runs/)")
         targets = args.pages or list(lib.PAGES)
         st = {"origin": git("rev-parse", "HEAD").strip(), "round": 1, "history": [],
-              "page_scores": {}, "changed_last": targets, "targets": targets, "stop": None}
+              "page_scores": {}, "changed_last": targets, "targets": targets, "stop": None,
+              # approvals already in decisions.md belong to earlier series
+              "decisions_applied": [x["id"] for x in lib.load_approvals()]}
         lib.dump(STATE, st)
     TARGETS = st.get("targets", list(lib.PAGES))
     try:
